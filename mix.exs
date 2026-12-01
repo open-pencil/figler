@@ -170,7 +170,8 @@ defmodule Figler.MixProject do
       rustq_dep(),
       json_codec_dep(),
       {:ezstd, "~> 1.2"},
-      {:rustler, "~> 0.38"},
+      {:rustler, "~> 0.38", optional: true},
+      {:rustler_precompiled, "~> 0.8"},
       {:skia, "~> 0.3.7", optional: true},
       {:reach, "~> 2.6", only: [:dev, :test], runtime: false},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
@@ -215,7 +216,8 @@ defmodule Figler.MixProject do
             "mix.exs",
             "README.md",
             "CHANGELOG.md",
-            "LICENSE*"
+            "LICENSE*",
+            "checksum-*.exs"
           ]
     ]
   end

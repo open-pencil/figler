@@ -44,7 +44,7 @@ def deps do
 end
 ```
 
-Figler requires Elixir 1.19 or later and a stable Rust toolchain to build its native parser. Rendering uses Skia's published native artifacts when available.
+Figler requires Elixir 1.19 or later. Its native parser is downloaded precompiled for macOS (Apple silicon and Intel), Linux (x86-64 and ARM64, glibc and x86-64 musl), and Windows (x86-64); elsewhere, or with `FIGLER_BUILD=1`, it builds from source with a stable Rust toolchain. Rendering uses Skia's published native artifacts when available.
 
 See [Getting Started](https://hexdocs.pm/figler/getting-started.html).
 

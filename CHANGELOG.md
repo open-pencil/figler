@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+
+- The native parser is downloaded precompiled for macOS, Linux, and Windows,
+  so installing Figler no longer needs Rust. `FIGLER_BUILD=1` builds it from
+  source.
+
 ### Performance
 
 - Effective graphs build about a fifth faster: OpenPencil's reader crates share
