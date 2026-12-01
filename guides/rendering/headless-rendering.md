@@ -125,11 +125,11 @@ Pass graph resolver options under `graph:`:
 ```elixir
 Figler.Render.render(document,
   root: "12:34",
-  graph: [resolve_variables: :known, resolve_styles: :known]
+  graph: [resolve_variables: :known]
 )
 ```
 
-The selected render root already scopes graph construction. Most callers should keep the default resolver stages.
+The selected render root already scopes graph construction.
 
 ## Error results
 

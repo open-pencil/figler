@@ -11,7 +11,11 @@ crate-type = ["cdylib"]
 [dependencies]
 markup5ever = "0.39"
 memchr = "2"
+# OpenPencil's reader: instances expanded, field values, and variable bindings.
+open-pencil-fig = "0.2"
+open-pencil-scene-graph = "0.1"
 rustler = "0.38"
+serde = "1"
 servo-allocator = { version = "0.3", features = ["use-system-allocator"] }
 servo-xpath = "0.3"
 simdutf8 = "0.1"

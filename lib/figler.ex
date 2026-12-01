@@ -13,13 +13,16 @@ defmodule Figler do
   alias Figler.Document
   alias Figler.Error
   alias Figler.Native.CodecNifs
+  alias Figler.Scene.Input
   alias Figler.Schema.Message
+  alias KiwiCodec.Schema.Binary, as: SchemaBinary
 
   @schema_path :figler |> :code.priv_dir() |> Path.join("schema/fig.kiwi")
   @external_resource @schema_path
   @schema_version @schema_path |> File.read!() |> :erlang.md5()
   @schema_cache_key {__MODULE__, :schema}
   @prepared_schema_cache_key {__MODULE__, :prepared_schema}
+  @schema_binary_cache_key {__MODULE__, :schema_binary}
 
   @doc """
   Decodes a complete `.fig` archive, `fig-kiwi` container, or raw message.
@@ -87,13 +90,31 @@ defmodule Figler do
     cached(@schema_cache_key, fn -> schema_text() |> KiwiCodec.parse_schema!() end)
   end
 
-  @doc """
-  Decodes a Figma `Message` payload into generated schema structs.
-  """
-  @spec decode_message(binary()) :: Figler.Schema.Message.t()
-  def decode_message(binary) when is_binary(binary) do
-    Error.protect(:decode_message, fn -> KiwiCodec.decode(binary, Figler.Schema.Message) end)
+  @doc false
+  @spec schema_binary() :: binary()
+  def schema_binary do
+    cached(@schema_binary_cache_key, fn -> schema() |> SchemaBinary.encode() end)
   end
+
+  @doc """
+  Decodes a Figma `Message` into generated schema structs.
+
+  Accepts a `.fig` archive, a `fig-kiwi` container, a raw `Message` payload, or
+  a `t:Figler.Scene.source/0`. Fields that newer Figma versions add are
+  skipped using the schema embedded in the file.
+  """
+  @spec decode_message(binary() | Figler.Scene.source()) :: Message.t()
+  def decode_message(input) when is_binary(input) or is_tuple(input) do
+    Error.protect(:decode_message, fn ->
+      {payload, schema} =
+        if is_tuple(input), do: input, else: Input.source!(input)
+
+      KiwiCodec.decode(payload, Message, written_schema(schema))
+    end)
+  end
+
+  defp written_schema(<<>>), do: []
+  defp written_schema(schema), do: [schema: SchemaBinary.decode(schema)]
 
   @doc """
   Decodes a Figma `Message` payload into sparse schema-backed maps.
@@ -103,7 +124,9 @@ defmodule Figler do
   """
   @spec decode_sparse_message(binary()) :: map()
   def decode_sparse_message(binary) when is_binary(binary) do
-    Error.protect(:decode_sparse_message, fn -> CodecNifs.decode_sparse_message(binary) end)
+    Error.protect(:decode_sparse_message, fn ->
+      binary |> Input.source!() |> CodecNifs.decode_sparse_message()
+    end)
   end
 
   @doc """

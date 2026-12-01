@@ -7,6 +7,7 @@ defmodule Figler.Codegen.Native do
   alias Figler.Codegen.Native.SupportFunction
   alias Figler.Codegen.Native.Focus
   alias Figler.Codegen.Native.Scene
+  alias Figler.Codegen.Native.SchemaNames
   alias KiwiCodec.RustlerGenerator.Skip
   alias KiwiCodec.Schema
   alias RustQ.Rust
@@ -19,6 +20,7 @@ defmodule Figler.Codegen.Native do
 
     [
       graph_focus_helpers: SupportFunction.focus_helper_items(),
+      kiwi_schema_names: SchemaNames.items(schema),
       node_type_name_arms: node_type_name_arms(definition_map),
       graph_focus_decoders:
         Focus.render(definition_map, &Skip.message_arm/2, &Scene.render_template/2)
@@ -26,28 +28,26 @@ defmodule Figler.Codegen.Native do
   end
 
   def source(%Schema{} = schema) do
-    {graph_seed_record, splices} =
+    {render_projection_record, splices} =
       schema
       |> render_splices()
-      |> Keyword.pop!(:graph_seed_record)
-
-    {render_projection_record, splices} = Keyword.pop!(splices, :render_projection_record)
+      |> Keyword.pop!(:render_projection_record)
 
     RustQ.render!(
       """
       __rq_include!("templates/scene_types.rs");
+      __rq_kiwi_schema_names!();
       __rq_graph_focus_helpers!();
       __rq_graph_focus_decoders!();
-      __rq_include!("templates/graph_seed_decoders.rs");
       __rq_include!("templates/render_projection_decoders.rs");
       __rq_include!("templates/scene_xpath_runtime.rs");
       __rq_include!("templates/scene_summary_decoders.rs");
+      __rq_include!("templates/graph.rs");
       __rq_include!("templates/scene_nifs.rs");
       """,
       "native/src/generated.scene.rs",
       include_dir: "native/src",
       bind: [
-        graph_seed_record: {:expr, Rust.render(graph_seed_record)},
         render_projection_record: {:expr, Rust.render(render_projection_record)}
       ],
       splice: splices
