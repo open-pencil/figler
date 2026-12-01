@@ -7,7 +7,7 @@ Add the optional Skia dependency to use rendering:
 ```elixir
 def deps do
   [
-    {:figler, "~> 0.1.0-beta.2"},
+    {:figler, "~> 0.1.0-beta.3"},
     {:skia, "~> 0.3.7"}
   ]
 end
