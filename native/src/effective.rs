@@ -12,16 +12,14 @@ use std::rc::Rc;
 
 use open_pencil_fig::expand::{OccurrenceFlags, OccurrenceId, Source, Step};
 use open_pencil_fig::index::{RecordId, NO_GUID};
-use open_pencil_fig::model::NodeChange;
+use open_pencil_fig::model::{NodeChange, NodeField};
 use open_pencil_fig::{Canvas, Document, Expansion, Kind, Properties};
 use open_pencil_scene_graph::bindings::{apply, bound_values};
 use open_pencil_scene_graph::variables::Diagnostic;
 use open_pencil_scene_graph::Variables;
 
 use crate::kiwi_serde;
-use crate::{
-    kiwi_record_definitions, kiwi_records, KiwiRecord, KiwiValue, KIWI_RECORD_DEFINITIONS,
-};
+use crate::{kiwi_record_definitions, KiwiRecord, KiwiValue, KIWI_RECORD_DEFINITIONS};
 
 /// A GUID as Figler keys records, `{session, local}`.
 pub type GuidKey = (u32, u32);
@@ -379,14 +377,18 @@ impl Builder<'_> {
                         .entry(layer.source)
                         .map_err(read)?
                         .map(|entry| {
-                            kiwi_serde::field_ids(kiwi_record_definitions::NODE_CHANGE, &*entry)
+                            entry
+                                .fields()
+                                .filter(|&field| field != NodeField::GuidPath)
+                                .filter_map(|field| {
+                                    kiwi_serde::field_id(
+                                        kiwi_record_definitions::NODE_CHANGE,
+                                        field.name(),
+                                    )
+                                })
+                                .collect()
                         })
-                        .transpose()
-                        .map_err(read)?
-                        .unwrap_or_default()
-                        .into_iter()
-                        .filter(|&field| field != kiwi_records::NodeChange::GUID_PATH)
-                        .collect();
+                        .unwrap_or_default();
                     let path = index.guids[index.overrides[entry as usize].path.range()]
                         .iter()
                         .map(|guid| key(*guid))

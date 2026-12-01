@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Performance
+
+- Effective graphs build about a fifth faster: OpenPencil's reader crates share
+  the values a layer takes from its component instead of copying them, and a
+  claim's fields are named without converting its record.
+
 ## 0.1.0-beta.2 - 2026-12-01
 
 ### Changed
