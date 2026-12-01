@@ -8,6 +8,9 @@ defmodule FiglerQueryConsumer.MixProject do
   def application, do: [extra_applications: [:logger]]
 
   defp deps do
-    [{:figler, path: System.fetch_env!("FIGLER_PACKAGE_PATH")}]
+    [
+      {:figler, path: System.fetch_env!("FIGLER_PACKAGE_PATH")},
+      {:rustler, "~> 0.38", runtime: false}
+    ]
   end
 end

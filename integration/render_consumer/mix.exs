@@ -10,6 +10,7 @@ defmodule FiglerRenderConsumer.MixProject do
   defp deps do
     [
       {:figler, path: System.fetch_env!("FIGLER_PACKAGE_PATH")},
+      {:rustler, "~> 0.38", runtime: false},
       {:skia, "~> 0.3.7"}
     ]
   end

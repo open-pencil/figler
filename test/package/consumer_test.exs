@@ -51,6 +51,8 @@ defmodule Figler.PackageConsumerTest do
 
   defp package_env(package, workspace) do
     [
+      # The version being tested has no precompiled release yet.
+      {"FIGLER_BUILD", "1"},
       {"FIGLER_PACKAGE_PATH", package},
       {"MIX_DEPS_PATH", Path.join(workspace, "deps")},
       {"MIX_ENV", "prod"}
