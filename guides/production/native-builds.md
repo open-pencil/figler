@@ -15,13 +15,7 @@ CI runs the test suite with Elixir 1.19 on Erlang/OTP 27 and Elixir 1.20 on Erla
 
 ## Build from source
 
-Set `FIGLER_BUILD=1` to build the NIF from source, for a target without a precompiled library or to use a local toolchain:
-
-```bash
-FIGLER_BUILD=1 mix deps.compile figler --force
-```
-
-A source build needs the `:rustler` dependency, which Figler declares optional, so add it to your project:
+Set `FIGLER_BUILD=1` to build the NIF from source, for a target without a precompiled library or to use a local toolchain. A source build needs the `:rustler` dependency, which Figler declares optional, so add it to your project:
 
 ```elixir
 {:rustler, "~> 0.38", runtime: false}
@@ -34,22 +28,22 @@ rustc --version
 cargo --version
 ```
 
-Fetch and compile Figler normally:
+Then compile with the setting in the environment of every compile, including CI and release builds:
 
 ```bash
 mix deps.get
-mix compile
+FIGLER_BUILD=1 mix compile
 ```
 
 A release builder that builds from source needs the Rust toolchain even when the final runtime image does not. Copy the compiled Mix release into a smaller runtime image in multi-stage container builds.
 
 ## Force a clean native rebuild
 
-If the Rust toolchain, target, or native dependency state changes, rebuild Figler:
+If the Rust toolchain, target, or native dependency state changes, rebuild Figler from source:
 
 ```bash
 mix deps.clean figler --build
-mix deps.compile figler --force
+FIGLER_BUILD=1 mix deps.compile figler --force
 ```
 
 Inside a Figler checkout:

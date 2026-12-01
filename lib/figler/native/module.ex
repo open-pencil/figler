@@ -3,8 +3,8 @@ defmodule Figler.Native.Module do
   Rustler module for Figler native decoders and scene queries.
 
   A Hex install downloads the precompiled library for its target from the
-  release on GitHub. A Git checkout, including a Git dependency, builds from
-  source, as does setting `FIGLER_BUILD=1`.
+  release on GitHub. A Git checkout, including a worktree or a Git
+  dependency, builds from source, as does setting `FIGLER_BUILD=1`.
   """
 
   version = Mix.Project.config()[:version]
@@ -16,7 +16,7 @@ defmodule Figler.Native.Module do
     path: "native",
     base_url: "https://github.com/open-pencil/figler/releases/download/v#{version}",
     force_build:
-      File.dir?(Path.join(source_root, ".git")) or
+      File.exists?(Path.join(source_root, ".git")) or
         System.get_env("FIGLER_BUILD") in ["1", "true"],
     targets: ~w(
       aarch64-apple-darwin
