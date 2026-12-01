@@ -1,19 +1,25 @@
 # Native Builds
 
-Figler's `.fig` parser is a Rustler NIF compiled from source when the dependency is built. Query-only applications need the Figler NIF but do not need Skia. Rendering applications add the optional `:skia` dependency, which uses published native artifacts when available.
+Figler's `.fig` parser is a Rustler NIF. Installing Figler from Hex downloads it precompiled for the build machine's target and checks it against the checksums the package ships; no Rust toolchain is needed. A Git checkout or Git dependency builds it from source. Query-only applications need the Figler NIF but do not need Skia. Rendering applications add the optional `:skia` dependency, which uses published native artifacts when available.
 
-## Supported baseline
+## Precompiled targets
 
-The first beta is tested on:
+Precompiled libraries cover:
 
-- Elixir 1.19 with Erlang/OTP 27;
-- Elixir 1.20 with Erlang/OTP 29;
-- stable Rust 1.97;
-- x86-64 Linux.
+- `aarch64-apple-darwin` and `x86_64-apple-darwin`;
+- `aarch64-unknown-linux-gnu` and `x86_64-unknown-linux-gnu`;
+- `x86_64-unknown-linux-musl`;
+- `x86_64-pc-windows-msvc`.
 
-Other platforms may work but are not part of the first-beta CI matrix.
+CI runs the test suite with Elixir 1.19 on Erlang/OTP 27 and Elixir 1.20 on Erlang/OTP 29, on x86-64 Linux.
 
-## Install Rust
+## Build from source
+
+Set `FIGLER_BUILD=1` to build the NIF from source, for a target without a precompiled library or to use a local toolchain. A source build needs the `:rustler` dependency, which Figler declares optional, so add it to your project:
+
+```elixir
+{:rustler, "~> 0.38", runtime: false}
+```
 
 Install Rust with rustup or your platform package manager, then verify the toolchain:
 
@@ -22,22 +28,22 @@ rustc --version
 cargo --version
 ```
 
-Fetch and compile Figler normally:
+Then compile with the setting in the environment of every compile, including CI and release builds:
 
 ```bash
 mix deps.get
-mix compile
+FIGLER_BUILD=1 mix compile
 ```
 
-A release builder needs the Rust toolchain even when the final runtime image does not. Copy the compiled Mix release into a smaller runtime image in multi-stage container builds.
+A release builder that builds from source needs the Rust toolchain even when the final runtime image does not. Copy the compiled Mix release into a smaller runtime image in multi-stage container builds.
 
 ## Force a clean native rebuild
 
-If the Rust toolchain, target, or native dependency state changes, rebuild Figler:
+If the Rust toolchain, target, or native dependency state changes, rebuild Figler from source:
 
 ```bash
 mix deps.clean figler --build
-mix deps.compile figler --force
+FIGLER_BUILD=1 mix deps.compile figler --force
 ```
 
 Inside a Figler checkout:
@@ -88,7 +94,7 @@ Skia may download a matching precompiled artifact. When no artifact is available
 could not execute "cargo"
 ```
 
-Ensure `cargo` is on `PATH` in the same shell or CI step that runs `mix compile`.
+For a source build, ensure `cargo` is on `PATH` in the same shell or CI step that runs `mix compile`.
 
 ### Unsupported Rust version
 

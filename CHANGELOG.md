@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- The native parser is downloaded precompiled for macOS, Linux, and Windows,
+  so installing Figler no longer needs Rust. `FIGLER_BUILD=1` builds it from
+  source.
+
 ## 0.1.0-beta.2 - 2026-12-01
 
 ### Changed

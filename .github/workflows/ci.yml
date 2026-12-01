@@ -17,3 +17,5 @@ jobs:
       min-command: mix compile --force --warnings-as-errors && mix test
       rust-cache-workspaces: |
         native -> target
+      extra-env: |
+        FIGLER_BUILD=1
