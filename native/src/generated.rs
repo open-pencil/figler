@@ -14209,6 +14209,4216 @@ fn scene_node_type_name(value: u32) -> &'static str {
         _ => "unknown",
     }
 }
+static KIWI_SCHEMA_NAMES: &[(&str, &[(&str, u32)])] = &[
+    ("AIChatContentPart", &[("type", 1), ("value", 2)]),
+    ("AIChatContentPartAnyValue", &[("selectedNodeIds", 2), ("textValue", 1)]),
+    ("AIChatContentPartType", &[("INVALID", 0), ("SELECTED_NODE_IDS", 2), ("TEXT", 1)]),
+    (
+        "AIChatMessage",
+        &[
+            ("clientId", 4),
+            ("content", 3),
+            ("createdAtMs", 1),
+            ("createdAtMs64", 5),
+            ("role", 2),
+        ],
+    ),
+    ("AIChatMessageRole", &[("ASSISTANT", 1), ("SYSTEM", 3), ("TOOL", 2), ("USER", 0)]),
+    ("AIChatThread", &[("messages", 1)]),
+    (
+        "ARIAAttributeAnyValue",
+        &[
+            ("boolValue", 1),
+            ("floatValue", 3),
+            ("intValue", 4),
+            ("stringArrayValue", 5),
+            ("stringValue", 2),
+        ],
+    ),
+    ("ARIAAttributeData", &[("type", 1), ("value", 2)]),
+    (
+        "ARIAAttributeDataType",
+        &[("BOOLEAN", 0), ("FLOAT", 2), ("INT", 3), ("STRING", 1), ("STRING_LIST", 4)],
+    ),
+    ("ARIAAttributesMap", &[("entries", 1)]),
+    ("ARIAAttributesMapEntry", &[("attribute", 1), ("value", 2)]),
+    (
+        "ARIARole",
+        &[
+            ("ALERT", 75),
+            ("ALERTDIALOG", 80),
+            ("APPLICATION", 30),
+            ("ARTICLE", 31),
+            ("AUTO", 0),
+            ("BANNER", 67),
+            ("BLOCKQUOTE", 32),
+            ("BUTTON", 1),
+            ("CAPTION", 33),
+            ("CELL", 34),
+            ("CHECKBOX", 2),
+            ("COLUMNHEADER", 35),
+            ("COMBOBOX", 21),
+            ("COMPLEMENTARY", 68),
+            ("CONTENTINFO", 69),
+            ("DEFINITION", 36),
+            ("DELETION", 37),
+            ("DIALOG", 81),
+            ("DIRECTORY", 38),
+            ("DOCUMENT", 39),
+            ("EMPHASIS", 40),
+            ("FEED", 41),
+            ("FIGURE", 42),
+            ("FOOTER", 90),
+            ("FORM", 70),
+            ("GENERIC", 43),
+            ("GRID", 22),
+            ("GRIDCELL", 3),
+            ("GROUP", 44),
+            ("HEADER", 89),
+            ("HEADING", 45),
+            ("HEADING_1", 83),
+            ("HEADING_2", 84),
+            ("HEADING_3", 85),
+            ("HEADING_4", 86),
+            ("HEADING_5", 87),
+            ("HEADING_6", 88),
+            ("IMAGE", 82),
+            ("IMG", 46),
+            ("INSERTION", 47),
+            ("LINK", 4),
+            ("LIST", 48),
+            ("LISTBOX", 23),
+            ("LISTITEM", 49),
+            ("LOG", 76),
+            ("MAIN", 71),
+            ("MAINCONTENT", 93),
+            ("MARQUEE", 77),
+            ("MATH", 50),
+            ("MENU", 24),
+            ("MENUBAR", 25),
+            ("MENUITEM", 5),
+            ("MENUITEMCHECKBOX", 6),
+            ("MENUITEMRADIO", 7),
+            ("METER", 51),
+            ("NAVIGATION", 72),
+            ("NONE", 52),
+            ("NOTE", 53),
+            ("OPTION", 8),
+            ("PARAGRAPH", 54),
+            ("PRESENTATION", 55),
+            ("PROGRESSBAR", 9),
+            ("RADIO", 10),
+            ("RADIOGROUP", 26),
+            ("REGION", 73),
+            ("ROW", 56),
+            ("ROWGROUP", 57),
+            ("ROWHEADER", 58),
+            ("SCROLLBAR", 11),
+            ("SEARCH", 74),
+            ("SEARCHBOX", 12),
+            ("SECTION", 92),
+            ("SEPARATOR", 13),
+            ("SIDEBAR", 91),
+            ("SLIDER", 14),
+            ("SPINBUTTON", 15),
+            ("STATUS", 78),
+            ("STRONG", 59),
+            ("SUBSCRIPT", 60),
+            ("SUPERSCRIPT", 61),
+            ("SWITCH", 16),
+            ("TAB", 17),
+            ("TABLE", 62),
+            ("TABLE_CELL", 94),
+            ("TABLIST", 27),
+            ("TABPANEL", 18),
+            ("TERM", 63),
+            ("TEXTBOX", 19),
+            ("TIME", 64),
+            ("TIMER", 79),
+            ("TOOLBAR", 65),
+            ("TOOLTIP", 66),
+            ("TREE", 28),
+            ("TREEGRID", 29),
+            ("TREEITEM", 20),
+            ("WIDGET", 95),
+        ],
+    ),
+    ("Access", &[("READ_ONLY", 0), ("READ_WRITE", 1)]),
+    ("AgendaItemType", &[("BLOCK", 1), ("NODE", 0)]),
+    (
+        "AgendaMetadata",
+        &[
+            ("musicInfo", 6),
+            ("name", 1),
+            ("targetNodeID", 3),
+            ("timerInfo", 4),
+            ("type", 2),
+            ("voteInfo", 5),
+        ],
+    ),
+    ("AgendaMetadataMap", &[("entries", 1)]),
+    ("AgendaMetadataMapEntry", &[("data", 2), ("id", 1)]),
+    ("AgendaMusicInfo", &[("songID", 1), ("startTimeMs", 2)]),
+    ("AgendaPositionMap", &[("entries", 1)]),
+    ("AgendaPositionMapEntry", &[("id", 1), ("position", 2)]),
+    ("AgendaTimerInfo", &[("timerLength", 1)]),
+    ("AgendaVoteInfo", &[("voteCount", 1)]),
+    ("AgentInfo", &[("logo", 2), ("name", 1), ("oauthClientId", 3)]),
+    ("AiCanvasPrompt", &[("authorId", 2), ("parentNodeIds", 3), ("userPrompt", 1)]),
+    ("AnimationPhase", &[("IN", 0), ("OUT", 1)]),
+    ("AnimationPresetData", &[("animationPresetId", 1), ("timelineDefId", 2)]),
+    ("AnimationPresetId", &[("assetRef", 2), ("guid", 1)]),
+    (
+        "AnimationPresetKeyframeTrackParameter",
+        &[("animationPresetId", 1), ("keyframeTrackId", 2), ("timelineDefId", 3)],
+    ),
+    ("AnimationPresets", &[("presets", 1)]),
+    ("AnimationState", &[("opacity", 1), ("transform", 2)]),
+    (
+        "AnimationTimelineAction",
+        &[("PAUSE", 1), ("PLAY", 0), ("SET_PLAYHEAD", 3), ("TOGGLE_PLAY_PAUSE", 2)],
+    ),
+    (
+        "AnimationType",
+        &[
+            ("FADE", 1),
+            ("NONE", 0),
+            ("SLIDE_FROM_BOTTOM", 5),
+            ("SLIDE_FROM_LEFT", 2),
+            ("SLIDE_FROM_RIGHT", 3),
+            ("SLIDE_FROM_TOP", 4),
+        ],
+    ),
+    (
+        "Annotation",
+        &[("categoryId", 4), ("label", 1), ("labelV2", 3), ("properties", 2)],
+    ),
+    ("AnnotationCategories", &[("items", 2), ("version", 1)]),
+    ("AnnotationCategory", &[("custom", 3), ("id", 1), ("preset", 2)]),
+    (
+        "AnnotationCategoryColor",
+        &[
+            ("BLUE", 5),
+            ("GREEN", 7),
+            ("ORANGE", 1),
+            ("PINK", 3),
+            ("RED", 2),
+            ("TEAL", 6),
+            ("VIOLET", 4),
+            ("YELLOW", 0),
+        ],
+    ),
+    ("AnnotationCategoryCustom", &[("color", 1), ("customColor", 2), ("label", 3)]),
+    (
+        "AnnotationCategoryPreset",
+        &[
+            ("ACCESSIBILITY", 1),
+            ("BEHAVIOR", 2),
+            ("CONTENT", 3),
+            ("DEVELOPMENT", 4),
+            ("INTERACTION", 5),
+            ("NONE", 0),
+        ],
+    ),
+    (
+        "AnnotationMeasurement",
+        &[
+            ("freeText", 9),
+            ("fromNode", 2),
+            ("fromNodeSide", 4),
+            ("id", 1),
+            ("innerOffsetRelative", 6),
+            ("outerOffsetFixed", 7),
+            ("toNode", 3),
+            ("toNodeStablePath", 8),
+            ("toSameSide", 5),
+        ],
+    ),
+    (
+        "AnnotationMeasurementNodeSide",
+        &[("BOTTOM", 1), ("LEFT", 2), ("RIGHT", 3), ("TOP", 0)],
+    ),
+    ("AnnotationProperty", &[("type", 1)]),
+    (
+        "AnnotationPropertyType",
+        &[
+            ("COMPONENT", 23),
+            ("CORNER_RADIUS", 9),
+            ("EFFECT", 10),
+            ("FILL", 0),
+            ("FONT_FAMILY", 13),
+            ("FONT_SIZE", 14),
+            ("FONT_STYLE", 24),
+            ("FONT_WEIGHT", 15),
+            ("GRID_COLUMN_ANCHOR_INDEX", 30),
+            ("GRID_COLUMN_COUNT", 28),
+            ("GRID_COLUMN_GAP", 26),
+            ("GRID_COLUMN_SPAN", 32),
+            ("GRID_ROW_ANCHOR_INDEX", 29),
+            ("GRID_ROW_COUNT", 27),
+            ("GRID_ROW_GAP", 25),
+            ("GRID_ROW_SPAN", 31),
+            ("HEIGHT", 3),
+            ("LETTER_SPACING", 17),
+            ("LINE_HEIGHT", 16),
+            ("MAX_HEIGHT", 7),
+            ("MAX_WIDTH", 6),
+            ("MIN_HEIGHT", 5),
+            ("MIN_WIDTH", 4),
+            ("OPACITY", 22),
+            ("STACK_ALIGNMENT", 21),
+            ("STACK_MODE", 20),
+            ("STACK_PADDING", 19),
+            ("STACK_SPACING", 18),
+            ("STROKE", 1),
+            ("STROKE_WIDTH", 8),
+            ("TEXT_ALIGN_HORIZONTAL", 12),
+            ("TEXT_STYLE", 11),
+            ("WIDTH", 2),
+        ],
+    ),
+    (
+        "AppearBehavior",
+        &[
+            ("direction", 2),
+            ("enterState", 5),
+            ("enterTransition", 4),
+            ("exitState", 7),
+            ("exitTransition", 6),
+            ("isDeleted", 10),
+            ("otherLayer", 3),
+            ("playsOnce", 8),
+            ("playsOnceVar", 9),
+            ("trigger", 1),
+        ],
+    ),
+    (
+        "AppearBehaviorTrigger",
+        &[
+            ("OTHER_LAYER_IN_VIEW", 3),
+            ("PAGE_LOAD", 1),
+            ("SCROLL_DIRECTION", 4),
+            ("THIS_LAYER_IN_VIEW", 2),
+        ],
+    ),
+    ("AprilFunCursor", &[("id", 1), ("trailEnabled", 2)]),
+    ("AprilFunFigPal", &[("customization", 1), ("name", 2)]),
+    ("ArcData", &[("endingAngle", 2), ("innerRadius", 3), ("startingAngle", 1)]),
+    (
+        "AssetId",
+        &[
+            ("assetRef", 2),
+            ("guid", 1),
+            ("stateGroupId", 3),
+            ("styleId", 4),
+            ("symbolId", 5),
+            ("variableId", 6),
+            ("variableSetId", 7),
+        ],
+    ),
+    ("AssetIdEntry", &[("assetId", 2), ("assetKey", 1)]),
+    ("AssetIdMap", &[("entries", 1)]),
+    ("AssetRef", &[("key", 1), ("version", 2)]),
+    ("Axis", &[("X", 0), ("Y", 1)]),
+    (
+        "BackfillError",
+        &[
+            ("NONE", 0),
+            ("PASTE_FAILED", 3),
+            ("PERMANENTLY_FAILED", 2),
+            ("TRANSIENT_RETRYING", 1),
+        ],
+    ),
+    (
+        "Baseline",
+        &[
+            ("endCharacter", 6),
+            ("firstCharacter", 5),
+            ("ignoreLeadingTrim", 8),
+            ("lineAscent", 7),
+            ("lineHeight", 4),
+            ("lineY", 3),
+            ("position", 1),
+            ("width", 2),
+        ],
+    ),
+    (
+        "BehaviorTransition",
+        &[
+            ("delay", 4),
+            ("delayVar", 6),
+            ("easingFunction", 2),
+            ("easingType", 1),
+            ("transitionDuration", 3),
+            ("transitionDurationVar", 5),
+        ],
+    ),
+    ("BezierHandles", &[("p1x", 1), ("p1y", 2), ("p2x", 3), ("p2y", 4)]),
+    (
+        "BlendMode",
+        &[
+            ("COLOR", 17),
+            ("COLOR_BURN", 5),
+            ("COLOR_DODGE", 9),
+            ("DARKEN", 2),
+            ("DIFFERENCE", 13),
+            ("EXCLUSION", 14),
+            ("HARD_LIGHT", 12),
+            ("HUE", 15),
+            ("LIGHTEN", 6),
+            ("LINEAR_BURN", 4),
+            ("LINEAR_DODGE", 8),
+            ("LUMINOSITY", 18),
+            ("MULTIPLY", 3),
+            ("NORMAL", 1),
+            ("OVERLAY", 10),
+            ("PASS_THROUGH", 0),
+            ("SATURATION", 16),
+            ("SCREEN", 7),
+            ("SOFT_LIGHT", 11),
+        ],
+    ),
+    ("Blob", &[("bytes", 1)]),
+    ("Blockquote", &[("quoteMarkBounds", 2), ("styleID", 3), ("verticalBar", 1)]),
+    ("BlurOpType", &[("NORMAL", 0), ("PROGRESSIVE", 1)]),
+    ("BooleanOperation", &[("INTERSECT", 1), ("SUBTRACT", 2), ("UNION", 0), ("XOR", 3)]),
+    ("BrushOrientation", &[("FORWARD", 0), ("REVERSE", 1)]),
+    ("BrushType", &[("SCATTER", 1), ("STRETCH", 0)]),
+    ("BulletType", &[("INDENT", 2), ("NO_LIST", 3), ("ORDERED", 0), ("UNORDERED", 1)]),
+    ("BuzzApprovalAssetEntry", &[("approved", 2), ("assetNodeId", 1)]),
+    (
+        "BuzzApprovalChange",
+        &[("assetEntries", 1), ("canvasGridNodeId", 2), ("requestId", 3)],
+    ),
+    (
+        "BuzzApprovalNodeStatus",
+        &[("APPROVED", 2), ("CHANGES_REQUESTED", 3), ("IN_REVIEW", 1), ("NONE", 0)],
+    ),
+    (
+        "BuzzApprovalNodeStatusInfo",
+        &[
+            ("approvalRevokedAtHistory", 3),
+            ("currentStatus", 1),
+            ("wasPreviouslyApproved", 2),
+        ],
+    ),
+    (
+        "BuzzApprovalRequestInfo",
+        &[
+            ("assetsInRequest", 7),
+            ("note", 6),
+            ("requestId", 1),
+            ("requestedAt", 3),
+            ("requesterUserId", 2),
+            ("reviewerUserIds", 4),
+            ("title", 5),
+        ],
+    ),
+    ("BuzzApprovalRequests", &[("requests", 1)]),
+    ("CMSAlias", &[("collectionId", 1), ("fieldId", 3), ("itemId", 2), ("type", 4)]),
+    ("CMSConsumptionField", &[("MISSING", 0), ("TEXT_DATA", 1)]),
+    ("CMSConsumptionMap", &[("entries", 1)]),
+    ("CMSConsumptionMapEntry", &[("cmsFieldId", 2), ("consumptionField", 1)]),
+    ("CMSFieldOrderBy", &[("ASCENDING", 0), ("DESCENDING", 1)]),
+    ("CMSFilterCritera", &[("filters", 2), ("matchType", 1)]),
+    ("CMSFilterCriteriaMatchType", &[("MATCH_ALL", 0), ("MATCH_ANY", 1)]),
+    ("CMSItemPageTarget", &[("cmsItemId", 2), ("fieldSchemaId", 3), ("nodeId", 1)]),
+    ("CMSRichTextDescriptor", &[("fontNameVariants", 2), ("textStyleId", 1)]),
+    (
+        "CMSRichTextStyleClass",
+        &[
+            ("BLOCKQUOTE", 8),
+            ("HEADING1", 0),
+            ("HEADING2", 1),
+            ("HEADING3", 2),
+            ("HEADING4", 3),
+            ("HEADING5", 4),
+            ("HEADING6", 5),
+            ("LINK", 7),
+            ("PARAGRAPH", 6),
+        ],
+    ),
+    ("CMSRichTextStyleEntry", &[("styleClass", 1), ("textDescriptor", 2)]),
+    ("CMSRichTextStyleMap", &[("entries", 1)]),
+    (
+        "CMSSelector",
+        &[("cmsCollectionId", 1), ("filterCriteria", 2), ("limit", 4), ("sorts", 3)],
+    ),
+    ("CMSSelectorFilter", &[("cmsFieldId", 1), ("comparisonValue", 3), ("op", 2)]),
+    ("CMSSelectorFilterOperator", &[("EQUALS", 0)]),
+    ("CMSSelectorSort", &[("cmsFieldId", 1), ("orderBy", 2)]),
+    ("CanvasNodeId", &[("guid", 1), ("stateGroupId", 3), ("symbolId", 2)]),
+    ("ChatMessage", &[("previousText", 2), ("text", 1)]),
+    (
+        "ChildReadingDirection",
+        &[("LEFT_TO_RIGHT", 1), ("NONE", 0), ("RIGHT_TO_LEFT", 2)],
+    ),
+    ("Circle", &[("center", 1), ("radius", 2)]),
+    ("CirclePoint", &[("angle", 3), ("center", 1), ("radius", 2)]),
+    (
+        "CirclePointConfig",
+        &[
+            ("maxRadius", 5),
+            ("minRadius", 4),
+            ("mode", 1),
+            ("positionUnit", 2),
+            ("radiusUnit", 3),
+        ],
+    ),
+    ("Click", &[("id", 1), ("point", 2)]),
+    (
+        "ClientBroadcast",
+        &[
+            ("cursorReaction", 2),
+            ("music", 6),
+            ("presenter", 4),
+            ("prototypePresenter", 5),
+            ("sessionID", 1),
+            ("timer", 3),
+        ],
+    ),
+    (
+        "ClientRenderedMetadata",
+        &[
+            ("loadID", 1),
+            ("reconnectID", 4),
+            ("trackingSessionId", 2),
+            ("trackingSessionSequenceId", 3),
+        ],
+    ),
+    (
+        "ClipboardSelectionRegion",
+        &[
+            ("enclosingFrameOffset", 3),
+            ("focusType", 5),
+            ("nodes", 2),
+            ("parent", 1),
+            ("pasteIsPartiallyOutsideEnclosingFrame", 4),
+        ],
+    ),
+    (
+        "CodeBehavior",
+        &[("codeComponentId", 1), ("componentPropAssignments", 2), ("isDeleted", 3)],
+    ),
+    (
+        "CodeBehaviorData",
+        &[("apiVersion", 5), ("category", 4), ("icon", 2), ("name", 1), ("nodeTypes", 3)],
+    ),
+    (
+        "CodeBlockLanguage",
+        &[
+            ("BASH", 14),
+            ("CPP", 1),
+            ("CSS", 3),
+            ("GO", 9),
+            ("GRAPHQL", 7),
+            ("HTML", 5),
+            ("JAVASCRIPT", 4),
+            ("JSON", 6),
+            ("KOTLIN", 12),
+            ("MARKDOWN", 16),
+            ("PLAINTEXT", 15),
+            ("PYTHON", 8),
+            ("RUBY", 2),
+            ("RUST", 13),
+            ("SQL", 10),
+            ("SWIFT", 11),
+            ("TYPESCRIPT", 0),
+        ],
+    ),
+    (
+        "CodeBlockTheme",
+        &[
+            ("DRACULA", 1),
+            ("DUOTONE_EARTH", 4),
+            ("DUOTONE_FOREST", 5),
+            ("DUOTONE_LIGHT", 6),
+            ("DUOTONE_SEA", 2),
+            ("DUOTONE_SPACE", 3),
+            ("FIGJAM_DARK", 0),
+        ],
+    ),
+    ("CodeComponentId", &[("assetRef", 2), ("guid", 1)]),
+    (
+        "CodeEmbedInfo",
+        &[
+            ("isPublishedSite", 5),
+            ("srcUrl", 2),
+            ("thumbnailImageHash", 4),
+            ("title", 3),
+            ("url", 1),
+        ],
+    ),
+    ("CodeExample", &[("codeExportName", 2), ("exampleName", 1)]),
+    ("CodeFileId", &[("assetRef", 2), ("guid", 1)]),
+    ("CodeLibraryId", &[("assetRef", 2), ("guid", 1)]),
+    (
+        "CodeObjectType",
+        &[
+            ("ANIMATION_PRESET", 3),
+            ("CUSTOM_EFFECT", 5),
+            ("CUSTOM_FILL", 8),
+            ("NATIVE_LAYER", 2),
+            ("PLUGIN", 6),
+            ("TOOL", 4),
+            ("WEB_INTERACTION", 1),
+            ("WEB_LAYER", 0),
+            ("WEB_LAYER_GENERIC", 7),
+        ],
+    ),
+    ("CodeOutputLayer", &[("node", 1)]),
+    (
+        "CodeSnapshot",
+        &[
+            ("canvasSize", 5),
+            ("devicePixelRatio", 4),
+            ("invalidatedAt", 7),
+            ("layoutSize", 3),
+            ("offset", 2),
+            ("paints", 1),
+            ("state", 6),
+        ],
+    ),
+    ("CodeSnapshotLayers", &[("invalidatedAt", 2), ("layers", 3), ("state", 1)]),
+    (
+        "CodeSnapshotState",
+        &[
+            ("INITIAL", 0),
+            ("LLM_IN_PROGRESS", 4),
+            ("OK", 2),
+            ("SNAPSHOTTING", 1),
+            ("SNAPSHOT_ERROR", 3),
+        ],
+    ),
+    (
+        "CodeSourceInfo",
+        &[
+            ("captureMode", 4),
+            ("linkedSnapshotId", 3),
+            ("originNodeId", 2),
+            ("originReferenceId", 1),
+            ("sourceBlobRef", 5),
+            ("sourceElementId", 6),
+        ],
+    ),
+    ("CodeSyntaxMap", &[("entries", 1)]),
+    ("CodeSyntaxMapEntry", &[("platform", 1), ("value", 2)]),
+    ("CodeSyntaxPlatform", &[("ANDROID", 1), ("WEB", 0), ("iOS", 2)]),
+    (
+        "CollaborativePlainText",
+        &[
+            ("changesToAppend", 4),
+            ("historyOpsWithIds", 1),
+            ("historyOpsWithLoc", 2),
+            ("historyStringContentBuffer", 3),
+        ],
+    ),
+    ("CollaborativeTextOpID", &[("counterID", 2), ("sessionID", 1)]),
+    (
+        "CollaborativeTextOpRun",
+        &[
+            ("content", 6),
+            ("id", 1),
+            ("parentIds", 2),
+            ("range", 4),
+            ("rangeShouldBeIteratedInReverse", 5),
+            ("rebasedOnOpIds", 7),
+            ("rebasedRange", 8),
+            ("type", 3),
+        ],
+    ),
+    ("CollaborativeTextOpType", &[("DELETE", 1), ("INSERT", 0)]),
+    (
+        "CollaborativeTextSelection",
+        &[
+            ("caretAtFront", 4),
+            ("field", 2),
+            ("node", 1),
+            ("selectedRange", 3),
+            ("textVersion", 5),
+        ],
+    ),
+    (
+        "CollaborativeTextStrippedOpRunWithIDs",
+        &[("firstId", 1), ("parentIds", 3), ("rebasedOnOpIds", 4), ("runLength", 2)],
+    ),
+    (
+        "CollaborativeTextStrippedOpRunWithLoc",
+        &[
+            ("contentBytesInBuffer", 4),
+            ("range", 2),
+            ("rangeShouldBeIteratedInReverse", 3),
+            ("rebasedRange", 5),
+            ("type", 1),
+        ],
+    ),
+    ("Color", &[("a", 4), ("b", 3), ("g", 2), ("r", 1)]),
+    ("ColorArray", &[("colors", 1)]),
+    ("ColorArrayConfig", &[("maxLength", 2), ("minLength", 1)]),
+    ("ColorPoint", &[("color", 2), ("point", 1)]),
+    ("ColorPointConfig", &[("mode", 1), ("unit", 2)]),
+    ("ColorProfile", &[("DISPLAY_P3", 1), ("SRGB", 0)]),
+    ("ColorStop", &[("color", 1), ("position", 2)]),
+    ("ColorStopVar", &[("color", 1), ("colorVar", 2), ("position", 3)]),
+    (
+        "ComponentPropAssignment",
+        &[("defID", 1), ("legacyDerivedTextData", 4), ("value", 2), ("varValue", 3)],
+    ),
+    (
+        "ComponentPropDef",
+        &[
+            ("colorArrayConfig", 13),
+            ("description", 11),
+            ("id", 1),
+            ("initialValue", 3),
+            ("isDeleted", 7),
+            ("name", 2),
+            ("parameterConfig", 10),
+            ("parentPropDefId", 5),
+            ("preferredValues", 8),
+            ("slotPropConfig", 12),
+            ("sortPosition", 4),
+            ("type", 6),
+            ("varValue", 9),
+        ],
+    ),
+    (
+        "ComponentPropNodeField",
+        &[
+            ("INHERIT_FILL_STYLE_ID", 3),
+            ("OVERRIDDEN_SYMBOL_ID", 2),
+            ("SLOT_CONTENT_ID", 4),
+            ("TEXT_DATA", 1),
+            ("VISIBLE", 0),
+        ],
+    ),
+    ("ComponentPropPreferredValues", &[("instanceSwapValues", 2), ("stringValues", 1)]),
+    (
+        "ComponentPropRef",
+        &[
+            ("componentPropNodeField", 4),
+            ("defID", 2),
+            ("isDeleted", 5),
+            ("nodeField", 1),
+            ("zombieFallbackName", 3),
+        ],
+    ),
+    (
+        "ComponentPropType",
+        &[
+            ("BOOL", 0),
+            ("CIRCLE", 12),
+            ("CIRCLE_POINT", 14),
+            ("COLOR", 2),
+            ("COLOR_ARRAY", 9),
+            ("COLOR_POINT", 16),
+            ("EASING", 8),
+            ("GRADIENT", 15),
+            ("IMAGE", 6),
+            ("INSTANCE_SWAP", 3),
+            ("LINE", 11),
+            ("NUMBER", 5),
+            ("ROTATION_3D", 13),
+            ("SLOT", 7),
+            ("TEXT", 1),
+            ("VARIANT", 4),
+            ("VECTOR", 10),
+        ],
+    ),
+    (
+        "ComponentPropValue",
+        &[
+            ("boolValue", 1),
+            ("circlePointValue", 10),
+            ("circleValue", 8),
+            ("colorPointValue", 12),
+            ("easingData", 5),
+            ("floatValue", 4),
+            ("gradientValue", 11),
+            ("guidValue", 3),
+            ("lineValue", 7),
+            ("rotation3DValue", 9),
+            ("textValue", 2),
+            ("vectorValue", 6),
+        ],
+    ),
+    ("ConditionalActions", &[("actions", 1), ("condition", 2)]),
+    (
+        "ConnectionType",
+        &[
+            ("BACK", 3),
+            ("CLOSE", 4),
+            ("CONDITIONAL", 7),
+            ("INTERNAL_NODE", 1),
+            ("NONE", 0),
+            ("OBJECT_ANIMATION", 9),
+            ("SET_VARIABLE", 5),
+            ("SET_VARIABLE_MODE", 8),
+            ("UPDATE_ANIMATION_TIMELINE_STATE", 10),
+            ("UPDATE_MEDIA_RUNTIME", 6),
+            ("URL", 2),
+        ],
+    ),
+    ("ConnectorControlPoint", &[("axis", 2), ("position", 1)]),
+    (
+        "ConnectorEndpoint",
+        &[("endpointNodeID", 1), ("magnet", 3), ("position", 2), ("relativePosition", 4)],
+    ),
+    ("ConnectorLineStyle", &[("CURVED", 2), ("ELBOWED", 0), ("STRAIGHT", 1)]),
+    (
+        "ConnectorMagnet",
+        &[
+            ("ABSOLUTE", 9),
+            ("AUTO", 1),
+            ("AUTO_HORIZONTAL", 7),
+            ("BOTTOM", 4),
+            ("CENTER", 6),
+            ("EDGE", 8),
+            ("LEFT", 3),
+            ("NONE", 0),
+            ("RIGHT", 5),
+            ("TOP", 2),
+        ],
+    ),
+    ("ConnectorOffAxisOffset", &[("ABOVE", 1), ("BELOW", 2), ("NONE", 0)]),
+    ("ConnectorTextMidpoint", &[("offAxisOffset", 3), ("offset", 2), ("section", 1)]),
+    ("ConnectorTextSection", &[("MIDDLE_TO_END", 1), ("MIDDLE_TO_START", 0)]),
+    ("ConnectorType", &[("DIAGRAM", 1), ("MANUAL", 0)]),
+    (
+        "ConstraintType",
+        &[
+            ("CENTER", 1),
+            ("FIXED_MAX", 6),
+            ("FIXED_MIN", 5),
+            ("MAX", 2),
+            ("MIN", 0),
+            ("SCALE", 4),
+            ("STRETCH", 3),
+        ],
+    ),
+    ("CookieBannerComponentType", &[("BANNER", 0), ("MODAL", 1)]),
+    (
+        "CookieBannerSettings",
+        &[
+            ("componentType", 2),
+            ("enabled", 1),
+            ("locale", 11),
+            ("policyLink", 10),
+            ("policyUrl", 8),
+            ("text", 9),
+            ("triggerComponentType", 7),
+            ("triggerXAlignment", 5),
+            ("triggerYAlignment", 6),
+            ("xAlignment", 3),
+            ("yAlignment", 4),
+        ],
+    ),
+    (
+        "CookieBannerText",
+        &[
+            ("acceptText", 5),
+            ("acknowledgeText", 6),
+            ("analyticsDescription", 12),
+            ("analyticsText", 11),
+            ("bannerDisclaimerExplicit", 2),
+            ("bannerDisclaimerImplicit", 3),
+            ("bannerHeader", 1),
+            ("manageText", 7),
+            ("marketingDescription", 16),
+            ("marketingText", 15),
+            ("necessaryDescription", 10),
+            ("necessaryText", 9),
+            ("policyLabel", 4),
+            ("preferencesDescription", 14),
+            ("preferencesText", 13),
+            ("rejectText", 8),
+            ("saveLabel", 17),
+            ("triggerLabel", 18),
+        ],
+    ),
+    ("CookieXAlignment", &[("CENTER", 1), ("LEFT", 0), ("RIGHT", 2)]),
+    ("CookieYAlignment", &[("BOTTOM", 2), ("CENTER", 1), ("TOP", 0)]),
+    ("CooperRevertData", &[("originalValues", 1)]),
+    ("CooperTemplateData", &[("type", 1)]),
+    (
+        "CooperTemplateType",
+        &[
+            ("BANNER_STANDARD", 36),
+            ("BANNER_ULTRAWIDE", 38),
+            ("BANNER_WIDE", 37),
+            ("CARD_HORIZONTAL", 32),
+            ("CARD_VERTICAL", 33),
+            ("CUSTOM", 0),
+            ("FACEBOOK_AD_PORTRAIT", 10),
+            ("FACEBOOK_AD_SQUARE", 11),
+            ("FACEBOOK_COVER_PHOTO", 8),
+            ("FACEBOOK_EVENT_COVER", 9),
+            ("FACEBOOK_POST", 7),
+            ("FACEBOOK_POST_PORTRAIT", 48),
+            ("FACEBOOK_POST_SQUARE", 47),
+            ("FACEBOOK_STORY", 49),
+            ("GOOGLE_BANNER_LEADERBOARD_AD", 56),
+            ("GOOGLE_BILLBOARD_AD", 55),
+            ("GOOGLE_HALF_PAGE_AD", 53),
+            ("GOOGLE_LARGE_AD", 28),
+            ("GOOGLE_LARGE_LEADERBOARD_AD", 54),
+            ("GOOGLE_LARGE_MOBILE_BANNER_AD", 59),
+            ("GOOGLE_LEADERBOARD_AD", 27),
+            ("GOOGLE_MED_AD", 29),
+            ("GOOGLE_MOBILE_BANNER_AD", 30),
+            ("GOOGLE_MOBILE_INTERSTITIAL_AD", 60),
+            ("GOOGLE_MOBILE_LEADERBOARD_BANNER_AD", 58),
+            ("GOOGLE_MOBILE_MED_RECTANGLE_AD", 61),
+            ("GOOGLE_NARROW_SKYSCRAPER_AD", 52),
+            ("GOOGLE_SKYSCRAPER_AD", 31),
+            ("GOOGLE_SMALL_SQUARE_AD", 51),
+            ("GOOGLE_SQUARE_AD", 50),
+            ("GOOGLE_TOP_BANNER_AD", 57),
+            ("INSTA_AD", 6),
+            ("INSTA_AD_PORTRAIT", 44),
+            ("INSTA_POST_PORTRAIT", 4),
+            ("INSTA_POST_SQUARE", 3),
+            ("INSTA_POST_TALL_PORTRAIT", 45),
+            ("INSTA_REEL_COVER", 41),
+            ("INSTA_STORY", 5),
+            ("LINKEDIN_AD_LANDSCAPE", 20),
+            ("LINKEDIN_AD_SQUARE", 21),
+            ("LINKEDIN_AD_VERTICAL", 22),
+            ("LINKEDIN_ARTICLE_BANNER", 19),
+            ("LINKEDIN_POST", 2),
+            ("LINKEDIN_POST_LANDSCAPE", 17),
+            ("LINKEDIN_POST_PORTRAIT", 16),
+            ("LINKEDIN_POST_SQUARE", 15),
+            ("LINKEDIN_PROFILE_BANNER", 18),
+            ("NAME_TAG_LANDSCAPE", 40),
+            ("NAME_TAG_PORTRAIT", 39),
+            ("PINTEREST_AD_PIN", 12),
+            ("PINTEREST_AD_SQUARE", 64),
+            ("PINTEREST_PIN_SQUARE", 63),
+            ("PINTEREST_PIN_STANDARD", 62),
+            ("POSTER", 35),
+            ("PRINT_A4", 65),
+            ("PRINT_US_LETTER", 34),
+            ("TIKTOK_POST", 43),
+            ("TWITCH_BANNER", 26),
+            ("TWITTER_BANNER", 13),
+            ("TWITTER_POST", 1),
+            ("TWITTER_POST_SQUARE", 46),
+            ("YOUTUBE_AD", 25),
+            ("YOUTUBE_BANNER", 24),
+            ("YOUTUBE_THUMBNAIL", 23),
+            ("ZOOM_BACKGROUND", 42),
+        ],
+    ),
+    (
+        "CursorBehavior",
+        &[("cursorGuid", 3), ("hotspotX", 1), ("hotspotY", 2), ("isDeleted", 4)],
+    ),
+    ("CursorReaction", &[("imageUrl", 1)]),
+    ("CustomEffectData", &[("customEffectId", 1)]),
+    ("CustomEffectId", &[("assetRef", 2), ("guid", 1)]),
+    ("CustomEffects", &[("customEffects", 1)]),
+    (
+        "CustomToolArtifactRef",
+        &[
+            ("customToolId", 1),
+            ("customToolVersion", 2),
+            ("publishedCustomToolId", 3),
+            ("publishedCustomToolVersionId", 4),
+        ],
+    ),
+    ("DashMode", &[("CLIP", 0), ("STRETCH", 1)]),
+    ("Decoration", &[("rects", 1), ("styleID", 2)]),
+    ("DerivedBreakpointData", &[("overrides", 1)]),
+    ("DerivedImmutableFrameData", &[("overrides", 1), ("version", 2)]),
+    ("DerivedJsxData", &[("overrides", 1)]),
+    (
+        "DerivedTextData",
+        &[
+            ("baselines", 2),
+            ("blockquotes", 5),
+            ("decorations", 4),
+            ("derivedLines", 12),
+            ("fontMetaData", 6),
+            ("glyphs", 3),
+            ("hyperlinkBoxes", 7),
+            ("layoutSize", 1),
+            ("logicalIndexToCharacterOffsetMap", 10),
+            ("mentionBoxes", 11),
+            ("truncatedHeight", 9),
+            ("truncationStartIndex", 8),
+        ],
+    ),
+    ("DerivedTextLineData", &[("directionality", 1)]),
+    ("DesignFullPageViewState", &[("DESIGN_SYSTEM", 1), ("NONE", 0), ("VARIABLES", 2)]),
+    (
+        "DeveloperRelatedLink",
+        &[("fileKey", 2), ("linkName", 3), ("linkUrl", 4), ("nodeId", 1)],
+    ),
+    ("DeviceRotation", &[("CCW_90", 1), ("NONE", 0)]),
+    ("DiagramLayoutPaused", &[("NO", 0), ("YES", 1)]),
+    ("DiagramLayoutRuleType", &[("NONE", 0), ("TREE", 1)]),
+    ("DiagramParentIndex", &[("guid", 1), ("position", 2)]),
+    (
+        "DiffChunk",
+        &[
+            ("basisParentHierarchy", 8),
+            ("basisParentHierarchyGuids", 10),
+            ("canvasId", 4),
+            ("canvasIsInternal", 6),
+            ("canvasName", 5),
+            ("chunksAffectingThisChunk", 7),
+            ("displayNode", 3),
+            ("nodeChanges", 1),
+            ("parentHierarchy", 9),
+            ("parentHierarchyGuids", 11),
+            ("phase", 2),
+        ],
+    ),
+    (
+        "DiffPayload",
+        &[
+            ("basisParentNodeChanges", 5),
+            ("blobs", 2),
+            ("diffBasis", 4),
+            ("diffChunks", 3),
+            ("diffType", 7),
+            ("nodeChanges", 1),
+            ("parentNodeChanges", 6),
+        ],
+    ),
+    ("DiffType", &[("BRANCHING", 0), ("NODE_CHANGES_ONLY", 1)]),
+    ("Directionality", &[("LTR", 0), ("RTL", 1)]),
+    ("DirectionalityIntent", &[("EXPLICIT", 1), ("IMPLICIT", 0)]),
+    ("DocumentColorProfile", &[("DISPLAY_P3", 2), ("LEGACY", 0), ("SRGB", 1)]),
+    ("DynamicStrokeSettings", &[("frequency", 1), ("smoothen", 3), ("wiggle", 2)]),
+    ("EasingData", &[("easingType", 1), ("easingValue", 2)]),
+    (
+        "EasingType",
+        &[
+            ("CUSTOM_CUBIC", 7),
+            ("CUSTOM_SPRING", 10),
+            ("GENTLE_SPRING", 9),
+            ("HOLD", 14),
+            ("INOUT_BACK_CUBIC", 6),
+            ("INOUT_CUBIC", 2),
+            ("IN_BACK_CUBIC", 4),
+            ("IN_CUBIC", 0),
+            ("LINEAR", 3),
+            ("OUT_BACK_CUBIC", 5),
+            ("OUT_CUBIC", 1),
+            ("SPRING", 8),
+            ("SPRING_PRESET_ONE", 11),
+            ("SPRING_PRESET_THREE", 13),
+            ("SPRING_PRESET_TWO", 12),
+        ],
+    ),
+    (
+        "EditInfo",
+        &[("createdAt", 4), ("lastEditedAt", 3), ("timestampIso8601", 1), ("userId", 2)],
+    ),
+    ("EditScope", &[("editorType", 3), ("label", 2), ("type", 1)]),
+    ("EditScopeInfo", &[("editScopeStacks", 1), ("snapshots", 2)]),
+    ("EditScopeSnapshot", &[("frames", 1), ("nodeChangeFieldNumbers", 2)]),
+    ("EditScopeStack", &[("stack", 1)]),
+    (
+        "EditScopeType",
+        &[
+            ("AI", 8),
+            ("AUTOSAVE", 7),
+            ("INVALID", 0),
+            ("ONBOARDING", 6),
+            ("PLUGIN", 3),
+            ("REST_API", 5),
+            ("SYSTEM", 4),
+            ("TEST_SETUP", 1),
+            ("USER", 2),
+        ],
+    ),
+    (
+        "EditorType",
+        &[
+            ("COOPER", 5),
+            ("DESIGN", 0),
+            ("DEV_HANDOFF", 3),
+            ("FIGMAKE", 7),
+            ("FIGSPEC", 8),
+            ("ILLUSTRATION", 6),
+            ("SITES", 4),
+            ("SLIDES", 2),
+            ("WHITEBOARD", 1),
+        ],
+    ),
+    (
+        "Effect",
+        &[
+            ("axis", 16),
+            ("bevelSize", 33),
+            ("blendMode", 6),
+            ("blurOpType", 19),
+            ("chromaticAberration", 34),
+            ("chromaticAberrationVar", 40),
+            ("clipToShape", 23),
+            ("color", 2),
+            ("colorVar", 10),
+            ("componentPropAssignments", 44),
+            ("count", 14),
+            ("customEffectId", 43),
+            ("density", 25),
+            ("densityVar", 52),
+            ("effectOpacityVar", 53),
+            ("endOffset", 28),
+            ("endOffsetXVar", 48),
+            ("endOffsetYVar", 49),
+            ("id", 55),
+            ("noiseSize", 22),
+            ("noiseSizeXVar", 50),
+            ("noiseSizeYVar", 51),
+            ("noiseType", 26),
+            ("offset", 3),
+            ("opacity", 27),
+            ("order", 18),
+            ("radius", 4),
+            ("radiusVar", 9),
+            ("reflectionDistance", 35),
+            ("refractionIntensity", 36),
+            ("refractionIntensityVar", 42),
+            ("refractionRadius", 30),
+            ("refractionRadiusVar", 37),
+            ("repeatType", 15),
+            ("secondaryColor", 24),
+            ("secondaryColorVar", 54),
+            ("seed", 29),
+            ("showShadowBehindNode", 8),
+            ("specularAngle", 31),
+            ("specularAngleVar", 38),
+            ("specularIntensity", 32),
+            ("specularIntensityVar", 39),
+            ("splayVar", 41),
+            ("spread", 7),
+            ("spreadVar", 11),
+            ("startOffset", 20),
+            ("startOffsetXVar", 46),
+            ("startOffsetYVar", 47),
+            ("startRadius", 21),
+            ("startRadiusVar", 45),
+            ("type", 1),
+            ("unitType", 17),
+            ("visible", 5),
+            ("xVar", 12),
+            ("yVar", 13),
+        ],
+    ),
+    ("EffectAxis", &[("X", 0), ("X_AND_Y", 2), ("Y", 1)]),
+    (
+        "EffectType",
+        &[
+            ("BACKGROUND_BLUR", 3),
+            ("CUSTOM", 9),
+            ("DROP_SHADOW", 1),
+            ("FOREGROUND_BLUR", 2),
+            ("GLASS", 8),
+            ("GRAIN", 6),
+            ("INNER_SHADOW", 0),
+            ("NOISE", 7),
+            ("REPEAT", 4),
+            ("SYMMETRY", 5),
+        ],
+    ),
+    (
+        "EmbedData",
+        &[
+            ("description", 12),
+            ("embedType", 7),
+            ("embedVersionId", 13),
+            ("faviconImageHash", 9),
+            ("height", 6),
+            ("isPublishedSite", 14),
+            ("originalText", 11),
+            ("provider", 10),
+            ("srcUrl", 2),
+            ("thumbnailImageHash", 8),
+            ("thumbnailUrl", 4),
+            ("title", 3),
+            ("url", 1),
+            ("width", 5),
+        ],
+    ),
+    ("EmbeddedPrototypeData", &[("nodeId", 1), ("sessionId", 2)]),
+    ("EmojiImageSet", &[("APPLE", 0), ("NOTO", 1)]),
+    (
+        "EncodedOffsetsIndex",
+        &[
+            ("blobsFieldOffset", 3),
+            ("nodeChangeOffsets", 4),
+            ("nodeChangesFieldLength", 2),
+            ("nodeChangesFieldOffset", 1),
+        ],
+    ),
+    ("ExportBackgroundType", &[("GRID", 2), ("SOLID", 0), ("TRANSPARENT", 1)]),
+    (
+        "ExportColorProfile",
+        &[("CMYK", 3), ("DISPLAY_P3_V4", 2), ("DOCUMENT", 0), ("SRGB", 1)],
+    ),
+    ("ExportConstraint", &[("type", 1), ("value", 2)]),
+    (
+        "ExportConstraintType",
+        &[("CONTENT_HEIGHT", 2), ("CONTENT_SCALE", 0), ("CONTENT_WIDTH", 1)],
+    ),
+    ("ExportSVGIDMode", &[("ALWAYS", 1), ("IF_NEEDED", 0)]),
+    (
+        "ExportSettings",
+        &[
+            ("backgroundType", 15),
+            ("colorProfile", 10),
+            ("constraint", 3),
+            ("contentsOnly", 7),
+            ("frameRate", 13),
+            ("imageType", 2),
+            ("loopCount", 14),
+            ("quality", 11),
+            ("suffix", 1),
+            ("svgDataName", 4),
+            ("svgForceStrokeMasks", 8),
+            ("svgIDMode", 5),
+            ("svgOutlineText", 6),
+            ("useAbsoluteBounds", 9),
+            ("useBicubicSampler", 12),
+        ],
+    ),
+    ("Expression", &[("expressionArguments", 2), ("expressionFunction", 1)]),
+    (
+        "ExpressionFunction",
+        &[
+            ("ADDITION", 0),
+            ("AND", 11),
+            ("COMPOSE_COLOR", 20),
+            ("DIVIDE", 4),
+            ("EQUALS", 5),
+            ("GREATER_THAN", 9),
+            ("GREATER_THAN_OR_EQUAL", 10),
+            ("IS_TRUTHY", 18),
+            ("KEYFRAME", 19),
+            ("LESS_THAN", 7),
+            ("LESS_THAN_OR_EQUAL", 8),
+            ("MULTIPLY", 3),
+            ("NEGATE", 17),
+            ("NOT", 13),
+            ("NOT_EQUAL", 6),
+            ("OR", 12),
+            ("RESOLVE_VARIANT", 2),
+            ("STRINGIFY", 14),
+            ("SUBTRACTION", 1),
+            ("TERNARY", 15),
+            ("VAR_MODE_LOOKUP", 16),
+        ],
+    ),
+    ("FileUpdate", &[("contents", 2), ("isDeleted", 3), ("name", 1)]),
+    (
+        "FilterColorAdjust",
+        &[
+            ("detail", 4),
+            ("exposure", 5),
+            ("highlights", 3),
+            ("shadows", 2),
+            ("temperature", 7),
+            ("tint", 1),
+            ("vibrance", 8),
+            ("vignette", 6),
+        ],
+    ),
+    ("FirstDraftData", &[("generationId", 1), ("kit", 2)]),
+    ("FirstDraftKit", &[("key", 1), ("type", 2)]),
+    ("FirstDraftKitElementData", &[("type", 1)]),
+    (
+        "FirstDraftKitElementType",
+        &[("BUILDING_BLOCK", 1), ("GROUPED_COMPONENT", 2), ("NONE", 0)],
+    ),
+    ("FirstDraftKitType", &[("LIBRARY", 1), ("LOCAL", 0), ("NONE", 2)]),
+    (
+        "FixedOrderTransform3d",
+        &[
+            ("perspective", 1),
+            ("rotateX", 3),
+            ("rotateY", 4),
+            ("rotateZ", 5),
+            ("translateZ", 2),
+        ],
+    ),
+    (
+        "FlappType",
+        &[("ALIGNMENT", 3), ("EMBED", 1), ("FACEPILE", 2), ("POLL", 0), ("YOUTUBE", 4)],
+    ),
+    ("FocusBehavior", &[("isDeleted", 3), ("state", 2), ("transition", 1)]),
+    ("FontIndex", &[("emojis", 4), ("files", 2), ("renames", 3), ("schemaVersion", 1)]),
+    (
+        "FontMetaData",
+        &[
+            ("fontDigest", 3),
+            ("fontLineHeight", 2),
+            ("fontStyle", 4),
+            ("fontWeight", 5),
+            ("key", 1),
+        ],
+    ),
+    ("FontName", &[("family", 1), ("postscript", 3), ("style", 2)]),
+    ("FontStyle", &[("ITALIC", 1), ("NORMAL", 0)]),
+    (
+        "FontVariantCaps",
+        &[
+            ("ALL_PETITE", 4),
+            ("ALL_SMALL", 2),
+            ("NORMAL", 0),
+            ("PETITE", 3),
+            ("SMALL", 1),
+            ("TITLING", 6),
+            ("UNICASE", 5),
+        ],
+    ),
+    ("FontVariantNumericFigure", &[("LINING", 1), ("NORMAL", 0), ("OLDSTYLE", 2)]),
+    ("FontVariantNumericFraction", &[("DIAGONAL", 1), ("NORMAL", 0), ("STACKED", 2)]),
+    ("FontVariantNumericSpacing", &[("NORMAL", 0), ("PROPORTIONAL", 1), ("TABULAR", 2)]),
+    ("FontVariantPosition", &[("NORMAL", 0), ("SUB", 1), ("SUPER", 2)]),
+    ("FontVariation", &[("axisName", 2), ("axisTag", 1), ("value", 3)]),
+    ("GUID", &[("localID", 2), ("sessionID", 1)]),
+    ("GUIDAndEncodedOffset", &[("guid", 1), ("offset", 2)]),
+    ("GUIDGridTrackSizeMap", &[("entries", 1)]),
+    ("GUIDGridTrackSizeMapEntry", &[("id", 1), ("trackSize", 2)]),
+    ("GUIDMapping", &[("from", 1), ("to", 2)]),
+    ("GUIDPath", &[("guids", 1)]),
+    ("GUIDPathMapping", &[("id", 1), ("path", 2)]),
+    ("GUIDPositionMap", &[("entries", 1)]),
+    ("GUIDPositionMapEntry", &[("id", 1), ("position", 2)]),
+    ("GitRepoRef", &[("gitRef", 3), ("gitRepo", 2), ("provider", 1)]),
+    ("GitRepoRefProvider", &[("GITHUB", 1), ("OTHER", 2), ("UGIT", 0)]),
+    (
+        "Glyph",
+        &[
+            ("advance", 6),
+            ("commandsBlob", 1),
+            ("emojiCodePoints", 7),
+            ("emojiImageSet", 8),
+            ("firstCharacter", 5),
+            ("fontSize", 4),
+            ("position", 2),
+            ("rotation", 9),
+            ("styleID", 3),
+        ],
+    ),
+    ("Gradient", &[("stops", 1)]),
+    ("GradientStop", &[("color", 2), ("position", 1)]),
+    ("GridAutoTracks", &[("NONE", 0), ("ROWS", 1)]),
+    ("GridChildAlign", &[("AUTO", 0), ("CENTER", 2), ("MAX", 3), ("MIN", 1)]),
+    ("GridTrackSize", &[("maxSizing", 2), ("minSizing", 1)]),
+    ("GridTrackSizingFunction", &[("type", 1), ("value", 2)]),
+    ("GridTrackSizingType", &[("FIXED", 1), ("FLEX", 0), ("HUG", 2)]),
+    ("Guide", &[("axis", 1), ("guid", 3), ("offset", 2)]),
+    (
+        "HTMLTag",
+        &[
+            ("A", 30),
+            ("ABBR", 38),
+            ("ADDRESS", 14),
+            ("ARTICLE", 1),
+            ("ASIDE", 4),
+            ("AUTO", 0),
+            ("B", 51),
+            ("BDI", 54),
+            ("BDO", 55),
+            ("BLOCKQUOTE", 18),
+            ("BR", 57),
+            ("BUTTON", 65),
+            ("CITE", 35),
+            ("CODE", 44),
+            ("DATA", 42),
+            ("DATALIST", 67),
+            ("DD", 25),
+            ("DFN", 37),
+            ("DIV", 29),
+            ("DL", 23),
+            ("DT", 24),
+            ("EM", 31),
+            ("FIELDSET", 74),
+            ("FIGCAPTION", 27),
+            ("FIGURE", 26),
+            ("FOOTER", 13),
+            ("FORM", 62),
+            ("H1", 5),
+            ("H2", 6),
+            ("H3", 7),
+            ("H4", 8),
+            ("H5", 9),
+            ("H6", 10),
+            ("HEADER", 12),
+            ("HGROUP", 11),
+            ("HR", 16),
+            ("I", 50),
+            ("IMG", 61),
+            ("INPUT", 64),
+            ("KBD", 47),
+            ("LABEL", 63),
+            ("LEGEND", 75),
+            ("LI", 22),
+            ("MAIN", 28),
+            ("MARK", 53),
+            ("MENU", 21),
+            ("METER", 73),
+            ("NAV", 3),
+            ("OL", 19),
+            ("OPTGROUP", 68),
+            ("OPTION", 69),
+            ("OUTPUT", 71),
+            ("P", 15),
+            ("PICTURE", 59),
+            ("PRE", 17),
+            ("PROGRESS", 72),
+            ("Q", 36),
+            ("RP", 41),
+            ("RT", 40),
+            ("RUBY", 39),
+            ("S", 34),
+            ("SAMP", 46),
+            ("SECTION", 2),
+            ("SELECT", 66),
+            ("SMALL", 33),
+            ("SOURCE", 60),
+            ("SPAN", 56),
+            ("STRONG", 32),
+            ("SUB", 48),
+            ("SUP", 49),
+            ("TEXTAREA", 70),
+            ("TIME", 43),
+            ("U", 52),
+            ("UL", 20),
+            ("VAR", 45),
+            ("VIDEO", 76),
+            ("WBR", 58),
+        ],
+    ),
+    ("HandoffStatusMap", &[("entries", 1)]),
+    ("HandoffStatusMapEntry", &[("guid", 1), ("handoffStatus", 2)]),
+    ("Heartbeat", &[("BACKGROUND", 1), ("FOREGROUND", 0)]),
+    ("HoverBehavior", &[("isDeleted", 3), ("state", 2), ("transition", 1)]),
+    ("HubFileAttribution", &[("hubFileId", 1), ("hubFileName", 2)]),
+    ("Hyperlink", &[("cmsTarget", 4), ("guid", 2), ("openInNewTab", 3), ("url", 1)]),
+    (
+        "HyperlinkBox",
+        &[
+            ("bounds", 1),
+            ("cmsTarget", 5),
+            ("guid", 3),
+            ("hyperlinkID", 4),
+            ("openInNewTab", 6),
+            ("url", 2),
+        ],
+    ),
+    ("Image", &[("dataBlob", 3), ("hash", 1), ("name", 2)]),
+    ("ImageImport", &[("image", 2), ("name", 1)]),
+    ("ImageImportMap", &[("imports", 1)]),
+    (
+        "ImageParameterValue",
+        &[
+            ("altText", 3),
+            ("animatedImage", 6),
+            ("animationFrame", 7),
+            ("image", 1),
+            ("imageThumbnail", 2),
+            ("originalImageHeight", 4),
+            ("originalImageWidth", 5),
+        ],
+    ),
+    ("ImageScaleMode", &[("FILL", 2), ("FIT", 1), ("STRETCH", 0), ("TILE", 3)]),
+    (
+        "ImageType",
+        &[("GIF", 5), ("JPEG", 1), ("MP4", 4), ("PDF", 3), ("PNG", 0), ("SVG", 2)],
+    ),
+    ("ImportedCodeFileEntry", &[("codeFileId", 1)]),
+    ("ImportedCodeFiles", &[("entries", 1)]),
+    ("IndexEmojiSequence", &[("codepoints", 1)]),
+    ("IndexEmojis", &[("revision", 1), ("sequences", 3), ("sizes", 2)]),
+    ("IndexFamilyRename", &[("newFamily", 2), ("oldFamily", 1)]),
+    ("IndexFamilyStylesRename", &[("familyName", 1), ("styleRenames", 2)]),
+    (
+        "IndexFontFile",
+        &[
+            ("family", 3),
+            ("filename", 1),
+            ("styles", 4),
+            ("useFontOpticalSize", 6),
+            ("variationAxes", 5),
+            ("version", 2),
+        ],
+    ),
+    (
+        "IndexFontStyle",
+        &[
+            ("italic", 4),
+            ("name", 1),
+            ("postscript", 2),
+            ("stretch", 5),
+            ("variationAxisValues", 6),
+            ("weight", 3),
+        ],
+    ),
+    (
+        "IndexFontVariationAxis",
+        &[("defaultValue", 5), ("max", 4), ("min", 3), ("name", 2), ("tag", 1)],
+    ),
+    ("IndexFontVariationAxisValue", &[("tag", 1), ("value", 2)]),
+    ("IndexRange", &[("endIndexExclusive", 2), ("startIndex", 1)]),
+    ("IndexRenames", &[("family", 1), ("style", 2)]),
+    ("IndexStyleRename", &[("newStyle", 2), ("oldStyle", 1)]),
+    ("InheritedVariableEntry", &[("variableId", 1)]),
+    ("InheritedVariablesData", &[("variableIds", 1)]),
+    ("InputConfig", &[("max", 3), ("min", 2), ("unit", 1)]),
+    (
+        "InstanceOverrideStash",
+        &[("componentKey", 2), ("overridePathOfSwappedInstance", 1), ("overrides", 3)],
+    ),
+    (
+        "InstanceOverrideStashV2",
+        &[("localSymbolID", 2), ("overridePathOfSwappedInstance", 1), ("overrides", 3)],
+    ),
+    (
+        "InstanceStateChange",
+        &[
+            ("hotspotStablePath", 3),
+            ("instanceStablePath", 4),
+            ("interactionID", 2),
+            ("phase", 5),
+            ("stateID", 1),
+        ],
+    ),
+    ("InstanceSwapPreferredValue", &[("key", 2), ("type", 1)]),
+    ("InstanceSwapPreferredValueType", &[("COMPONENT", 0), ("STATE_GROUP", 1)]),
+    (
+        "InteractionType",
+        &[
+            ("AFTER_TIMEOUT", 1),
+            ("DRAG", 9),
+            ("MOUSE_DOWN", 5),
+            ("MOUSE_ENTER", 14),
+            ("MOUSE_IN", 2),
+            ("MOUSE_LEAVE", 15),
+            ("MOUSE_OUT", 3),
+            ("MOUSE_UP", 6),
+            ("NONE", 8),
+            ("ON_CLICK", 0),
+            ("ON_HOVER", 4),
+            ("ON_KEY_DOWN", 10),
+            ("ON_MEDIA_END", 13),
+            ("ON_MEDIA_HIT", 12),
+            ("ON_PRESS", 7),
+            ("ON_VOICE", 11),
+        ],
+    ),
+    (
+        "InteractiveSlideElementChange",
+        &[("anonymousUserID", 2), ("nodeID", 3), ("responseData", 4), ("userID", 1)],
+    ),
+    ("InternalDataForTest", &[("testFieldA", 1)]),
+    ("InternalEnumForTest", &[("OLD", 1)]),
+    (
+        "InterpolationColorSpace",
+        &[("DEFAULT", 0), ("HSL", 3), ("OKLAB", 1), ("OKLCH", 2), ("SRGB_LINEAR", 4)],
+    ),
+    (
+        "InterpolationHueMethod",
+        &[("DECREASING", 3), ("INCREASING", 2), ("LONGER", 1), ("SHORTER", 0)],
+    ),
+    ("InterpolationType", &[("BEZIER", 1), ("HOLD", 0), ("SPRING", 2)]),
+    ("JsRuntimeAlias", &[("lookupKey", 1)]),
+    ("JsxData", &[("overrides", 1)]),
+    ("KeyTrigger", &[("keyCodes", 1), ("triggerDevice", 2)]),
+    (
+        "KeyframeAnyValue",
+        &[("colorValue", 2), ("floatValue", 1), ("textDataValue", 3), ("vectorValue", 4)],
+    ),
+    (
+        "KeyframeBindingEffectParametrizedField",
+        &[
+            ("CHROMATIC_ABERRATION", 9),
+            ("COLOR", 5),
+            ("DENSITY", 19),
+            ("EFFECT_OPACITY", 20),
+            ("END_OFFSET_X", 15),
+            ("END_OFFSET_Y", 16),
+            ("MISSING", 0),
+            ("NOISE_SIZE_X", 17),
+            ("NOISE_SIZE_Y", 18),
+            ("OFFSET_X", 1),
+            ("OFFSET_Y", 2),
+            ("RADIUS", 3),
+            ("REFRACTION_INTENSITY", 11),
+            ("REFRACTION_RADIUS", 6),
+            ("SECONDARY_COLOR", 21),
+            ("SPECULAR_ANGLE", 7),
+            ("SPECULAR_INTENSITY", 8),
+            ("SPLAY", 10),
+            ("SPREAD", 4),
+            ("START_OFFSET_X", 13),
+            ("START_OFFSET_Y", 14),
+            ("START_RADIUS", 12),
+        ],
+    ),
+    ("KeyframeOperation", &[("OFFSET", 2), ("SCALE", 1), ("SET", 0)]),
+    (
+        "KeyframeTrackAnyParameter",
+        &[("animationPreset", 2), ("animationStyleBindingId", 3), ("manual", 1)],
+    ),
+    ("KeyframeTrackId", &[("assetRef", 2), ("guid", 1)]),
+    ("KeyframeTrackParameter", &[("type", 2), ("value", 1)]),
+    (
+        "KeyframeTrackParameterType",
+        &[("ANIMATION_PRESET", 2), ("INVALID", 0), ("MANUAL", 1)],
+    ),
+    ("KeyframeTrackParameterValue", &[("parameters", 1)]),
+    ("KeyframeValueData", &[("value", 1), ("valueType", 2)]),
+    (
+        "KeyframeValueType",
+        &[("COLOR", 2), ("FLOAT", 0), ("INVALID", 1), ("TEXT_DATA", 3), ("VECTOR", 4)],
+    ),
+    (
+        "LayoutGrid",
+        &[
+            ("axis", 2),
+            ("color", 8),
+            ("gutterSize", 7),
+            ("gutterSizeVar", 13),
+            ("numSections", 4),
+            ("numSectionsVar", 10),
+            ("offset", 5),
+            ("offsetVar", 11),
+            ("pattern", 9),
+            ("sectionSize", 6),
+            ("sectionSizeVar", 12),
+            ("type", 1),
+            ("visible", 3),
+        ],
+    ),
+    ("LayoutGridPattern", &[("GRID", 1), ("STRIPES", 0)]),
+    ("LayoutGridType", &[("CENTER", 1), ("MAX", 3), ("MIN", 0), ("STRETCH", 2)]),
+    ("LeadingTrim", &[("CAP_HEIGHT", 1), ("NONE", 0)]),
+    ("LibraryMoveHistoryItem", &[("sourceComponentKey", 2), ("sourceNodeId", 1)]),
+    ("LibraryMoveInfo", &[("oldKey", 1), ("pasteFileKey", 2)]),
+    ("Line", &[("a", 1), ("b", 2)]),
+    ("LineConfig", &[("mode", 1), ("unit", 2)]),
+    (
+        "LineType",
+        &[
+            ("BLOCKQUOTE", 3),
+            ("HEADER", 4),
+            ("ORDERED_LIST", 1),
+            ("PLAIN", 0),
+            ("UNORDERED_LIST", 2),
+        ],
+    ),
+    ("LinkBehavior", &[("openInNewWindow", 4), ("page", 3), ("type", 1), ("url", 2)]),
+    ("LinkBehaviorType", &[("PAGE", 2), ("URL", 1)]),
+    (
+        "LinkPreviewData",
+        &[
+            ("description", 4),
+            ("faviconImageHash", 6),
+            ("provider", 3),
+            ("thumbnailImageHash", 5),
+            ("thumbnailImageHeight", 8),
+            ("thumbnailImageWidth", 7),
+            ("title", 2),
+            ("url", 1),
+        ],
+    ),
+    ("LockMode", &[("ALL", 1), ("BACKGROUND_ONLY", 2), ("NONE", 0)]),
+    ("ManagedStringAlias", &[("managedStringId", 1), ("placeholderValues", 2)]),
+    ("ManagedStringConcatenateAstNodeData", &[("values", 1)]),
+    ("ManagedStringContentSchema", &[("V0", 0)]),
+    (
+        "ManagedStringData",
+        &[
+            ("content", 4),
+            ("contentSchema", 5),
+            ("context", 2),
+            ("key", 1),
+            ("locale", 3),
+        ],
+    ),
+    ("ManagedStringFormatType", &[("DATE", 1), ("NUMBER", 3), ("TEXT", 0), ("TIME", 2)]),
+    ("ManagedStringId", &[("assetRef", 2), ("guid", 1)]),
+    (
+        "ManagedStringNode",
+        &[
+            ("concatenateNodeData", 3),
+            ("placeholderNodeData", 5),
+            ("pluralNodeData", 4),
+            ("textNodeData", 2),
+            ("type", 1),
+        ],
+    ),
+    (
+        "ManagedStringNodeType",
+        &[("CONCATENATE", 1), ("PLACEHOLDER", 3), ("PLURAL", 2), ("TEXT", 0)],
+    ),
+    (
+        "ManagedStringPlaceholderAstNodeData",
+        &[("formatPattern", 3), ("formatType", 2), ("identifier", 1)],
+    ),
+    ("ManagedStringPlaceholderMapEntry", &[("key", 1), ("value", 2)]),
+    ("ManagedStringPluralAstNodeData", &[("conditions", 2), ("identifier", 1)]),
+    (
+        "ManagedStringPluralType",
+        &[("FEW", 3), ("MANY", 4), ("ONE", 1), ("OTHER", 5), ("TWO", 2), ("ZERO", 0)],
+    ),
+    ("ManagedStringPluralTypeMapEntry", &[("key", 1), ("value", 2)]),
+    ("ManagedStringTextNodeData", &[("value", 1)]),
+    ("ManualKeyframeTrackParameter", &[("keyframeTrackId", 1), ("timelineDefId", 2)]),
+    (
+        "MarqueeBehavior",
+        &[
+            ("direction", 1),
+            ("isDeleted", 7),
+            ("pauseOnHover", 6),
+            ("shouldLoopInfinitely", 3),
+            ("shouldLoopInfinitelyVar", 5),
+            ("speed", 2),
+            ("speedVar", 4),
+        ],
+    ),
+    ("MaskType", &[("ALPHA", 0), ("LUMINANCE", 2), ("OUTLINE", 1)]),
+    (
+        "Matrix",
+        &[("m00", 1), ("m01", 2), ("m02", 3), ("m10", 4), ("m11", 5), ("m12", 6)],
+    ),
+    (
+        "Matrix4f",
+        &[
+            ("m00", 1),
+            ("m01", 2),
+            ("m02", 3),
+            ("m03", 4),
+            ("m10", 5),
+            ("m11", 6),
+            ("m12", 7),
+            ("m13", 8),
+            ("m20", 9),
+            ("m21", 10),
+            ("m22", 11),
+            ("m23", 12),
+            ("m30", 13),
+            ("m31", 14),
+            ("m32", 15),
+            ("m33", 16),
+        ],
+    ),
+    (
+        "MediaAction",
+        &[
+            ("MUTE", 3),
+            ("PAUSE", 1),
+            ("PLAY", 0),
+            ("SET_PLAYBACK_RATE", 9),
+            ("SKIP_BACKWARD", 7),
+            ("SKIP_FORWARD", 6),
+            ("SKIP_TO", 8),
+            ("TOGGLE_MUTE_UNMUTE", 5),
+            ("TOGGLE_PLAY_PAUSE", 2),
+            ("UNMUTE", 4),
+        ],
+    ),
+    (
+        "Mention",
+        &[
+            ("fileKey", 4),
+            ("id", 1),
+            ("mentionedByUserId", 3),
+            ("mentionedByUserIdInt", 7),
+            ("mentionedUserGroupId", 8),
+            ("mentionedUserId", 2),
+            ("mentionedUserIdInt", 6),
+            ("source", 5),
+        ],
+    ),
+    (
+        "MentionBox",
+        &[
+            ("bounds", 1),
+            ("endIndex", 3),
+            ("isValid", 4),
+            ("mentionKey", 5),
+            ("startIndex", 2),
+        ],
+    ),
+    ("MentionSource", &[("COPY_DUPLICATE", 1), ("DEFAULT", 0), ("SILENT_INSERT", 2)]),
+    (
+        "Message",
+        &[
+            ("access", 8),
+            ("ackID", 3),
+            ("annotationCategories", 39),
+            ("blobBaseIndex", 30),
+            ("blobs", 6),
+            ("broadcasts", 24),
+            ("buzzApprovalChange", 44),
+            ("clientRenderedMetadata", 40),
+            ("clipboardSelectionRegions", 33),
+            ("dirtyFromInitialLoad", 31),
+            ("encodedOffsetsIndex", 34),
+            ("fileVersion", 18),
+            ("hasRepeatingContent", 35),
+            ("interactiveSlideElementChange", 32),
+            ("isCut", 21),
+            ("isRetransmission", 37),
+            ("localRedoStack", 23),
+            ("localUndoStack", 22),
+            ("nodeChanges", 4),
+            ("nodeChangesMetadata", 17),
+            ("nodeStatusChange", 36),
+            ("objectAnimations", 43),
+            ("pasteAssetType", 41),
+            ("pasteBranchSourceFileKey", 26),
+            ("pasteEditorType", 27),
+            ("pasteFileKey", 14),
+            ("pasteID", 12),
+            ("pasteIsPartiallyOutsideEnclosingFrame", 19),
+            ("pasteOffset", 13),
+            ("pastePageId", 20),
+            ("postSyncActions", 28),
+            ("publishedAssetGuids", 29),
+            ("reconnectSequenceNumber", 25),
+            ("sceneGraphQueries", 16),
+            ("sceneGraphQueryMode", 45),
+            ("sentTimestamp", 38),
+            ("sessionID", 2),
+            ("signalName", 7),
+            ("signalPayload", 15),
+            ("stableSessionID", 42),
+            ("styleSetContentType", 11),
+            ("styleSetName", 9),
+            ("styleSetType", 10),
+            ("type", 1),
+            ("userChanges", 5),
+        ],
+    ),
+    (
+        "MessageType",
+        &[
+            ("BUZZ_APPROVAL_CHANGE", 24),
+            ("CLIENT_BROADCAST", 14),
+            ("CLIENT_RENDERED", 23),
+            ("DIFF", 13),
+            ("INTERACTIVE_SLIDE_CHANGE", 18),
+            ("JOIN_END", 3),
+            ("JOIN_END_INCREMENTAL_RECONNECT", 21),
+            ("JOIN_START", 0),
+            ("JOIN_START_JOURNALED", 15),
+            ("JOIN_START_SKIP_RELOAD", 7),
+            ("NODE_CHANGES", 1),
+            ("NODE_STATUS_CHANGE", 22),
+            ("NOTIFY_SHOULD_UPGRADE", 8),
+            ("RECONNECT_SCENE_GRAPH_QUERY", 19),
+            ("RECONNECT_SCENE_GRAPH_REPLY", 20),
+            ("SCENE_GRAPH_QUERY", 11),
+            ("SCENE_GRAPH_REPLY", 12),
+            ("SIGNAL", 4),
+            ("STREAM_END", 17),
+            ("STREAM_START", 16),
+            ("STYLE", 5),
+            ("STYLE_SET", 6),
+            ("UPGRADE_DONE", 9),
+            ("UPGRADE_REFRESH", 10),
+            ("USER_CHANGES", 2),
+        ],
+    ),
+    ("MigrationStatus", &[("dsdCleanup", 1)]),
+    ("ModuleId", &[("assetRef", 2), ("guid", 1)]),
+    ("ModuleType", &[("MULTI_NODE", 2), ("NONE", 0), ("SINGLE_NODE", 1)]),
+    (
+        "Mouse",
+        &[
+            ("canvasGuid", 4),
+            ("canvasSpaceLocation", 2),
+            ("canvasSpaceSelectionBox", 3),
+            ("cursor", 1),
+            ("cursorHiddenReason", 5),
+        ],
+    ),
+    (
+        "MouseCursor",
+        &[
+            ("CROSSHAIR", 1),
+            ("DEFAULT", 0),
+            ("ERASER", 8),
+            ("EYEDROPPER", 2),
+            ("HAND", 3),
+            ("HIGHLIGHTER", 9),
+            ("LASSO", 10),
+            ("MARKER", 7),
+            ("PAINT_BUCKET", 4),
+            ("PEN", 5),
+            ("PENCIL", 6),
+        ],
+    ),
+    ("MultiplayerFieldVersion", &[("counter", 1), ("sessionID", 2)]),
+    ("MultiplayerMap", &[("entries", 1)]),
+    ("MultiplayerMapEntry", &[("key", 1), ("value", 2)]),
+    (
+        "MusicInfo",
+        &[
+            ("isPaused", 1),
+            ("isStopped", 5),
+            ("lastReceivedSongTimestampMs", 4),
+            ("messageID", 2),
+            ("songID", 3),
+        ],
+    ),
+    (
+        "NavigationType",
+        &[
+            ("NAVIGATE", 0),
+            ("OVERLAY", 1),
+            ("SCROLL_TO", 4),
+            ("SWAP", 2),
+            ("SWAP_STATE", 3),
+        ],
+    ),
+    (
+        "NodeBehaviors",
+        &[
+            ("appear", 2),
+            ("code", 10),
+            ("cursor", 8),
+            ("focus", 5),
+            ("hover", 3),
+            ("link", 1),
+            ("marquee", 9),
+            ("press", 4),
+            ("scrollParallax", 6),
+            ("scrollTransform", 7),
+        ],
+    ),
+    (
+        "NodeChange",
+        &[
+            ("accessibleHTMLTag", 302),
+            ("accessibleLabel", 304),
+            ("agendaMetadataMap", 328),
+            ("agendaPositionMap", 327),
+            ("aiCanvasPrompt", 494),
+            ("aiChatThread", 496),
+            ("aiEditScopeLabel", 408),
+            ("aiEditedNodeChangeFieldNumbers", 405),
+            ("ancestorPathBeforeDeletion", 235),
+            ("animationPresets", 521),
+            ("annotationCategories", 453),
+            ("annotations", 369),
+            ("arcData", 195),
+            ("areSlidesManuallyIndented", 403),
+            ("ariaAttributes", 357),
+            ("ariaRole", 303),
+            ("autoForkCode", 469),
+            ("autoRename", 14),
+            ("autoRenameTag", 66),
+            ("backgroundColor", 50),
+            ("backgroundColorTag", 102),
+            ("backgroundEnabled", 15),
+            ("backgroundEnabledTag", 67),
+            ("backgroundOpacity", 19),
+            ("backgroundOpacityTag", 71),
+            ("backgroundPaints", 193),
+            ("backingAnimationPresetId", 583),
+            ("backingCodeComponentId", 429),
+            ("backingNodeId", 499),
+            ("backingVariableId", 378),
+            ("backingVariableSetId", 377),
+            ("behaviors", 404),
+            ("belongsToCodeLibraryId", 427),
+            ("bezierHandles", 508),
+            ("blendMode", 9),
+            ("blendModeTag", 61),
+            ("blobRef", 537),
+            ("booleanOperation", 36),
+            ("booleanOperationTag", 88),
+            ("borderBottomHidden", 288),
+            ("borderBottomWeight", 296),
+            ("borderLeftHidden", 289),
+            ("borderLeftWeight", 297),
+            ("borderRightHidden", 290),
+            ("borderRightWeight", 298),
+            ("borderStrokeWeightsIndependent", 299),
+            ("borderTopHidden", 287),
+            ("borderTopWeight", 295),
+            ("bordersTakeSpace", 294),
+            ("breakpointMinWidth", 501),
+            ("brushType", 452),
+            ("buzzApprovalNodeStatusInfo", 529),
+            ("buzzApprovalRequests", 528),
+            ("chatCompressionState", 485),
+            ("chatMessages", 451),
+            ("childReadingDirection", 346),
+            ("clipId", 511),
+            ("cmsConsumptionMap", 420),
+            ("cmsRichTextStyleMap", 460),
+            ("cmsSelector", 419),
+            ("codeBehaviorData", 478),
+            ("codeBlockLanguage", 259),
+            ("codeBlockTheme", 433),
+            ("codeChatMessagesKey", 484),
+            ("codeComponentDescription", 547),
+            ("codeCreatedFromDesign", 471),
+            ("codeCreatedFromDesignNodeId", 481),
+            ("codeEmbedInfo", 532),
+            ("codeExamples", 525),
+            ("codeExportName", 430),
+            ("codeFileCanvasNodeId", 468),
+            ("codeFilePath", 472),
+            ("codeLibraryFormat", 519),
+            ("codeObjectType", 516),
+            ("codePreviewSettings", 531),
+            ("codeSnapshot", 459),
+            ("codeSnapshotInvalidatedAt", 480),
+            ("codeSnapshotLayers", 589),
+            ("codeSnapshotState", 431),
+            ("codeSourceInfo", 558),
+            ("codeSyntax", 358),
+            ("collaborativeSourceCode", 444),
+            ("colorProfile", 341),
+            ("componentKey", 216),
+            ("componentOrStateGroupKey", 502),
+            ("componentOrStateGroupVersion", 503),
+            ("componentPropAssignments", 268),
+            ("componentPropDefs", 266),
+            ("componentPropRefs", 267),
+            ("connectionType", 182),
+            ("connectionURL", 183),
+            ("connectorBezierControlPoints", 479),
+            ("connectorControlPoints", 253),
+            ("connectorEnd", 243),
+            ("connectorEndCap", 246),
+            ("connectorLineStyle", 244),
+            ("connectorStart", 242),
+            ("connectorStartCap", 245),
+            ("connectorTextMidpoint", 255),
+            ("connectorType", 373),
+            ("connectorVersion", 533),
+            ("containerSupportsFillStrokeAndCorners", 220),
+            ("containersSupportFillStrokeAndCorners", 222),
+            ("contractedSize", 179),
+            ("cooperRevertData", 421),
+            ("cooperTemplateData", 461),
+            ("cornerRadius", 20),
+            ("cornerRadiusTag", 72),
+            ("cornerSmoothing", 160),
+            ("count", 10),
+            ("countTag", 62),
+            ("customEffects", 569),
+            ("customToolArtifactRef", 588),
+            ("dashPattern", 13),
+            ("dashPatternTag", 65),
+            ("defaultResponsiveSetId", 398),
+            ("derivedBreakpointData", 500),
+            ("derivedImmutableFrameData", 254),
+            ("derivedImmutableFrameDataVersion", 338),
+            ("derivedJsxData", 492),
+            ("derivedSymbolData", 125),
+            ("derivedSymbolDataLayoutVersion", 196),
+            ("derivedTextData", 359),
+            ("description", 318),
+            ("destinationIsOverlay", 192),
+            ("detachOpticalSizeFromFontSize", 261),
+            ("detachedSymbolId", 342),
+            ("developerRelatedLinks", 354),
+            ("diagramLayoutPaused", 368),
+            ("diagramLayoutRuleType", 366),
+            ("diagramParentId", 363),
+            ("diagramParentIndex", 367),
+            ("disableJitDst", 567),
+            ("documentColorProfile", 349),
+            ("dynamicStrokeSettings", 448),
+            ("easingData", 535),
+            ("easingType", 156),
+            ("editInfo", 331),
+            ("editScopeInfo", 365),
+            ("effects", 43),
+            ("effectsTag", 95),
+            ("embedData", 270),
+            ("emojiImageSet", 391),
+            ("exportBackgroundDisabled", 119),
+            ("exportContentsOnly", 17),
+            ("exportContentsOnlyTag", 69),
+            ("exportSettings", 45),
+            ("exportSettingsTag", 97),
+            ("exportTextAsSVGText", 175),
+            ("exportedFromCodeFileId", 428),
+            ("fallbackGlyphs", 550),
+            ("fileAssetIds", 383),
+            ("fillGeometry", 51),
+            ("fillGeometryTag", 103),
+            ("fillPaints", 38),
+            ("fillPaintsTag", 90),
+            ("firstDraftData", 407),
+            ("firstDraftKitElementData", 418),
+            ("fixedChildrenDivider", 180),
+            ("flappType", 402),
+            ("fontName", 41),
+            ("fontNameTag", 93),
+            ("fontSize", 21),
+            ("fontSizeTag", 73),
+            ("fontVariantCaps", 136),
+            ("fontVariantCommonLigatures", 127),
+            ("fontVariantContextualLigatures", 128),
+            ("fontVariantDiscretionaryLigatures", 129),
+            ("fontVariantHistoricalLigatures", 130),
+            ("fontVariantNumericFigure", 133),
+            ("fontVariantNumericFraction", 135),
+            ("fontVariantNumericSpacing", 134),
+            ("fontVariantOrdinal", 131),
+            ("fontVariantPosition", 137),
+            ("fontVariantSlashedZero", 132),
+            ("fontVariations", 260),
+            ("fontVersion", 202),
+            ("forceUnflatteningMappings", 228),
+            ("frameMaskDisabled", 115),
+            ("frameMaskDisabledTag", 116),
+            ("gridAutoTracks", 555),
+            ("gridChildHorizontalAlign", 477),
+            ("gridChildVerticalAlign", 476),
+            ("gridColumnAnchor", 440),
+            ("gridColumnGap", 438),
+            ("gridColumnSpan", 442),
+            ("gridColumns", 436),
+            ("gridColumnsSizing", 474),
+            ("gridReflowEnabled", 556),
+            ("gridRowAnchor", 439),
+            ("gridRowGap", 437),
+            ("gridRowSpan", 441),
+            ("gridRows", 435),
+            ("gridRowsSizing", 475),
+            ("guid", 1),
+            ("guidPath", 111),
+            ("guidPathTag", 112),
+            ("guidTag", 53),
+            ("guides", 138),
+            ("handleMirroring", 44),
+            ("handleMirroringTag", 96),
+            ("handoffStatusMap", 361),
+            ("hangingList", 339),
+            ("hangingPunctuation", 337),
+            ("hasBeenManuallyRenamed", 470),
+            ("hasHadRTLText", 292),
+            ("horizontalConstraint", 28),
+            ("horizontalConstraintTag", 80),
+            ("hubFileAttribution", 422),
+            ("hyperlink", 223),
+            ("imageImports", 473),
+            ("importedCodeFiles", 467),
+            ("inheritEffectStyleID", 169),
+            ("inheritExportStyleID", 168),
+            ("inheritFillStyleID", 158),
+            ("inheritFillStyleIDForBackground", 194),
+            ("inheritFillStyleIDForStroke", 185),
+            ("inheritGridStyleID", 170),
+            ("inheritStrokeStyleID", 162),
+            ("inheritTextStyleID", 167),
+            ("inheritedVariableIds", 517),
+            ("interactionDuration", 190),
+            ("interactionMaintained", 189),
+            ("interactionType", 187),
+            ("interactiveSlideConfigData", 371),
+            ("interactiveSlideParticipantData", 372),
+            ("internalDataForTest", 257),
+            ("internalEnumForTest", 251),
+            ("internalOnly", 142),
+            ("interpolationType", 505),
+            ("isBreakpointInFocus", 522),
+            ("isC2", 217),
+            ("isClip", 545),
+            ("isCodeBehavior", 465),
+            ("isCodePreviewPlayingOnCanvas", 527),
+            ("isCollectionExtendable", 385),
+            ("isDecorativeImage", 490),
+            ("isEmbedCodeLayer", 546),
+            ("isEmbeddedPrototype", 486),
+            ("isEntrypointCodeFile", 498),
+            ("isFillStyle", 157),
+            ("isMainCodeComponent", 487),
+            ("isMakeKit", 551),
+            ("isNonUpdateable", 177),
+            ("isOverrideOverTextStyle", 376),
+            ("isPageDivider", 380),
+            ("isPrimaryBreakpoint", 458),
+            ("isPublishable", 174),
+            ("isResponsiveSet", 387),
+            ("isSkippedSlide", 410),
+            ("isSlot", 463),
+            ("isSlotContent", 495),
+            ("isSnakeGameBoard", 344),
+            ("isSoftDeleted", 330),
+            ("isSoftDeletedStyle", 176),
+            ("isStateGroup", 225),
+            ("isStrokePaintDerived", 530),
+            ("isStrokeStyle", 161),
+            ("isSymbolPublishable", 123),
+            ("isWidgetStickable", 293),
+            ("jsxData", 491),
+            ("jsxProps", 489),
+            ("key", 319),
+            ("keyTrigger", 224),
+            ("keyframeOperation", 509),
+            ("keyframeValue", 507),
+            ("keyframeValueRef", 586),
+            ("layoutGrids", 47),
+            ("layoutGridsTag", 99),
+            ("layoutPosition", 364),
+            ("layoutRoot", 362),
+            ("leadingTrim", 322),
+            ("letterSpacing", 165),
+            ("libraryMoveHistory", 281),
+            ("libraryMoveInfo", 256),
+            ("lineHeight", 40),
+            ("lineHeightTag", 92),
+            ("linkPreviewData", 278),
+            ("listSpacing", 264),
+            ("lockMode", 434),
+            ("locked", 7),
+            ("lockedTag", 59),
+            ("makeLibraryComponentId", 518),
+            ("managedStringData", 454),
+            ("mask", 16),
+            ("maskIsOutline", 18),
+            ("maskIsOutlineTag", 70),
+            ("maskTag", 68),
+            ("maskType", 317),
+            ("maxLines", 351),
+            ("maxSize", 326),
+            ("measurements", 384),
+            ("mention", 340),
+            ("migrationStatus", 329),
+            ("mimeType", 536),
+            ("minSize", 325),
+            ("miterLimit", 25),
+            ("miterLimitTag", 77),
+            ("moduleType", 382),
+            ("motionTransform", 523),
+            ("multiEditGlueId", 462),
+            ("name", 5),
+            ("nameTag", 57),
+            ("navigationType", 197),
+            ("nestedInstanceResizeEnabled", 394),
+            ("nodeGenerationData", 240),
+            ("objectAnimations", 426),
+            ("offsetFillMaskGeometry", 564),
+            ("ojansSuperSecretNodeField", 345),
+            ("opacity", 8),
+            ("opacityTag", 60),
+            ("originComponentKey", 252),
+            ("overlayBackgroundAppearance", 201),
+            ("overlayBackgroundInteraction", 200),
+            ("overlayPositionType", 198),
+            ("overlayRelativePosition", 199),
+            ("overriddenSymbolID", 143),
+            ("overriddenVariableId", 464),
+            ("overrideKey", 213),
+            ("overrideLevel", 321),
+            ("overrideStash", 248),
+            ("overrideStashV2", 250),
+            ("pageStatus", 548),
+            ("pageType", 397),
+            ("paragraphIndent", 22),
+            ("paragraphIndentTag", 74),
+            ("paragraphSpacing", 23),
+            ("paragraphSpacingTag", 75),
+            ("parameterConsumptionMap", 445),
+            ("parentIndex", 3),
+            ("parentIndexTag", 55),
+            ("partialPasteAnnotation", 581),
+            ("pasteSource", 388),
+            ("pathTrim", 542),
+            ("phase", 2),
+            ("phaseTag", 54),
+            ("placeholder", 565),
+            ("placeholderClientLifecycleId", 584),
+            ("placeholderInvalidateAt", 585),
+            ("platformShapeDefinition", 409),
+            ("playbackStyle", 514),
+            ("pluginData", 204),
+            ("pluginRelaunchData", 219),
+            ("presentationOutlines", 573),
+            ("primaryResponsiveNodeId", 457),
+            ("proportionsConstrained", 151),
+            ("propsAreBubbled", 305),
+            ("prototypeBackgroundColor", 141),
+            ("prototypeDevice", 184),
+            ("prototypeInteractions", 226),
+            ("prototypeStartNodeID", 140),
+            ("prototypeStartingPoint", 249),
+            ("publishFile", 214),
+            ("publishID", 215),
+            ("publishedVersion", 218),
+            ("readingIndex", 347),
+            ("rectangleBottomLeftCornerRadius", 147),
+            ("rectangleBottomRightCornerRadius", 148),
+            ("rectangleCornerRadiiIndependent", 149),
+            ("rectangleCornerToolIndependent", 150),
+            ("rectangleTopLeftCornerRadius", 145),
+            ("rectangleTopRightCornerRadius", 146),
+            ("renderedSyncedState", 277),
+            ("repeaterCmsOverrideData", 540),
+            ("repeaterOverrideData", 541),
+            ("repeaterSymbolId", 539),
+            ("repeaterSymbolOverrideData", 549),
+            ("resizeToFit", 117),
+            ("resizeToFitTag", 118),
+            ("responsiveSetSettings", 400),
+            ("responsiveTextStyleVariants", 417),
+            ("richMediaData", 272),
+            ("rootVariableKey", 386),
+            ("rotationOrigin", 424),
+            ("scatterBrushTransforms", 488),
+            ("scatterStrokeSettings", 449),
+            ("scene3d", 572),
+            ("scrollBehavior", 186),
+            ("scrollContractedState", 178),
+            ("scrollDirection", 159),
+            ("scrollOffset", 166),
+            ("sectionContentsHidden", 283),
+            ("sectionPresetInfo", 370),
+            ("sectionStatus", 352),
+            ("sectionStatusInfo", 355),
+            ("semanticItalic", 375),
+            ("semanticWeight", 374),
+            ("sevMoonlitLilyData", 348),
+            ("shapeTruncates", 282),
+            ("shapeUserHeight", 247),
+            ("shapeWithTextType", 241),
+            ("sharedComponentMasterData", 152),
+            ("sharedStyleMasterData", 172),
+            ("sharedStyleReference", 173),
+            ("sharedSymbolMappings", 124),
+            ("sharedSymbolReference", 122),
+            ("sharedSymbolVersion", 126),
+            ("shouldHideCursorsOnWidgetHover", 360),
+            ("shouldHidePreviewForMakeKitCreation", 520),
+            ("simplifyInstancePanels", 284),
+            ("size", 11),
+            ("sizeTag", 63),
+            ("slideActiveThemeLibKey", 356),
+            ("slideNumber", 443),
+            ("slideNumberSeparator", 456),
+            ("slideSpeakerNotes", 389),
+            ("slideTemplateFileKey", 393),
+            ("slideThemeData", 381),
+            ("slideThemeMap", 390),
+            ("slideThumbnailHash", 392),
+            ("sortPosition", 320),
+            ("sortedMovingChildIndices", 406),
+            ("sourceCode", 414),
+            ("sourceCodeCollaborativeTextVersion", 534),
+            ("sourceCodeLibraryKey", 504),
+            ("sourceCodeLibraryKeys", 515),
+            ("sourceControlConfig", 557),
+            ("sourceLibraryKey", 395),
+            ("specBlockContent", 560),
+            ("specBlockIndentLevel", 563),
+            ("specBlockTableAlignment", 562),
+            ("specBlockTableColumnWidths", 579),
+            ("specBlockTableRowHeights", 578),
+            ("specBlockType", 559),
+            ("specCodeBlockLanguage", 561),
+            ("specEmbedUrl", 590),
+            ("specHeight", 577),
+            ("specImageHash", 575),
+            ("specWidth", 576),
+            ("stableKey", 493),
+            ("stackAlign", 208),
+            ("stackChildAlignSelf", 236),
+            ("stackChildPrimaryGrow", 232),
+            ("stackCounterAlign", 120),
+            ("stackCounterAlignContent", 343),
+            ("stackCounterAlignItems", 231),
+            ("stackCounterSizing", 221),
+            ("stackCounterSpacing", 324),
+            ("stackHeight", 212),
+            ("stackHorizontalPadding", 209),
+            ("stackJustify", 121),
+            ("stackLayoutVersion", 574),
+            ("stackMode", 105),
+            ("stackModeTag", 106),
+            ("stackPadding", 109),
+            ("stackPaddingBottom", 234),
+            ("stackPaddingRight", 233),
+            ("stackPaddingTag", 110),
+            ("stackPositioning", 269),
+            ("stackPrimaryAlignItems", 230),
+            ("stackPrimarySizing", 229),
+            ("stackReverseZIndex", 271),
+            ("stackSpacing", 107),
+            ("stackSpacingTag", 108),
+            ("stackVerticalPadding", 210),
+            ("stackWidth", 211),
+            ("stackWrap", 323),
+            ("stampData", 301),
+            ("starInnerScale", 24),
+            ("starInnerScaleTag", 76),
+            ("stateGroupPropertyValueOrders", 238),
+            ("stretchStrokeSettings", 450),
+            ("strokeAlign", 29),
+            ("strokeAlignTag", 81),
+            ("strokeBrushGuid", 446),
+            ("strokeCap", 30),
+            ("strokeCapSize", 497),
+            ("strokeCapTag", 82),
+            ("strokeData", 571),
+            ("strokeGeometry", 52),
+            ("strokeGeometryTag", 104),
+            ("strokeJoin", 31),
+            ("strokeJoinTag", 83),
+            ("strokeOffset", 554),
+            ("strokePaints", 39),
+            ("strokePaintsTag", 91),
+            ("strokeSeed", 482),
+            ("strokeWeight", 26),
+            ("strokeWeightTag", 78),
+            ("styleAnimations", 580),
+            ("styleDescription", 191),
+            ("styleID", 49),
+            ("styleIDTag", 101),
+            ("styleIdForEffect", 335),
+            ("styleIdForFill", 332),
+            ("styleIdForGrid", 336),
+            ("styleIdForStrokeFill", 333),
+            ("styleIdForText", 334),
+            ("styleIdsForAnimation", 582),
+            ("styleType", 163),
+            ("symbolData", 113),
+            ("symbolDataTag", 114),
+            ("symbolDescription", 144),
+            ("symbolLinks", 237),
+            ("tableColumnPositions", 309),
+            ("tableColumnWidths", 311),
+            ("tableMergedCells", 538),
+            ("tableRowHeights", 310),
+            ("tableRowPositions", 308),
+            ("targetAspectRatio", 423),
+            ("textAlignHorizontal", 32),
+            ("textAlignHorizontalTag", 84),
+            ("textAlignVertical", 33),
+            ("textAlignVerticalTag", 85),
+            ("textAutoResize", 46),
+            ("textAutoResizeTag", 98),
+            ("textBidiVersion", 279),
+            ("textCase", 34),
+            ("textCaseTag", 86),
+            ("textData", 42),
+            ("textDataTag", 94),
+            ("textDecoration", 35),
+            ("textDecorationFillPaints", 411),
+            ("textDecorationSkipInk", 412),
+            ("textDecorationStyle", 416),
+            ("textDecorationTag", 87),
+            ("textDecorationThickness", 415),
+            ("textExplicitLayoutVersion", 396),
+            ("textListData", 239),
+            ("textPathStart", 432),
+            ("textTracking", 27),
+            ("textTrackingTag", 79),
+            ("textTruncation", 280),
+            ("textUnderlineOffset", 413),
+            ("textUserLayoutVersion", 203),
+            ("themeID", 379),
+            ("thumbnailInfo", 466),
+            ("timelineAssignments", 553),
+            ("timelineDefinitions", 552),
+            ("timelineDisabled", 543),
+            ("timelineDuration", 512),
+            ("timelineOffset", 513),
+            ("timelinePosition", 506),
+            ("timelinePositionType", 510),
+            ("timingDisplayUnit", 566),
+            ("toggledOffOTFeatures", 206),
+            ("toggledOnOTFeatures", 205),
+            ("tools", 568),
+            ("transform", 12),
+            ("transform3d", 570),
+            ("transformModifiers", 455),
+            ("transformOrigin", 587),
+            ("transformTag", 64),
+            ("transitionDuration", 155),
+            ("transitionInfo", 153),
+            ("transitionNodeID", 139),
+            ("transitionOverrides", 526),
+            ("transitionPreserveScroll", 181),
+            ("transitionShouldSmartAnimate", 207),
+            ("transitionTimeout", 188),
+            ("transitionType", 154),
+            ("type", 4),
+            ("typeTag", 56),
+            ("unflatteningMappings", 164),
+            ("useAbsoluteBounds", 258),
+            ("useLegacySmartAnimate", 544),
+            ("usedMakeLibraries", 524),
+            ("userFacingVersion", 399),
+            ("variableConsumptionMap", 307),
+            ("variableData", 306),
+            ("variableDataValues", 315),
+            ("variableModeBySetMap", 316),
+            ("variableResolvedType", 314),
+            ("variableScopes", 353),
+            ("variableSetID", 313),
+            ("variableSetModes", 312),
+            ("variableTokenName", 350),
+            ("variableWidthPoints", 447),
+            ("variantPropSpecs", 483),
+            ("vectorData", 48),
+            ("vectorDataTag", 100),
+            ("vectorOperationVersion", 425),
+            ("version", 171),
+            ("verticalConstraint", 37),
+            ("verticalConstraintTag", 89),
+            ("videoPlayback", 300),
+            ("visible", 6),
+            ("visibleTag", 58),
+            ("voiceEventPhrase", 227),
+            ("widgetCachedAncestor", 276),
+            ("widgetDerivedSubtreeCursor", 275),
+            ("widgetEvents", 263),
+            ("widgetHoverStyle", 291),
+            ("widgetInputBehavior", 285),
+            ("widgetInputTextNodeType", 401),
+            ("widgetMetadata", 262),
+            ("widgetPropertyMenuItems", 265),
+            ("widgetSyncCursor", 274),
+            ("widgetSyncedState", 273),
+            ("widgetTooltip", 286),
+        ],
+    ),
+    ("NodeChangesMetadata", &[("blobsFieldOffset", 1)]),
+    ("NodeChatCompressionState", &[("startIndex", 1), ("summary", 2)]),
+    (
+        "NodeChatExchange",
+        &[("fileUpdates", 4), ("isTyping", 3), ("messages", 2), ("node", 1)],
+    ),
+    (
+        "NodeChatMessage",
+        &[
+            ("id", 1),
+            ("sentAt", 5),
+            ("sentAt64", 8),
+            ("textContent", 4),
+            ("toolCalls", 6),
+            ("toolResults", 7),
+            ("type", 2),
+            ("userId", 3),
+        ],
+    ),
+    (
+        "NodeChatMessageType",
+        &[
+            ("ASSISTANT_MESSAGE", 1),
+            ("SYSTEM_MESSAGE", 3),
+            ("TOOL_MESSAGE", 2),
+            ("USER_MESSAGE", 0),
+        ],
+    ),
+    ("NodeChatToolCall", &[("argsJson", 3), ("toolCallId", 1), ("toolName", 2)]),
+    ("NodeChatToolResult", &[("resultJson", 3), ("toolCallId", 1), ("toolName", 2)]),
+    (
+        "NodeContentsKeyframeBindingLocation",
+        &[
+            ("effectParametrizedFieldValue", 4),
+            ("index", 3),
+            ("parameterFieldValue", 2),
+            ("topLevelField", 1),
+        ],
+    ),
+    ("NodeFieldAlias", &[("indexOrKey", 3), ("nodeField", 2), ("stablePathToNode", 1)]),
+    ("NodeFieldAliasType", &[("COMPONENT_PROP_ASSIGNMENTS", 1), ("MISSING", 0)]),
+    ("NodeFieldMap", &[("entries", 1)]),
+    (
+        "NodeFieldMapEntry",
+        &[("field", 2), ("guid", 1), ("lastModifiedSequenceNumber", 3)],
+    ),
+    (
+        "NodeGenerationData",
+        &[("diffOnlyRemovals", 3), ("overrides", 1), ("useFineGrainedSyncing", 2)],
+    ),
+    ("NodePhase", &[("CREATED", 0), ("REMOVED", 1)]),
+    ("NodeStatusChange", &[("nodeIds", 1), ("statusInfo", 2)]),
+    (
+        "NodeType",
+        &[
+            ("ANIMATION_PRESET_INSTANCE", 58),
+            ("ASSISTED_LAYOUT", 33),
+            ("BINARY_FILE", 60),
+            ("BOOLEAN_OPERATION", 5),
+            ("BRUSH", 46),
+            ("CANVAS", 2),
+            ("CMS_RICH_TEXT", 49),
+            ("CODE_BLOCK", 20),
+            ("CODE_COMPONENT", 40),
+            ("CODE_EMBED", 59),
+            ("CODE_FILE", 44),
+            ("CODE_INSTANCE", 42),
+            ("CODE_LAYER", 45),
+            ("CODE_LIBRARY", 43),
+            ("CONNECTOR", 19),
+            ("CUSTOM_EFFECT_INSTANCE", 63),
+            ("DOCUMENT", 1),
+            ("ELLIPSE", 9),
+            ("EMBEDDED_PROTOTYPE", 52),
+            ("FRAME", 4),
+            ("GROUP", 3),
+            ("HIGHLIGHT", 24),
+            ("INSTANCE", 16),
+            ("INTERACTIVE_SLIDE_ELEMENT", 34),
+            ("JSX", 51),
+            ("KEYFRAME", 56),
+            ("KEYFRAME_TRACK", 57),
+            ("LINE", 8),
+            ("MANAGED_STRING", 47),
+            ("MEDIA", 23),
+            ("MODULE", 36),
+            ("NATIVE_CODE_LAYER_INSTANCE", 64),
+            ("NONE", 0),
+            ("REACT_FIBER", 53),
+            ("RECTANGLE", 10),
+            ("REGULAR_POLYGON", 11),
+            ("REPEATER", 50),
+            ("RESPONSIVE_NODE_SET", 54),
+            ("RESPONSIVE_SET", 39),
+            ("ROUNDED_RECTANGLE", 12),
+            ("SECTION", 25),
+            ("SECTION_OVERLAY", 26),
+            ("SHAPE_WITH_TEXT", 18),
+            ("SLICE", 14),
+            ("SLIDE", 32),
+            ("SLIDE_GRID", 37),
+            ("SLIDE_ROW", 38),
+            ("SPEC_BLOCK", 61),
+            ("STAMP", 22),
+            ("STAR", 7),
+            ("STICKY", 17),
+            ("SYMBOL", 15),
+            ("TABLE", 29),
+            ("TABLE_CELL", 30),
+            ("TEXT", 13),
+            ("TEXT_PATH", 41),
+            ("TOOL_INSTANCE", 62),
+            ("TRANSFORM", 48),
+            ("VARIABLE", 28),
+            ("VARIABLE_OVERRIDE", 35),
+            ("VARIABLE_SET", 31),
+            ("VECTOR", 6),
+            ("WASHI_TAPE", 27),
+            ("WEBPAGE", 55),
+            ("WIDGET", 21),
+        ],
+    ),
+    ("NoiseType", &[("DUOTONE", 2), ("MONOTONE", 1), ("MULTITONE", 0)]),
+    ("Number", &[("units", 2), ("value", 1)]),
+    ("NumberPropConfig", &[("control", 1), ("max", 3), ("min", 2), ("step", 4)]),
+    ("NumberUnits", &[("PERCENT", 2), ("PIXELS", 1), ("RAW", 0)]),
+    ("NumberVector2D", &[("x", 1), ("y", 2)]),
+    ("ObjectAnimationList", &[("entries", 1)]),
+    ("ObjectAnimationListItem", &[("animation", 2), ("targetNodeId", 1)]),
+    (
+        "OpenTypeFeature",
+        &[
+            ("AALT", 17),
+            ("ABRV", 54),
+            ("ABVM", 55),
+            ("ABVS", 56),
+            ("AFRC", 9),
+            ("AKHN", 62),
+            ("BLWF", 59),
+            ("BLWM", 60),
+            ("BLWS", 61),
+            ("C2PC", 1),
+            ("CALT", 18),
+            ("CASE", 2),
+            ("CCMP", 26),
+            ("CFAR", 64),
+            ("CJCT", 63),
+            ("CLIG", 13),
+            ("CPCT", 65),
+            ("CPSP", 3),
+            ("CSWH", 24),
+            ("CURS", 66),
+            ("CV01", 130),
+            ("CV02", 131),
+            ("CV03", 132),
+            ("CV04", 133),
+            ("CV05", 134),
+            ("CV06", 135),
+            ("CV07", 136),
+            ("CV08", 137),
+            ("CV09", 138),
+            ("CV10", 139),
+            ("CV11", 140),
+            ("CV12", 141),
+            ("CV13", 142),
+            ("CV14", 143),
+            ("CV15", 144),
+            ("CV16", 145),
+            ("CV17", 146),
+            ("CV18", 147),
+            ("CV19", 148),
+            ("CV20", 149),
+            ("CV21", 150),
+            ("CV22", 151),
+            ("CV23", 152),
+            ("CV24", 153),
+            ("CV25", 154),
+            ("CV26", 155),
+            ("CV27", 156),
+            ("CV28", 157),
+            ("CV29", 158),
+            ("CV30", 159),
+            ("CV31", 160),
+            ("CV32", 161),
+            ("CV33", 162),
+            ("CV34", 163),
+            ("CV35", 164),
+            ("CV36", 165),
+            ("CV37", 166),
+            ("CV38", 167),
+            ("CV39", 168),
+            ("CV40", 169),
+            ("CV41", 170),
+            ("CV42", 171),
+            ("CV43", 172),
+            ("CV44", 173),
+            ("CV45", 174),
+            ("CV46", 175),
+            ("CV47", 176),
+            ("CV48", 177),
+            ("CV49", 178),
+            ("CV50", 179),
+            ("CV51", 180),
+            ("CV52", 181),
+            ("CV53", 182),
+            ("CV54", 183),
+            ("CV55", 184),
+            ("CV56", 185),
+            ("CV57", 186),
+            ("CV58", 187),
+            ("CV59", 188),
+            ("CV60", 189),
+            ("CV61", 190),
+            ("CV62", 191),
+            ("CV63", 192),
+            ("CV64", 193),
+            ("CV65", 194),
+            ("CV66", 195),
+            ("CV67", 196),
+            ("CV68", 197),
+            ("CV69", 198),
+            ("CV70", 199),
+            ("CV71", 200),
+            ("CV72", 201),
+            ("CV73", 202),
+            ("CV74", 203),
+            ("CV75", 204),
+            ("CV76", 205),
+            ("CV77", 206),
+            ("CV78", 207),
+            ("CV79", 208),
+            ("CV80", 209),
+            ("CV81", 210),
+            ("CV82", 211),
+            ("CV83", 212),
+            ("CV84", 213),
+            ("CV85", 214),
+            ("CV86", 215),
+            ("CV87", 216),
+            ("CV88", 217),
+            ("CV89", 218),
+            ("CV90", 219),
+            ("CV91", 220),
+            ("CV92", 221),
+            ("CV93", 222),
+            ("CV94", 223),
+            ("CV95", 224),
+            ("CV96", 225),
+            ("CV97", 226),
+            ("CV98", 227),
+            ("CV99", 228),
+            ("DIST", 67),
+            ("DLIG", 14),
+            ("DNOM", 10),
+            ("DTLS", 33),
+            ("EXPT", 68),
+            ("FALT", 69),
+            ("FIN2", 71),
+            ("FIN3", 72),
+            ("FINA", 70),
+            ("FLAC", 34),
+            ("FWID", 38),
+            ("HALF", 73),
+            ("HALN", 74),
+            ("HALT", 40),
+            ("HIST", 28),
+            ("HKNA", 75),
+            ("HLIG", 15),
+            ("HNGL", 76),
+            ("HOJO", 77),
+            ("HWID", 39),
+            ("INIT", 78),
+            ("ISOL", 79),
+            ("ITAL", 31),
+            ("JP04", 83),
+            ("JP78", 80),
+            ("JP83", 81),
+            ("JP90", 82),
+            ("JUST", 44),
+            ("KERN", 37),
+            ("LFBD", 45),
+            ("LIGA", 12),
+            ("LJMO", 84),
+            ("LOCL", 85),
+            ("LTRA", 50),
+            ("LTRM", 51),
+            ("MARK", 86),
+            ("MED2", 88),
+            ("MEDI", 87),
+            ("MGRK", 35),
+            ("MKMK", 89),
+            ("NALT", 25),
+            ("NLCK", 90),
+            ("NUKT", 91),
+            ("NUMR", 11),
+            ("OPBD", 46),
+            ("ORDN", 8),
+            ("ORNM", 30),
+            ("PALT", 48),
+            ("PCAP", 0),
+            ("PKNA", 49),
+            ("PREF", 92),
+            ("PRES", 93),
+            ("PSTF", 95),
+            ("PSTS", 96),
+            ("PWID", 43),
+            ("QWID", 42),
+            ("RAND", 32),
+            ("RCLT", 19),
+            ("RKRF", 97),
+            ("RLIG", 16),
+            ("RPHF", 98),
+            ("RTBD", 47),
+            ("RTLA", 52),
+            ("RTLM", 53),
+            ("RUBY", 99),
+            ("RVRN", 21),
+            ("SALT", 20),
+            ("SINF", 7),
+            ("SIZE", 29),
+            ("SMPL", 100),
+            ("SS01", 110),
+            ("SS02", 111),
+            ("SS03", 112),
+            ("SS04", 113),
+            ("SS05", 114),
+            ("SS06", 115),
+            ("SS07", 116),
+            ("SS08", 117),
+            ("SS09", 118),
+            ("SS10", 119),
+            ("SS11", 120),
+            ("SS12", 121),
+            ("SS13", 122),
+            ("SS14", 123),
+            ("SS15", 124),
+            ("SS16", 125),
+            ("SS17", 126),
+            ("SS18", 127),
+            ("SS19", 128),
+            ("SS20", 129),
+            ("SSTY", 36),
+            ("STCH", 27),
+            ("SWSH", 23),
+            ("TITL", 4),
+            ("TJMO", 101),
+            ("TNAM", 102),
+            ("TRAD", 103),
+            ("TWID", 41),
+            ("UNIC", 5),
+            ("VALT", 57),
+            ("VATU", 104),
+            ("VERT", 22),
+            ("VHAL", 58),
+            ("VJMO", 105),
+            ("VKNA", 106),
+            ("VKRN", 107),
+            ("VPAL", 94),
+            ("VRT2", 109),
+            ("VRTR", 108),
+            ("ZERO", 6),
+        ],
+    ),
+    ("OptionalVector", &[("value", 1)]),
+    ("OverlayBackgroundAppearance", &[("backgroundColor", 2), ("backgroundType", 1)]),
+    ("OverlayBackgroundInteraction", &[("CLOSE_ON_CLICK_OUTSIDE", 1), ("NONE", 0)]),
+    ("OverlayBackgroundType", &[("NONE", 0), ("SOLID_COLOR", 1)]),
+    (
+        "OverlayPositionType",
+        &[
+            ("BOTTOM_CENTER", 5),
+            ("BOTTOM_LEFT", 4),
+            ("BOTTOM_RIGHT", 6),
+            ("CENTER", 0),
+            ("MANUAL", 7),
+            ("TOP_CENTER", 2),
+            ("TOP_LEFT", 1),
+            ("TOP_RIGHT", 3),
+        ],
+    ),
+    (
+        "Paint",
+        &[
+            ("altText", 33),
+            ("animatedImage", 16),
+            ("animationFrame", 17),
+            ("blendMode", 5),
+            ("color", 2),
+            ("colorVar", 21),
+            ("componentPropAssignments", 40),
+            ("customEffectId", 39),
+            ("density", 35),
+            ("emojiCodePoints", 15),
+            ("filterColorAdjust", 13),
+            ("horizontalAlignment", 30),
+            ("id", 32),
+            ("image", 8),
+            ("imageScaleMode", 10),
+            ("imageShouldColorManage", 22),
+            ("imageThumbnail", 9),
+            ("imageVar", 31),
+            ("interpolationColorSpace", 41),
+            ("interpolationHueMethod", 42),
+            ("noiseSize", 36),
+            ("noiseType", 34),
+            ("opacity", 3),
+            ("opacityVar", 38),
+            ("originalImageHeight", 20),
+            ("originalImageWidth", 19),
+            ("paintFilter", 14),
+            ("patternSpacing", 37),
+            ("patternTileType", 28),
+            ("rotation", 11),
+            ("scale", 12),
+            ("sourceNodeId", 26),
+            ("spacing", 27),
+            ("stops", 6),
+            ("stopsVar", 23),
+            ("thumbHash", 25),
+            ("thumbHashBase64", 24),
+            ("transform", 7),
+            ("type", 1),
+            ("verticalAlignment", 29),
+            ("video", 18),
+            ("visible", 4),
+        ],
+    ),
+    (
+        "PaintFilterMessage",
+        &[
+            ("brightness", 10),
+            ("contrast", 9),
+            ("detail", 4),
+            ("exposure", 5),
+            ("highlights", 3),
+            ("shadows", 2),
+            ("temperature", 7),
+            ("tint", 1),
+            ("vibrance", 8),
+            ("vignette", 6),
+        ],
+    ),
+    (
+        "PaintType",
+        &[
+            ("CUSTOM", 10),
+            ("EMOJI", 6),
+            ("GRADIENT_ANGULAR", 3),
+            ("GRADIENT_DIAMOND", 4),
+            ("GRADIENT_LINEAR", 1),
+            ("GRADIENT_RADIAL", 2),
+            ("IMAGE", 5),
+            ("NOISE", 9),
+            ("PATTERN", 8),
+            ("SOLID", 0),
+            ("VIDEO", 7),
+        ],
+    ),
+    (
+        "ParameterConfig",
+        &[
+            ("circlePointConfig", 11),
+            ("colorPointConfig", 12),
+            ("control", 2),
+            ("inputConfig", 5),
+            ("label", 4),
+            ("lineConfig", 8),
+            ("numberPropConfig", 1),
+            ("pointConfig", 7),
+            ("pointRadiusConfig", 9),
+            ("rotation3DConfig", 10),
+            ("selectConfig", 6),
+            ("showDividerAbove", 13),
+            ("sliderConfig", 3),
+        ],
+    ),
+    (
+        "ParameterConfigControl",
+        &[("DEFAULT", 0), ("INPUT", 2), ("SELECT", 3), ("SLIDER", 1)],
+    ),
+    ("ParentIndex", &[("guid", 1), ("position", 2)]),
+    (
+        "PartialPasteAnnotation",
+        &[("annotatedAt", 2), ("errorState", 3), ("isPartial", 1)],
+    ),
+    (
+        "PasteAssetType",
+        &[
+            ("STYLE_PROPERTIES", 2),
+            ("STYLE_PROPERTIES_EFFECT", 5),
+            ("STYLE_PROPERTIES_FILL", 3),
+            ("STYLE_PROPERTIES_STROKE", 4),
+            ("UNKNOWN", 0),
+            ("VARIABLE", 1),
+        ],
+    ),
+    ("PasteSource", &[("srcFile", 1), ("srcNode", 2)]),
+    ("Path", &[("commandsBlob", 2), ("styleID", 3), ("windingRule", 1)]),
+    ("PatternAlignment", &[("CENTER", 1), ("END", 2), ("START", 0)]),
+    (
+        "PatternTileType",
+        &[("HORIZONTAL_HEXAGONAL", 1), ("RECTANGULAR", 0), ("VERTICAL_HEXAGONAL", 2)],
+    ),
+    (
+        "PlatformShapeBehaviorType",
+        &[("ADVANCED_CONTAINER", 2), ("CONTAINER", 1), ("SHAPE", 0)],
+    ),
+    (
+        "PlatformShapeDefinition",
+        &[("behaviorType", 2), ("propertyMapEntries", 1), ("thumbnailNode", 3)],
+    ),
+    (
+        "PlatformShapeProperty",
+        &[("FILL", 0), ("STROKE", 1), ("STROKE_COLOR", 3), ("TEXT", 2)],
+    ),
+    ("PlatformShapePropertyMapEntry", &[("nodePaths", 2), ("property", 1)]),
+    ("PlaybackChangeKeyframe", &[("phase", 1), ("progress", 2), ("timestamp", 3)]),
+    ("PlaybackChangePhase", &[("ABORTED", 1), ("COMMITTED", 2), ("INITIATED", 0)]),
+    ("PlaybackStyle", &[("BOOMERANG", 2), ("LOOP", 1), ("ONCE", 0)]),
+    (
+        "PlaybackUpdate",
+        &[
+            ("isTopLevelFrameChange", 6),
+            ("lastTopLevelChange", 1),
+            ("lastTopLevelChangeStatus", 2),
+            ("pointerLocation", 5),
+            ("scrollMappings", 3),
+            ("stateMappings", 7),
+            ("timestamp", 4),
+        ],
+    ),
+    ("PluginData", &[("key", 3), ("pluginID", 1), ("value", 2)]),
+    (
+        "PluginRelaunchData",
+        &[
+            ("command", 3),
+            ("customToolId", 5),
+            ("isDeleted", 4),
+            ("message", 2),
+            ("pluginID", 1),
+        ],
+    ),
+    ("PointConfig", &[("mode", 1), ("unit", 2)]),
+    ("PointMode", &[("CANVAS", 1), ("CANVAS_AND_UI", 0), ("UI", 2)]),
+    (
+        "PointRadiusConfig",
+        &[
+            ("maxRadius", 5),
+            ("minRadius", 4),
+            ("mode", 1),
+            ("positionUnit", 2),
+            ("radiusUnit", 3),
+        ],
+    ),
+    ("PresentedState", &[("baseScreenID", 1), ("overlays", 2)]),
+    ("PresenterInfo", &[("isReconnected", 3), ("nomination", 2), ("sessionID", 1)]),
+    ("PresenterNomination", &[("isCancelled", 2), ("sessionID", 1)]),
+    ("PressBehavior", &[("isDeleted", 3), ("state", 2), ("transition", 1)]),
+    ("PropRefValue", &[("defId", 1)]),
+    (
+        "PrototypeAction",
+        &[
+            ("animationPhase", 32),
+            ("animationSkipToTime", 40),
+            ("animationState", 33),
+            ("animationTargetId", 31),
+            ("animationTimelineAction", 39),
+            ("animationTimelineDefId", 41),
+            ("animationType", 30),
+            ("cmsTarget", 35),
+            ("conditionalActions", 24),
+            ("conditions", 23),
+            ("connectionType", 7),
+            ("connectionURL", 8),
+            ("easingFunction", 12),
+            ("easingType", 4),
+            ("extraScrollOffset", 13),
+            ("linkParam", 34),
+            ("mediaAction", 16),
+            ("mediaPlaybackRate", 36),
+            ("mediaSkipByAmount", 22),
+            ("mediaSkipToTime", 21),
+            ("navigationType", 10),
+            ("openUrlInNewTab", 18),
+            ("overlayRelativePosition", 9),
+            ("simpleLink", 37),
+            ("targetVariable", 19),
+            ("targetVariableData", 20),
+            ("targetVariableID", 14),
+            ("targetVariableModeID", 28),
+            ("targetVariableSetID", 27),
+            ("targetVariableSetKey", 29),
+            ("targetVariableValue", 15),
+            ("transitionDuration", 3),
+            ("transitionNodeID", 1),
+            ("transitionOverridesEnabled", 42),
+            ("transitionPreserveScroll", 11),
+            ("transitionResetInteractiveComponents", 26),
+            ("transitionResetScrollPosition", 25),
+            ("transitionResetVideoPosition", 17),
+            ("transitionShouldSmartAnimate", 6),
+            ("transitionTimeout", 5),
+            ("transitionType", 2),
+            ("variableSetTargetExtensionId", 38),
+        ],
+    ),
+    (
+        "PrototypeDevice",
+        &[("presetIdentifier", 3), ("rotation", 4), ("size", 2), ("type", 1)],
+    ),
+    (
+        "PrototypeDeviceType",
+        &[("CUSTOM", 2), ("NONE", 0), ("PRESENTATION", 3), ("PRESET", 1)],
+    ),
+    (
+        "PrototypeEvent",
+        &[
+            ("interactionDuration", 3),
+            ("interactionMaintained", 2),
+            ("interactionType", 1),
+            ("keyTrigger", 4),
+            ("mediaHitTime", 7),
+            ("transitionTimeout", 6),
+            ("voiceEventPhrase", 5),
+        ],
+    ),
+    (
+        "PrototypeInteraction",
+        &[
+            ("actions", 3),
+            ("event", 2),
+            ("id", 1),
+            ("isDeleted", 4),
+            ("stateManagementVersion", 5),
+        ],
+    ),
+    ("PrototypeStartingPoint", &[("description", 2), ("name", 1), ("position", 3)]),
+    ("PrototypeVariableTarget", &[("id", 1), ("nodeFieldAlias", 2)]),
+    ("Rect", &[("h", 4), ("w", 3), ("x", 1), ("y", 2)]),
+    ("RelativeDirection", &[("DOWN", 2), ("LEFT", 3), ("RIGHT", 4), ("UP", 1)]),
+    ("RepeatOrder", &[("FORWARD", 0), ("REVERSE", 1)]),
+    ("RepeatType", &[("LINEAR", 0), ("RADIAL", 1)]),
+    ("RepeaterCmsOverrideData", &[("overrides", 1)]),
+    ("RepeaterOverrideData", &[("parentIndexOverrides", 1)]),
+    ("RepeaterPositionOverrides", &[("overrides", 2), ("position", 1)]),
+    ("RepeaterSymbolOverrideData", &[("overridesByPosition", 1)]),
+    ("ResponsiveScalingMode", &[("REFLOW", 0), ("SCALE", 1)]),
+    ("ResponsiveSetId", &[("assetRef", 2), ("guid", 1)]),
+    (
+        "ResponsiveSetSettings",
+        &[
+            ("addBypassLinks", 19),
+            ("blockSearchIndexing", 12),
+            ("cookieBanner", 21),
+            ("customCodeBodyEnd", 16),
+            ("customCodeBodyStart", 15),
+            ("customCodeHeadEnd", 14),
+            ("customCodeHeadStart", 13),
+            ("description", 2),
+            ("faviconHash", 9),
+            ("faviconID", 17),
+            ("googleAnalyticsID", 11),
+            ("ignoreReducedMotion", 20),
+            ("lang", 8),
+            ("scalingMaxFontSize", 5),
+            ("scalingMaxLayoutWidth", 7),
+            ("scalingMinFontSize", 4),
+            ("scalingMinLayoutWidth", 6),
+            ("scalingMode", 3),
+            ("socialImageHash", 10),
+            ("socialImageID", 18),
+            ("title", 1),
+        ],
+    ),
+    (
+        "ResponsiveTextStyleVariant",
+        &[
+            ("fields", 2),
+            ("minWidth", 1),
+            ("name", 7),
+            ("variableFontSize", 3),
+            ("variableLetterSpacing", 5),
+            ("variableLineHeight", 4),
+            ("variableParagraphSpacing", 6),
+        ],
+    ),
+    ("RichMediaData", &[("mediaHash", 1), ("richMediaType", 2)]),
+    ("RichMediaType", &[("ANIMATED_IMAGE", 0), ("VIDEO", 1)]),
+    ("Rotation3D", &[("translateZ", 4), ("x", 1), ("y", 2), ("z", 3)]),
+    ("Rotation3DConfig", &[("mode", 1)]),
+    (
+        "ScatterStrokeSettings",
+        &[
+            ("angularJitter", 3),
+            ("gap", 1),
+            ("rotation", 4),
+            ("sizeJitter", 5),
+            ("wiggle", 2),
+        ],
+    ),
+    ("Scene3d", &[("perspective", 1), ("perspectiveOrigin", 2), ("preserve3d", 3)]),
+    ("SceneGraphQuery", &[("behavior", 3), ("depth", 2), ("startingNode", 1)]),
+    (
+        "SceneGraphQueryBehavior",
+        &[("CONTAINING_PAGE", 1), ("DEFAULT", 0), ("PLUGIN", 2)],
+    ),
+    ("SceneGraphQueryMode", &[("ADD", 0), ("SET", 1)]),
+    (
+        "ScrollBehavior",
+        &[
+            ("FIXED_WHEN_CHILD_OF_SCROLLING_FRAME", 1),
+            ("SCROLLS", 0),
+            ("STICKY_SCROLLS", 2),
+        ],
+    ),
+    ("ScrollContractedState", &[("CONTRACTED", 1), ("EXPANDED", 0)]),
+    ("ScrollDirection", &[("BOTH", 3), ("HORIZONTAL", 1), ("NONE", 0), ("VERTICAL", 2)]),
+    ("ScrollMapping", &[("blueprintID", 1), ("overlayIndex", 2), ("scrollOffset", 3)]),
+    (
+        "ScrollParallaxBehavior",
+        &[
+            ("axis", 1),
+            ("isDeleted", 5),
+            ("relativeToPage", 3),
+            ("speed", 2),
+            ("speedVar", 4),
+        ],
+    ),
+    ("ScrollPosition", &[("node", 1), ("scrollOffset", 2)]),
+    (
+        "ScrollTransformBehavior",
+        &[
+            ("fromState", 4),
+            ("isDeleted", 9),
+            ("otherLayer", 2),
+            ("playsOnce", 6),
+            ("playsOnceVar", 7),
+            ("playsOnceVar2", 8),
+            ("toState", 5),
+            ("transition", 3),
+            ("trigger", 1),
+        ],
+    ),
+    (
+        "ScrollTransformBehaviorTrigger",
+        &[("OTHER_LAYER_IN_VIEW", 3), ("PAGE_HEIGHT", 1), ("THIS_LAYER_IN_VIEW", 2)],
+    ),
+    (
+        "SectionPresetInfo",
+        &[("shelfId", 1), ("state", 4), ("templateId", 2), ("templateName", 3)],
+    ),
+    ("SectionPresetState", &[("INSERTED", 0), ("USER_EDITED", 1)]),
+    ("SectionStatus", &[("BUILD", 1), ("COMPLETED", 2), ("NONE", 0)]),
+    (
+        "SectionStatusInfo",
+        &[
+            ("description", 3),
+            ("lastUpdateUnixTimestamp", 2),
+            ("prevStatus", 5),
+            ("status", 1),
+            ("userId", 4),
+        ],
+    ),
+    ("SelectConfig", &[("options", 1)]),
+    ("SelectOption", &[("label", 2), ("value", 1)]),
+    ("SelectionRegionFocusType", &[("NONE", 0), ("PRIMARY", 1), ("SECONDARY", 2)]),
+    ("SemanticItalic", &[("ITALIC", 1), ("NORMAL", 0)]),
+    ("SemanticWeight", &[("BOLD", 1), ("NORMAL", 0)]),
+    (
+        "ShapeWithTextType",
+        &[
+            ("ARROW_LEFT", 24),
+            ("ARROW_RIGHT", 25),
+            ("CHEVRON", 19),
+            ("DIAMOND", 2),
+            ("DOCUMENT_MULTIPLE", 16),
+            ("DOCUMENT_SINGLE", 15),
+            ("ELLIPSE", 1),
+            ("ENG_DATABASE", 8),
+            ("ENG_FILE", 10),
+            ("ENG_FOLDER", 11),
+            ("ENG_QUEUE", 9),
+            ("HEXAGON", 18),
+            ("INTERNAL_STORAGE", 29),
+            ("MANUAL_INPUT", 17),
+            ("OCTAGON", 21),
+            ("OR", 27),
+            ("PARALLELOGRAM_LEFT", 7),
+            ("PARALLELOGRAM_RIGHT", 6),
+            ("PENTAGON", 20),
+            ("PLUS", 23),
+            ("PREDEFINED_PROCESS", 13),
+            ("ROUNDED_RECTANGLE", 5),
+            ("SHIELD", 14),
+            ("SPEECH_BUBBLE", 28),
+            ("SQUARE", 0),
+            ("STAR", 22),
+            ("SUMMING_JUNCTION", 26),
+            ("TRAPEZOID", 12),
+            ("TRIANGLE_DOWN", 4),
+            ("TRIANGLE_UP", 3),
+        ],
+    ),
+    (
+        "SharedComponentMasterData",
+        &[
+            ("componentKey", 1),
+            ("isUnflattened", 3),
+            ("publishingGUIDPathToTeamLibraryGUID", 2),
+        ],
+    ),
+    ("SharedStyleMasterData", &[("fileKey", 3), ("sortPosition", 2), ("styleKey", 1)]),
+    ("SharedStyleReference", &[("styleKey", 1), ("versionHash", 2)]),
+    (
+        "SharedSymbolReference",
+        &[
+            ("bytes", 5),
+            ("componentKey", 7),
+            ("fileKey", 1),
+            ("guidPathMappings", 4),
+            ("isUnflattened", 9),
+            ("libraryGUIDToSubscribingGUID", 6),
+            ("symbolID", 2),
+            ("unflatteningMappings", 8),
+            ("versionHash", 3),
+        ],
+    ),
+    (
+        "SitesViewState",
+        &[
+            ("CODE", 1),
+            ("DAKOTA", 2),
+            ("FILE", 0),
+            ("INSERT", 4),
+            ("SETTINGS", 3),
+            ("VARIABLES", 5),
+        ],
+    ),
+    (
+        "SlideNumber",
+        &[
+            ("NONE", 0),
+            ("SECTION", 2),
+            ("SLIDE", 1),
+            ("SUBSECTION", 3),
+            ("TOTAL_WITHIN_DECK", 4),
+            ("TOTAL_WITHIN_SECTION", 5),
+        ],
+    ),
+    ("SlideThemeData", &[("themeID", 1), ("version", 2)]),
+    ("SlideThemeMap", &[("entries", 1)]),
+    ("SlideThemeMapEntry", &[("themeId", 1), ("themeProps", 2)]),
+    (
+        "SlideThemeProps",
+        &[
+            ("isBorderColorManuallySelected", 5),
+            ("isGeneratedFromDesign", 8),
+            ("isTextColorManuallySelected", 4),
+            ("schemaVersion", 7),
+            ("subscribedThemeRef", 6),
+            ("textStyleIds", 3),
+            ("themeVersion", 1),
+            ("variableSetId", 2),
+        ],
+    ),
+    ("SliderConfig", &[("max", 2), ("min", 1), ("step", 3), ("unit", 4)]),
+    ("SlotContentId", &[("guid", 1)]),
+    (
+        "SlotPropConfig",
+        &[
+            ("allowPreferredValuesOnly", 5),
+            ("displayByDefault", 2),
+            ("maxChildren", 4),
+            ("minChildren", 3),
+            ("stretchChildOnInsert", 1),
+        ],
+    ),
+    ("SnapshotCaptureMode", &[("FULL", 0), ("PARTIAL", 1)]),
+    ("SourceControlConfig", &[("origin", 1), ("upstream", 2)]),
+    ("SourceDirectionality", &[("AUTO", 0), ("LTR", 1), ("RTL", 2)]),
+    (
+        "SpecBlockType",
+        &[
+            ("BLOCK_QUOTE", 9),
+            ("CODE_BLOCK", 8),
+            ("DEFAULT", 0),
+            ("DOCUMENT", 13),
+            ("EMBED", 20),
+            ("HEADING_1", 2),
+            ("HEADING_2", 3),
+            ("HEADING_3", 4),
+            ("HEADING_4", 5),
+            ("HEADING_5", 6),
+            ("HEADING_6", 7),
+            ("HORIZONTAL_RULE", 10),
+            ("IMAGE", 19),
+            ("ORDERED_LIST_ITEM", 11),
+            ("PARAGRAPH", 1),
+            ("TABLE", 14),
+            ("TABLE_CELL", 16),
+            ("TABLE_ROW", 15),
+            ("TODO_LIST_ITEM_CHECKED", 18),
+            ("TODO_LIST_ITEM_UNCHECKED", 17),
+            ("UNORDERED_LIST_ITEM", 12),
+        ],
+    ),
+    ("SpringParams", &[("damping", 2), ("mass", 3), ("stiffness", 1)]),
+    ("StackAlign", &[("BASELINE", 3), ("CENTER", 1), ("MAX", 2), ("MIN", 0)]),
+    (
+        "StackCounterAlign",
+        &[
+            ("AUTO", 4),
+            ("BASELINE", 5),
+            ("CENTER", 1),
+            ("MAX", 2),
+            ("MIN", 0),
+            ("STRETCH", 3),
+        ],
+    ),
+    ("StackCounterAlignContent", &[("AUTO", 0), ("SPACE_BETWEEN", 1)]),
+    (
+        "StackJustify",
+        &[
+            ("CENTER", 1),
+            ("MAX", 2),
+            ("MIN", 0),
+            ("SPACE_BETWEEN", 4),
+            ("SPACE_EVENLY", 3),
+        ],
+    ),
+    ("StackMode", &[("GRID", 3), ("HORIZONTAL", 1), ("NONE", 0), ("VERTICAL", 2)]),
+    ("StackPositioning", &[("ABSOLUTE", 1), ("AUTO", 0)]),
+    (
+        "StackSize",
+        &[("FIXED", 0), ("RESIZE_TO_FIT", 1), ("RESIZE_TO_FIT_WITH_IMPLICIT_SIZE", 2)],
+    ),
+    ("StackWrap", &[("NO_WRAP", 0), ("WRAP", 1)]),
+    ("StampData", &[("stampedByUserId", 3), ("userId", 1), ("votingSessionId", 2)]),
+    ("StateGroupId", &[("assetRef", 2), ("guid", 1)]),
+    ("StateGroupPropertyValueOrder", &[("property", 1), ("values", 2)]),
+    (
+        "StateMapping",
+        &[
+            ("lastTopLevelChange", 2),
+            ("lastTopLevelChangeStatus", 3),
+            ("stablePath", 1),
+            ("timestamp", 4),
+        ],
+    ),
+    ("StretchStrokeSettings", &[("orientation", 1)]),
+    (
+        "Stroke",
+        &[
+            ("dashPattern", 11),
+            ("isDeleted", 14),
+            ("miterLimit", 10),
+            ("pathTrim", 12),
+            ("strokeAlign", 6),
+            ("strokeCap", 7),
+            ("strokeCapSize", 8),
+            ("strokeId", 1),
+            ("strokeJoin", 9),
+            ("strokeOffset", 13),
+            ("strokePaint", 4),
+            ("strokeWeight", 2),
+            ("strokeWeightVar", 3),
+            ("styleIdForStrokeFill", 5),
+        ],
+    ),
+    ("StrokeAlign", &[("CENTER", 0), ("INSIDE", 1), ("OFFSET", 3), ("OUTSIDE", 2)]),
+    (
+        "StrokeCap",
+        &[
+            ("ARROW_EQUILATERAL", 4),
+            ("ARROW_LINES", 3),
+            ("CIRCLE_FILLED", 14),
+            ("DIAMOND_FILLED", 5),
+            ("ERD_EXACTLY_ONE", 16),
+            ("ERD_MANY", 20),
+            ("ERD_ONE", 19),
+            ("ERD_ONE_OR_MORE", 18),
+            ("ERD_ZERO_OR_MORE", 17),
+            ("ERD_ZERO_OR_ONE", 15),
+            ("HIGHLIGHT", 7),
+            ("NONE", 0),
+            ("ROUND", 1),
+            ("SQUARE", 2),
+            ("TRIANGLE_FILLED", 6),
+            ("WASHI_TAPE_1", 8),
+            ("WASHI_TAPE_2", 9),
+            ("WASHI_TAPE_3", 10),
+            ("WASHI_TAPE_4", 11),
+            ("WASHI_TAPE_5", 12),
+            ("WASHI_TAPE_6", 13),
+        ],
+    ),
+    ("StrokeData", &[("strokes", 1), ("version", 2)]),
+    ("StrokeJoin", &[("BEVEL", 1), ("MITER", 0), ("ROUND", 2)]),
+    ("StyleAnimation", &[("animationPresetId", 1)]),
+    ("StyleId", &[("assetRef", 2), ("guid", 1)]),
+    (
+        "StyleIdForAnimation",
+        &[
+            ("animationStyleId", 3),
+            ("id", 1),
+            ("timelineDefId", 2),
+            ("timelineOffset", 4),
+        ],
+    ),
+    ("StyleSetContentType", &[("GRADIENT", 1), ("IMAGE", 2), ("SOLID", 0)]),
+    (
+        "StyleSetType",
+        &[
+            ("CUSTOM", 2),
+            ("FREQUENCY", 3),
+            ("PERSONAL", 0),
+            ("TEAM", 1),
+            ("TEMPORARY", 4),
+        ],
+    ),
+    (
+        "StyleType",
+        &[
+            ("ANIMATION", 7),
+            ("EFFECT", 4),
+            ("EXPORT", 5),
+            ("FILL", 1),
+            ("GRID", 6),
+            ("NONE", 0),
+            ("STROKE", 2),
+            ("TEXT", 3),
+        ],
+    ),
+    (
+        "SymbolData",
+        &[("symbolID", 1), ("symbolOverrides", 2), ("uniformScaleFactor", 3)],
+    ),
+    ("SymbolId", &[("assetRef", 2), ("guid", 1)]),
+    ("SymbolLink", &[("displayName", 2), ("displayText", 3), ("uri", 1)]),
+    (
+        "TRSSTransform2D",
+        &[("rotation", 2), ("scale", 3), ("shearX", 4), ("translation", 1)],
+    ),
+    ("TableMergedCellMap", &[("entries", 1)]),
+    (
+        "TableMergedCellMapEntry",
+        &[("colId", 2), ("colSpan", 4), ("rowId", 1), ("rowSpan", 3)],
+    ),
+    ("TableRowColumnPositionMap", &[("entries", 1)]),
+    ("TableRowColumnPositionMapEntry", &[("id", 1), ("position", 2)]),
+    ("TableRowColumnSizeMap", &[("entries", 1)]),
+    ("TableRowColumnSizeMapEntry", &[("id", 1), ("size", 2)]),
+    (
+        "TextAlignHorizontal",
+        &[("CENTER", 1), ("JUSTIFIED", 3), ("LEFT", 0), ("RIGHT", 2)],
+    ),
+    ("TextAlignVertical", &[("BOTTOM", 2), ("CENTER", 1), ("TOP", 0)]),
+    ("TextAutoResize", &[("HEIGHT", 2), ("NONE", 0), ("WIDTH_AND_HEIGHT", 1)]),
+    (
+        "TextCase",
+        &[
+            ("LOWER", 2),
+            ("ORIGINAL", 0),
+            ("SMALL_CAPS", 4),
+            ("SMALL_CAPS_FORCED", 5),
+            ("TITLE", 3),
+            ("UPPER", 1),
+        ],
+    ),
+    ("TextCursor", &[("canvasGuid", 2), ("selectionBox", 1), ("textNodeGuid", 3)]),
+    (
+        "TextData",
+        &[
+            ("baselines", 5),
+            ("blockquotes", 16),
+            ("characterStyleIDs", 2),
+            ("characters", 1),
+            ("decorations", 7),
+            ("derivedLines", 19),
+            ("fallbackFonts", 10),
+            ("fontMetaData", 9),
+            ("glyphs", 6),
+            ("hyperlinkBoxes", 11),
+            ("layoutSize", 4),
+            ("layoutVersion", 8),
+            ("lines", 12),
+            ("logicalIndexToCharacterOffsetMap", 15),
+            ("mentionBoxes", 18),
+            ("minContentHeight", 17),
+            ("styleOverrideTable", 3),
+            ("truncatedHeight", 14),
+            ("truncationStartIndex", 13),
+        ],
+    ),
+    ("TextDecoration", &[("NONE", 0), ("STRIKETHROUGH", 2), ("UNDERLINE", 1)]),
+    ("TextDecorationStyle", &[("DOTTED", 1), ("SOLID", 0), ("WAVY", 2)]),
+    (
+        "TextLineData",
+        &[
+            ("consistencyStyleId", 6),
+            ("directionality", 3),
+            ("directionalityIntent", 4),
+            ("downgradeStyleId", 5),
+            ("indentationLevel", 2),
+            ("isFirstLineOfList", 8),
+            ("lineType", 1),
+            ("listStartOffset", 7),
+            ("sourceDirectionality", 9),
+            ("styleId", 10),
+        ],
+    ),
+    (
+        "TextListData",
+        &[("bulletType", 2), ("indentationLevel", 3), ("lineNumber", 4), ("listID", 1)],
+    ),
+    ("TextPathStart", &[("forward", 2), ("tValue", 1)]),
+    (
+        "TextSelection",
+        &[
+            ("canvasGuid", 2),
+            ("selectionBoxes", 1),
+            ("tableCellColId", 7),
+            ("tableCellRowId", 6),
+            ("textNodeGuid", 3),
+            ("textNodeOrContainingIfGuid", 5),
+            ("textSelectionRange", 4),
+        ],
+    ),
+    ("TextTruncation", &[("DISABLED", 0), ("ENDING", 1)]),
+    ("ThemeID", &[("assetRef", 2), ("guid", 1)]),
+    ("ThumbnailInfo", &[("nodeID", 1), ("thumbnailVersion", 2)]),
+    ("TimelineAssignmentKey", &[("assignedTimelineId", 1), ("containingTimelineId", 2)]),
+    ("TimelineAssignmentsMap", &[("entries", 1)]),
+    ("TimelineAssignmentsMapEntry", &[("key", 1), ("value", 2)]),
+    ("TimelineBindingData", &[("disabled", 2), ("offsetUs", 1)]),
+    (
+        "TimelineData",
+        &[
+            ("defaultTimeline", 2),
+            ("durationUs", 1),
+            ("parentTimelineDefId", 3),
+            ("playbackStyle", 4),
+        ],
+    ),
+    ("TimelineDefinitionsMap", &[("entries", 1)]),
+    ("TimelineDefinitionsMapEntry", &[("data", 2), ("id", 1)]),
+    ("TimelinePositionType", &[("ABSOLUTE", 0), ("RELATIVE", 1)]),
+    (
+        "TimerInfo",
+        &[
+            ("isPaused", 1),
+            ("lastReceivedSongTimestampMs", 7),
+            ("setBy", 5),
+            ("songID", 6),
+            ("songUUID", 8),
+            ("timeRemainingMs", 2),
+            ("timerID", 4),
+            ("totalTimeMs", 3),
+        ],
+    ),
+    (
+        "ToolData",
+        &[("backingCodeComponentId", 2), ("componentPropAssignments", 3), ("toolId", 1)],
+    ),
+    ("ToolId", &[("assetRef", 2), ("guid", 1)]),
+    ("Tools", &[("tools", 1)]),
+    (
+        "TopLevelPlaybackChange",
+        &[
+            ("direction", 6),
+            ("hotspotBlueprintID", 3),
+            ("instanceStablePath", 7),
+            ("interactionID", 4),
+            ("isHotspotInNewPresentedState", 5),
+            ("newState", 2),
+            ("oldState", 1),
+        ],
+    ),
+    ("Transform3d", &[("backfaceHidden", 3), ("type", 1), ("value", 2)]),
+    ("TransformFn", &[("type", 1), ("value", 2)]),
+    (
+        "TransformFnType",
+        &[
+            ("MATRIX_3D", 1),
+            ("NONE", 0),
+            ("PERSPECTIVE", 2),
+            ("ROTATE_X", 4),
+            ("ROTATE_Y", 5),
+            ("ROTATE_Z", 6),
+            ("TRANSLATE_Z", 3),
+        ],
+    ),
+    (
+        "TransformFnValue",
+        &[("matrix3d", 1), ("perspective", 2), ("rotateAngle", 3), ("translateValue", 4)],
+    ),
+    (
+        "TransformModifier",
+        &[
+            ("axis", 6),
+            ("count", 4),
+            ("offset", 2),
+            ("order", 8),
+            ("repeatType", 5),
+            ("skewX", 9),
+            ("skewY", 10),
+            ("type", 1),
+            ("unitType", 7),
+            ("visible", 3),
+        ],
+    ),
+    ("TransformModifierType", &[("REPEAT", 0), ("SKEW", 2), ("SYMMETRY", 1)]),
+    ("TransformOrigin", &[("x", 1), ("y", 2)]),
+    ("TransformSchemaType", &[("FIXED_ORDER", 1), ("FREEFORM", 2), ("NONE", 0)]),
+    ("TransformSchemaValue", &[("fixedOrderTransform3d", 1), ("transformFunctions", 2)]),
+    ("TransitionDirection", &[("FORWARD", 0), ("REVERSE", 1)]),
+    ("TransitionEasingAnyValue", &[("bezierEasing", 2), ("springEasing", 1)]),
+    ("TransitionInfo", &[("duration", 2), ("type", 1)]),
+    (
+        "TransitionOverride",
+        &[
+            ("createdAtMs", 8),
+            ("delay", 4),
+            ("delayVar", 5),
+            ("disabled", 10),
+            ("duration", 2),
+            ("durationVar", 3),
+            ("easing", 6),
+            ("easingVar", 7),
+            ("id", 1),
+            ("interactionIDs", 9),
+        ],
+    ),
+    (
+        "TransitionOverrideBindingLocation",
+        &[
+            ("effectParametrizedFieldValue", 4),
+            ("index", 3),
+            ("parameterFieldValue", 2),
+            ("topLevelField", 1),
+        ],
+    ),
+    (
+        "TransitionOverrideBindingTopLevelField",
+        &[
+            ("EFFECT_DATA", 2),
+            ("FILL_PAINT_DATA", 3),
+            ("MISSING", 0),
+            ("PARAMETER_CONSUMPTION_MAP", 1),
+            ("STROKE_PAINT_DATA", 4),
+        ],
+    ),
+    ("TransitionOverrideData", &[("all", 1), ("propertyOverrides", 2)]),
+    (
+        "TransitionOverrideProp",
+        &[("ALL", 0), ("OPACITY", 1), ("ROTATION", 3), ("SCALE", 4), ("TRANSLATION", 2)],
+    ),
+    ("TransitionOverridePropMap", &[("entries", 1)]),
+    (
+        "TransitionOverridePropMapEntry",
+        &[
+            ("bindingLocation", 3),
+            ("nodeContentsBindingLocation", 4),
+            ("overrides", 2),
+            ("prop", 1),
+        ],
+    ),
+    (
+        "TransitionType",
+        &[
+            ("DISSOLVE", 1),
+            ("FADE", 2),
+            ("INSTANT_TRANSITION", 0),
+            ("MAGIC_MOVE", 23),
+            ("MOVE_FROM_BOTTOM", 14),
+            ("MOVE_FROM_LEFT", 11),
+            ("MOVE_FROM_RIGHT", 12),
+            ("MOVE_FROM_TOP", 13),
+            ("MOVE_OUT_TO_BOTTOM", 22),
+            ("MOVE_OUT_TO_LEFT", 19),
+            ("MOVE_OUT_TO_RIGHT", 20),
+            ("MOVE_OUT_TO_TOP", 21),
+            ("PUSH_FROM_BOTTOM", 10),
+            ("PUSH_FROM_LEFT", 7),
+            ("PUSH_FROM_RIGHT", 8),
+            ("PUSH_FROM_TOP", 9),
+            ("SCROLL_ANIMATE", 25),
+            ("SLIDE_FROM_BOTTOM", 6),
+            ("SLIDE_FROM_LEFT", 3),
+            ("SLIDE_FROM_RIGHT", 4),
+            ("SLIDE_FROM_TOP", 5),
+            ("SLIDE_OUT_TO_BOTTOM", 18),
+            ("SLIDE_OUT_TO_LEFT", 15),
+            ("SLIDE_OUT_TO_RIGHT", 16),
+            ("SLIDE_OUT_TO_TOP", 17),
+            ("SMART_ANIMATE", 24),
+        ],
+    ),
+    ("TriggerComponentType", &[("BANNER", 0), ("TAG", 1)]),
+    (
+        "TriggerDevice",
+        &[
+            ("KEYBOARD", 0),
+            ("PS4", 3),
+            ("SWITCH_PRO", 4),
+            ("UNKNOWN_CONTROLLER", 1),
+            ("XBOX_ONE", 2),
+        ],
+    ),
+    ("TriggeredOverlay", &[("hotspotGuid", 2), ("overlayGuid", 1), ("swapGuid", 3)]),
+    (
+        "TriggeredOverlayData",
+        &[
+            ("hotspotBlueprintId", 5),
+            ("hotspotGuid", 2),
+            ("overlayGuid", 1),
+            ("prototypeInteractionGuid", 4),
+            ("swapGuid", 3),
+        ],
+    ),
+    (
+        "TriggeredSetVariableActionData",
+        &[
+            ("nodeForFindingTopmostScreenId", 1),
+            ("resolvedVariableModes", 4),
+            ("targetVariableData", 3),
+            ("targetVariableId", 2),
+        ],
+    ),
+    (
+        "TriggeredSetVariableModeActionData",
+        &[
+            ("nodeForFindingTopmostScreenId", 1),
+            ("targetVariableModeId", 3),
+            ("targetVariableSetId", 4),
+            ("targetVariableSetKey", 2),
+        ],
+    ),
+    ("UnitType", &[("PIXELS", 0), ("RELATIVE", 1)]),
+    ("UsedMakeLibrary", &[("makeLibraryId", 1)]),
+    (
+        "UserChange",
+        &[
+            ("activeCodeComponentId", 37),
+            ("activeEmbeddedPrototypes", 43),
+            ("activeSlidesEmbeddablePrototype", 36),
+            ("agentInfo", 46),
+            ("aprilFunCursor", 34),
+            ("aprilFunFigPal", 39),
+            ("canWrite", 21),
+            ("chatMessage", 19),
+            ("clientID", 31),
+            ("collaborativeTextSelection", 40),
+            ("color", 4),
+            ("connected", 2),
+            ("connectedAtTimeS", 26),
+            ("designFullPageViewState", 45),
+            ("deviceName", 10),
+            ("embeddedPrototypeData", 35),
+            ("focusOnTextCursor", 27),
+            ("focusedSlideId", 32),
+            ("heartbeat", 28),
+            ("highFiveStatus", 22),
+            ("imageURL", 5),
+            ("instanceStateChanges", 23),
+            ("lastTriggeredHotspot", 15),
+            ("lastTriggeredObjectAnimationIndex", 38),
+            ("lastTriggeredPrototypeInteractionID", 16),
+            ("mouse", 7),
+            ("name", 3),
+            ("nodeChatExchanges", 42),
+            ("observing", 9),
+            ("playbackUpdates", 18),
+            ("recentClicks", 11),
+            ("scrollPositions", 12),
+            ("selection", 8),
+            ("sessionID", 1),
+            ("sitesViewState", 41),
+            ("stableSessionID", 44),
+            ("textCursor", 24),
+            ("textSelection", 25),
+            ("triggeredOverlays", 13),
+            ("triggeredOverlaysData", 17),
+            ("triggeredSetVariableActionData", 29),
+            ("triggeredSetVariableModeActionData", 33),
+            ("userID", 14),
+            ("videoStateChangeData", 30),
+            ("viewport", 6),
+            ("voiceMetadata", 20),
+        ],
+    ),
+    (
+        "VariableAnyValue",
+        &[
+            ("alias", 4),
+            ("boolValue", 1),
+            ("circlePointValue", 27),
+            ("circleValue", 25),
+            ("cmsAliasValue", 12),
+            ("colorArrayValue", 23),
+            ("colorPointValue", 29),
+            ("colorValue", 5),
+            ("easingValue", 21),
+            ("expressionValue", 6),
+            ("floatValue", 3),
+            ("fontStyleValue", 9),
+            ("gradientValue", 28),
+            ("imageValue", 14),
+            ("jsRuntimeAliasValue", 17),
+            ("keyframeTrackIdValue", 19),
+            ("keyframeTrackParameterValue", 20),
+            ("lineValue", 24),
+            ("linkValue", 16),
+            ("managedStringAliasValue", 15),
+            ("mapValue", 7),
+            ("nodeFieldAliasValue", 11),
+            ("propRefValue", 13),
+            ("rotation3DValue", 26),
+            ("slotContentIdValue", 18),
+            ("symbolIdValue", 8),
+            ("textDataValue", 10),
+            ("textValue", 2),
+            ("vectorValue", 22),
+        ],
+    ),
+    ("VariableData", &[("dataType", 2), ("resolvedDataType", 3), ("value", 1)]),
+    ("VariableDataMap", &[("entries", 1)]),
+    (
+        "VariableDataMapEntry",
+        &[("nodeField", 1), ("variableData", 2), ("variableField", 3)],
+    ),
+    (
+        "VariableDataType",
+        &[
+            ("ALIAS", 3),
+            ("BOOLEAN", 0),
+            ("CIRCLE", 27),
+            ("CIRCLE_POINT", 29),
+            ("CMS_ALIAS", 12),
+            ("COLOR", 4),
+            ("COLOR_ARRAY", 25),
+            ("COLOR_POINT", 31),
+            ("DATE", 19),
+            ("EASING", 22),
+            ("EXPRESSION", 5),
+            ("FLOAT", 1),
+            ("FONT_STYLE", 8),
+            ("GRADIENT", 30),
+            ("IMAGE", 14),
+            ("INVALID", 10),
+            ("JS_RUNTIME_ALIAS", 17),
+            ("KEYFRAME_TRACK_ID", 20),
+            ("KEYFRAME_TRACK_PARAMETER_DATA", 21),
+            ("LINE", 26),
+            ("LINK", 16),
+            ("MANAGED_STRING_ALIAS", 15),
+            ("MAP", 6),
+            ("NODE_FIELD_ALIAS", 11),
+            ("PROP_REF", 13),
+            ("ROTATION_3D", 28),
+            ("SLOT_CONTENT_ID", 18),
+            ("STRING", 2),
+            ("SYMBOL_ID", 7),
+            ("TEXT_DATA", 9),
+            ("TIMING", 23),
+            ("VECTOR", 24),
+        ],
+    ),
+    ("VariableDataValues", &[("entries", 1)]),
+    ("VariableDataValuesEntry", &[("modeID", 1), ("variableData", 2)]),
+    (
+        "VariableField",
+        &[
+            ("ARC_DATA_ENDING_ANGLE", 66),
+            ("ARC_DATA_INNER_RADIUS", 67),
+            ("ARC_DATA_STARTING_ANGLE", 65),
+            ("BORDER_BOTTOM_WEIGHT", 19),
+            ("BORDER_LEFT_WEIGHT", 20),
+            ("BORDER_RIGHT_WEIGHT", 21),
+            ("BORDER_TOP_WEIGHT", 18),
+            ("CMS_SERIALIZED_RICH_TEXT_DATA", 39),
+            ("CORNER_RADIUS", 1),
+            ("DISSOLVE_PROGRESS", 56),
+            ("EASING_DATA", 57),
+            ("FONT_FAMILY", 28),
+            ("FONT_SIZE", 32),
+            ("FONT_STYLE", 29),
+            ("FONT_VARIATIONS", 30),
+            ("GRID_COLUMN_GAP", 42),
+            ("GRID_ROW_GAP", 41),
+            ("HEIGHT", 13),
+            ("HYPERLINK", 38),
+            ("LETTER_SPACING", 34),
+            ("LINE_HEIGHT", 36),
+            ("MAX_HEIGHT", 27),
+            ("MAX_WIDTH", 25),
+            ("MEDIA_CURRENT_TIME", 58),
+            ("MIN_HEIGHT", 26),
+            ("MIN_WIDTH", 24),
+            ("MISSING", 0),
+            ("MOTION_ROTATION", 48),
+            ("MOTION_SCALE_X", 49),
+            ("MOTION_SCALE_Y", 50),
+            ("MOTION_SHEAR", 51),
+            ("MOTION_TRANSLATION_X", 46),
+            ("MOTION_TRANSLATION_Y", 47),
+            ("OPACITY", 31),
+            ("OVERRIDDEN_SYMBOL_ID", 37),
+            ("PARAGRAPH_INDENT", 3),
+            ("PARAGRAPH_SPACING", 2),
+            ("PATH_TRIM_END", 55),
+            ("PATH_TRIM_START", 54),
+            ("POLYGON_COUNT", 64),
+            ("RECTANGLE_BOTTOM_LEFT_CORNER_RADIUS", 16),
+            ("RECTANGLE_BOTTOM_RIGHT_CORNER_RADIUS", 17),
+            ("RECTANGLE_TOP_LEFT_CORNER_RADIUS", 14),
+            ("RECTANGLE_TOP_RIGHT_CORNER_RADIUS", 15),
+            ("ROTATION", 45),
+            ("SCROLL_OFFSET_X", 52),
+            ("SCROLL_OFFSET_Y", 53),
+            ("SLOT_CONTENT_ID", 40),
+            ("STACK_COUNTER_SPACING", 23),
+            ("STACK_PADDING_BOTTOM", 9),
+            ("STACK_PADDING_LEFT", 6),
+            ("STACK_PADDING_RIGHT", 8),
+            ("STACK_PADDING_TOP", 7),
+            ("STACK_SPACING", 5),
+            ("STROKE_WEIGHT", 4),
+            ("TEXT_DATA", 11),
+            ("TRANSFORM_3D_PERSPECTIVE", 59),
+            ("TRANSFORM_3D_ROTATION_X", 61),
+            ("TRANSFORM_3D_ROTATION_Y", 62),
+            ("TRANSFORM_3D_ROTATION_Z", 63),
+            ("TRANSFORM_3D_TRANSLATION_Z", 60),
+            ("VARIANT_PROPERTIES", 22),
+            ("VISIBLE", 10),
+            ("WIDTH", 12),
+            ("X_POSITION", 43),
+            ("Y_POSITION", 44),
+        ],
+    ),
+    ("VariableFontStyle", &[("asFloat", 2), ("asString", 1), ("asVariations", 3)]),
+    ("VariableID", &[("assetRef", 2), ("guid", 1)]),
+    ("VariableIdOrVariableOverrideId", &[("variableId", 1), ("variableOverrideId", 2)]),
+    ("VariableMap", &[("values", 1)]),
+    ("VariableMapValue", &[("guidKey", 3), ("key", 1), ("value", 2)]),
+    ("VariableModeBySetMap", &[("entries", 1)]),
+    (
+        "VariableModeBySetMapEntry",
+        &[("variableModeID", 2), ("variableSetExtensionID", 3), ("variableSetID", 1)],
+    ),
+    ("VariableOverrideId", &[("assetRef", 2), ("guid", 1)]),
+    (
+        "VariableResolvedDataType",
+        &[
+            ("BOOLEAN", 0),
+            ("CIRCLE", 20),
+            ("CIRCLE_POINT", 22),
+            ("COLOR", 4),
+            ("COLOR_ARRAY", 18),
+            ("COLOR_POINT", 24),
+            ("EASING", 15),
+            ("FLOAT", 1),
+            ("FONT_STYLE", 7),
+            ("GRADIENT", 23),
+            ("IMAGE", 9),
+            ("JS_RUNTIME_ALIAS", 11),
+            ("KEYFRAME_TRACK_ID", 13),
+            ("KEYFRAME_TRACK_PARAMETER_DATA", 14),
+            ("LINE", 19),
+            ("LINK", 10),
+            ("MAP", 5),
+            ("ROTATION_3D", 21),
+            ("SLOT_CONTENT_ID", 12),
+            ("STRING", 2),
+            ("SYMBOL_ID", 6),
+            ("TEXT_DATA", 8),
+            ("TIMING", 16),
+            ("VECTOR", 17),
+        ],
+    ),
+    (
+        "VariableScope",
+        &[
+            ("ALL_FILLS", 5),
+            ("ALL_SCOPES", 0),
+            ("CORNER_RADIUS", 2),
+            ("EFFECT_COLOR", 12),
+            ("EFFECT_FLOAT", 11),
+            ("FONT_FAMILY", 15),
+            ("FONT_SIZE", 16),
+            ("FONT_STYLE", 14),
+            ("FONT_VARIATIONS", 21),
+            ("FRAME_FILL", 6),
+            ("GAP", 4),
+            ("LETTER_SPACING", 18),
+            ("LINE_HEIGHT", 17),
+            ("OPACITY", 13),
+            ("PARAGRAPH_INDENT", 20),
+            ("PARAGRAPH_SPACING", 19),
+            ("SHAPE_FILL", 7),
+            ("STROKE", 9),
+            ("STROKE_FLOAT", 10),
+            ("TEXT_CONTENT", 1),
+            ("TEXT_FILL", 8),
+            ("TRANSFORM", 22),
+            ("WIDTH_HEIGHT", 3),
+        ],
+    ),
+    ("VariableSetID", &[("assetRef", 2), ("guid", 1)]),
+    (
+        "VariableSetMode",
+        &[
+            ("id", 1),
+            ("name", 2),
+            ("parentModeId", 5),
+            ("parentVariableSetId", 4),
+            ("sortPosition", 3),
+        ],
+    ),
+    ("VariableTimingDisplayUnit", &[("MILLISECONDS", 0), ("SECONDS", 1)]),
+    (
+        "VariableWidthPoint",
+        &[("ascent", 2), ("descent", 3), ("position", 1), ("segmentId", 4)],
+    ),
+    ("VariantPropSpec", &[("propDefId", 1), ("value", 2)]),
+    ("Vector", &[("x", 1), ("y", 2)]),
+    (
+        "VectorData",
+        &[("normalizedSize", 2), ("styleOverrideTable", 3), ("vectorNetworkBlob", 1)],
+    ),
+    ("VectorMirror", &[("ANGLE", 1), ("ANGLE_AND_LENGTH", 2), ("NONE", 0)]),
+    ("Video", &[("hash", 1), ("s3Url", 2)]),
+    (
+        "VideoPlayback",
+        &[
+            ("autoplay", 1),
+            ("endTimeMs", 6),
+            ("mediaLoop", 2),
+            ("muted", 3),
+            ("showControls", 4),
+            ("startTimeMs", 5),
+        ],
+    ),
+    (
+        "VideoStateChangeData",
+        &[
+            ("actionTakenTimestamp", 5),
+            ("currentTimes", 4),
+            ("isPlaying", 2),
+            ("isPlayingSound", 3),
+            ("targetNodeId", 1),
+        ],
+    ),
+    (
+        "Viewport",
+        &[
+            ("canvasGuid", 4),
+            ("canvasSpaceBounds", 1),
+            ("pixelDensity", 3),
+            ("pixelPreview", 2),
+        ],
+    ),
+    ("VoiceMetadata", &[("connectedCallId", 1)]),
+    ("WebpageId", &[("assetRef", 2), ("guid", 1)]),
+    ("WidgetDerivedSubtreeCursor", &[("counter", 2), ("sessionID", 1)]),
+    (
+        "WidgetEvent",
+        &[
+            ("ATTACHED_STICKABLES_CHANGED", 3),
+            ("CLICK", 1),
+            ("MOUSE_DOWN", 0),
+            ("STUCK_STATUS_CHANGED", 4),
+            ("TEXT_EDIT_END", 2),
+        ],
+    ),
+    (
+        "WidgetHoverStyle",
+        &[
+            ("areFillPaintsSet", 4),
+            ("areStrokePaintsSet", 5),
+            ("fillPaints", 1),
+            ("isOpacitySet", 6),
+            ("opacity", 3),
+            ("strokePaints", 2),
+        ],
+    ),
+    ("WidgetInputBehavior", &[("MULTILINE", 2), ("TRUNCATE", 1), ("WRAP", 0)]),
+    ("WidgetInputTextNodeType", &[("RICH_TEXT", 1), ("WIDGET_CONTROLLED", 0)]),
+    (
+        "WidgetMetadata",
+        &[
+            ("isResizable", 4),
+            ("isRotatable", 5),
+            ("pluginID", 1),
+            ("pluginVersionID", 2),
+            ("widgetName", 3),
+        ],
+    ),
+    ("WidgetPointer", &[("nodeId", 1)]),
+    (
+        "WidgetPropertyMenuItem",
+        &[
+            ("allowCustomColor", 9),
+            ("href", 8),
+            ("icon", 4),
+            ("isToggled", 7),
+            ("itemType", 3),
+            ("options", 5),
+            ("propertyName", 1),
+            ("selectedOption", 6),
+            ("tooltip", 2),
+        ],
+    ),
+    (
+        "WidgetPropertyMenuItemType",
+        &[
+            ("ACTION", 0),
+            ("COLOR", 2),
+            ("COLOR_SELECTOR", 4),
+            ("DROPDOWN", 3),
+            ("LINK", 6),
+            ("SEPARATOR", 1),
+            ("TOGGLE", 5),
+        ],
+    ),
+    ("WidgetPropertyMenuSelectorOption", &[("option", 1), ("tooltip", 2)]),
+    ("WindingRule", &[("NONZERO", 0), ("ODD", 1)]),
+];
 fn graph_focus_push_guid_ref(
     decoder: &mut Decoder<'_>,
     refs: &mut Option<Vec<GraphFocusGuid>>,
@@ -16967,5175 +21177,29 @@ fn decode_scene_node_change_from_decoder(
     }
     Ok(())
 }
-/// The native occurrence interpreter: source records and the effective graph built from them.
-#[allow(
-    clippy::redundant_closure,
-    clippy::needless_borrow,
-    clippy::manual_map,
-    clippy::useless_vec,
-    clippy::match_like_matches_macro,
-    clippy::unnecessary_sort_by
-)]
+/// The effective graph `crate::effective` builds, held natively, with the indexes
+/// `Figler.Scene.Graph` reads by type and name.
 pub mod graph {
     use super::*;
-    use std::collections::{BTreeMap, HashMap, HashSet};
-    pub type GuidKey = (u32, u32);
+    use crate::effective::{
+        self, BoundField, CloneGuid, GraphGuid, GraphNode, GuidKey, Provenance,
+        Unresolved,
+    };
+    use std::collections::{HashMap, HashSet};
+    fn atom<'a>(env: Env<'a>, name: &str) -> Term<'a> {
+        Atom::from_str(env, name).expect("atom").encode(env)
+    }
+    fn map<'a>(env: Env<'a>, entries: &[(&str, Term<'a>)]) -> Term<'a> {
+        let keys = entries.iter().map(|(key, _)| atom(env, key)).collect::<Vec<_>>();
+        let values = entries.iter().map(|(_, value)| *value).collect::<Vec<_>>();
+        Term::map_from_term_arrays(env, &keys, &values).expect("unique keys")
+    }
     fn guid_key(guid: Option<&KiwiRecord>) -> Option<GuidKey> {
-        match guid {
-            Some(guid) => {
-                match guid.uint(kiwi_records::Guid::SESSION_ID) {
-                    Some(session) => {
-                        match guid.uint(kiwi_records::Guid::LOCAL_ID) {
-                            Some(local) => Some((session, local)),
-                            _ => None,
-                        }
-                    }
-                    _ => None,
-                }
-            }
-            _ => None,
-        }
-    }
-    fn record_id(record: &KiwiRecord) -> Option<GuidKey> {
-        guid_key(record.record(kiwi_records::NodeChange::GUID))
-    }
-    fn parent_id(record: &KiwiRecord) -> Option<GuidKey> {
-        match record.record(kiwi_records::NodeChange::PARENT_INDEX) {
-            Some(parent) => guid_key(parent.record(kiwi_records::ParentIndex::GUID)),
-            None => None,
-        }
-    }
-    fn position(record: &KiwiRecord) -> &str {
-        match record.record(kiwi_records::NodeChange::PARENT_INDEX) {
-            Some(parent) => parent.str(kiwi_records::ParentIndex::POSITION).unwrap_or(""),
-            None => "",
-        }
-    }
-    pub type Resolved = HashMap<GuidKey, KiwiRecord>;
-    pub type StyleKeys = HashMap<String, GuidKey>;
-    pub type Styles = HashMap<GuidKey, KiwiRecord>;
-    fn prepare(records: Vec<KiwiRecord>, styles: bool) -> NifResult<Vec<KiwiRecord>> {
-        let normalized = records
-            .into_iter()
-            .map(|record| normalize(&record))
-            .collect::<Vec<KiwiRecord>>();
-        let inherited = inherit_property_definitions(normalized)?;
-        if styles { Ok(apply_styles(inherited)) } else { Ok(inherited) }
-    }
-    fn normalize(record: &KiwiRecord) -> KiwiRecord {
-        put_prop_refs(
-                record
-                    .map_records(
-                        kiwi_records::NodeChange::COMPONENT_PROP_DEFS,
-                        |definition| normalize_default(definition),
-                    ),
-            )
-            .map_record(
-                kiwi_records::NodeChange::SYMBOL_DATA,
-                |data| {
-                    data.map_records(
-                        kiwi_records::SymbolData::SYMBOL_OVERRIDES,
-                        |layer| normalize(layer),
-                    )
-                },
-            )
-            .map_records(
-                kiwi_records::NodeChange::DERIVED_SYMBOL_DATA,
-                |derived| normalize(derived),
-            )
-            .map_record(
-                kiwi_records::NodeChange::TEXT_DATA,
-                |text| {
-                    text.map_records(
-                        kiwi_records::TextData::STYLE_OVERRIDE_TABLE,
-                        |style| normalize(style),
-                    )
-                },
-            )
-    }
-    fn normalize_default(definition: &KiwiRecord) -> KiwiRecord {
-        if definition.has(kiwi_records::ComponentPropDef::INITIAL_VALUE) {
-            definition.clone()
-        } else {
-            match default_value(definition) {
-                Some(value) => {
-                    definition
-                        .put_record(kiwi_records::ComponentPropDef::INITIAL_VALUE, value)
-                }
-                None => definition.clone(),
-            }
-        }
-    }
-    fn default_value(definition: &KiwiRecord) -> Option<KiwiRecord> {
-        match definition.record(kiwi_records::ComponentPropDef::VAR_VALUE) {
-            Some(variable) => {
-                match variable.record(kiwi_records::VariableData::VALUE) {
-                    Some(value) => {
-                        match value
-                            .record(kiwi_records::VariableAnyValue::SYMBOL_ID_VALUE)
-                            .and_then(|symbol| {
-                                symbol.record(kiwi_records::SymbolId::GUID)
-                            })
-                        {
-                            Some(guid) => {
-                                Some(
-                                    KiwiRecord::new(
-                                            kiwi_record_definitions::COMPONENT_PROP_VALUE,
-                                        )
-                                        .put_record(
-                                            kiwi_records::ComponentPropValue::GUID_VALUE,
-                                            guid.clone(),
-                                        ),
-                                )
-                            }
-                            None => Some(value.clone()),
-                        }
-                    }
-                    _ => None,
-                }
-            }
-            _ => None,
-        }
-    }
-    fn put_prop_refs(record: KiwiRecord) -> KiwiRecord {
-        let entries = match record
-            .record(kiwi_records::NodeChange::PARAMETER_CONSUMPTION_MAP)
-        {
-            Some(map) => map.records(kiwi_records::VariableDataMap::ENTRIES),
-            None => vec![],
-        };
-        let saved = record
-            .records(kiwi_records::NodeChange::COMPONENT_PROP_REFS)
-            .into_iter()
-            .cloned()
-            .collect::<Vec<_>>();
-        let refs = entries
-            .into_iter()
-            .map(|entry| (prop_ref(entry), entry))
-            .filter_map(|item| match item {
-                (Some(prop_ref), entry) => Some((prop_ref, entry)),
-                _ => None,
-            })
-            .map(|(prop_ref, _)| prop_ref)
-            .fold(saved, |refs, prop_ref| upsert_ref(refs, prop_ref));
-        if refs.is_empty() {
-            record
-        } else {
-            record.put_records(kiwi_records::NodeChange::COMPONENT_PROP_REFS, refs)
-        }
-    }
-    fn prop_ref(entry: &KiwiRecord) -> Option<KiwiRecord> {
-        match entry.enum_value(kiwi_records::VariableDataMapEntry::VARIABLE_FIELD) {
-            Some(variable_field) => {
-                match node_field(variable_field) {
-                    Some(field) => {
-                        match entry
-                            .record(kiwi_records::VariableDataMapEntry::VARIABLE_DATA)
-                        {
-                            Some(variable) => {
-                                match variable.record(kiwi_records::VariableData::VALUE) {
-                                    Some(value) => {
-                                        match value
-                                            .record(kiwi_records::VariableAnyValue::PROP_REF_VALUE)
-                                        {
-                                            Some(reference) => {
-                                                match reference.record(kiwi_records::PropRefValue::DEF_ID) {
-                                                    Some(def_id) => {
-                                                        match variable
-                                                            .enum_value(kiwi_records::VariableData::DATA_TYPE)
-                                                            == Some(kiwi_records::VariableDataType::PROP_REF)
-                                                        {
-                                                            true => {
-                                                                Some(
-                                                                    KiwiRecord::new(kiwi_record_definitions::COMPONENT_PROP_REF)
-                                                                        .put_record(
-                                                                            kiwi_records::ComponentPropRef::DEF_ID,
-                                                                            def_id.clone(),
-                                                                        )
-                                                                        .put_enum(
-                                                                            kiwi_records::ComponentPropRef::COMPONENT_PROP_NODE_FIELD,
-                                                                            field,
-                                                                            kiwi_record_definitions::COMPONENT_PROP_NODE_FIELD,
-                                                                        ),
-                                                                )
-                                                            }
-                                                            _ => None,
-                                                        }
-                                                    }
-                                                    _ => None,
-                                                }
-                                            }
-                                            _ => None,
-                                        }
-                                    }
-                                    _ => None,
-                                }
-                            }
-                            _ => None,
-                        }
-                    }
-                    _ => None,
-                }
-            }
-            _ => None,
-        }
-    }
-    fn node_field(field: u32) -> Option<u32> {
-        match field {
-            kiwi_records::VariableField::VISIBLE => {
-                Some(kiwi_records::ComponentPropNodeField::VISIBLE)
-            }
-            kiwi_records::VariableField::TEXT_DATA => {
-                Some(kiwi_records::ComponentPropNodeField::TEXT_DATA)
-            }
-            kiwi_records::VariableField::OVERRIDDEN_SYMBOL_ID => {
-                Some(kiwi_records::ComponentPropNodeField::OVERRIDDEN_SYMBOL_ID)
-            }
-            kiwi_records::VariableField::SLOT_CONTENT_ID => {
-                Some(kiwi_records::ComponentPropNodeField::SLOT_CONTENT_ID)
-            }
-            _ => None,
-        }
-    }
-    fn upsert_ref(refs: Vec<KiwiRecord>, prop_ref: KiwiRecord) -> Vec<KiwiRecord> {
-        let field = prop_ref
-            .enum_value(kiwi_records::ComponentPropRef::COMPONENT_PROP_NODE_FIELD);
-        let last = refs
-            .iter()
-            .map(|saved| {
-                saved
-                    .enum_value(
-                        kiwi_records::ComponentPropRef::COMPONENT_PROP_NODE_FIELD,
-                    )
-            })
-            .enumerate()
-            .map(|(index, item)| (item, index))
-            .rev()
-            .find_map(|(saved, index)| if saved == field { Some(index) } else { None });
-        match last {
-            Some(index) => {
-                let rustq_item = prop_ref;
-                {
-                    let mut rustq_updated = refs;
-                    if let Some(rustq_slot) = rustq_updated.get_mut(index) {
-                        *rustq_slot = rustq_item;
-                    }
-                    rustq_updated
-                }
-            }
-            None => {
-                let mut rustq_updated = refs;
-                rustq_updated.push(prop_ref);
-                rustq_updated
-            }
-        }
-    }
-    fn inherit_property_definitions(
-        records: Vec<KiwiRecord>,
-    ) -> NifResult<Vec<KiwiRecord>> {
-        if records.iter().any(linked_definitions) {
-            let by_id = records_by_id(&records);
-            let mut resolved = HashMap::new();
-            records
-                .iter()
-                .map(|record| resolve(record, &by_id, &mut resolved, &HashSet::new()))
-                .collect()
-        } else {
-            Ok(records)
-        }
-    }
-    fn records_by_id(records: &[KiwiRecord]) -> HashMap<GuidKey, &KiwiRecord> {
-        records
-            .iter()
-            .map(|record| (record_id(record), record))
-            .filter_map(|item| match item {
-                (Some(id), record) => Some((id, record)),
-                _ => None,
-            })
-            .collect()
-    }
-    fn linked_definitions(record: &KiwiRecord) -> bool {
-        record
-            .records(kiwi_records::NodeChange::COMPONENT_PROP_DEFS)
-            .into_iter()
-            .any(|definition| {
-                definition.has(kiwi_records::ComponentPropDef::PARENT_PROP_DEF_ID)
-            })
-    }
-    fn resolve(
-        record: &KiwiRecord,
-        by_id: &HashMap<GuidKey, &KiwiRecord>,
-        resolved: &mut Resolved,
-        visiting: &HashSet<GuidKey>,
-    ) -> NifResult<KiwiRecord> {
-        match record_id(record) {
-            None => Ok(record.clone()),
-            Some(id) => {
-                if resolved.contains_key(&id) {
-                    cached(resolved, id)
-                } else if !linked_definitions(record) {
-                    resolved.insert(id, record.clone());
-                    Ok(record.clone())
-                } else if visiting.contains(&id) {
-                    Err(rustler::Error::BadArg)
-                } else {
-                    {
-                        let visiting = {
-                            let mut rustq_updated = visiting.clone();
-                            rustq_updated.insert(id);
-                            rustq_updated
-                        };
-                        let ancestors = resolved_ancestors(
-                            record,
-                            by_id,
-                            resolved,
-                            &visiting,
-                        )?;
-                        let definitions = inherit_from(record, &ancestors)?;
-                        resolved.insert(id, definitions.clone());
-                        Ok(definitions)
-                    }
-                }
-            }
-        }
-    }
-    fn cached(resolved: &Resolved, id: GuidKey) -> NifResult<KiwiRecord> {
-        match resolved.get(&id).cloned() {
-            Some(record) => Ok(record),
-            None => Err(rustler::Error::BadArg),
-        }
-    }
-    fn resolved_ancestors(
-        record: &KiwiRecord,
-        by_id: &HashMap<GuidKey, &KiwiRecord>,
-        resolved: &mut Resolved,
-        visiting: &HashSet<GuidKey>,
-    ) -> NifResult<Vec<KiwiRecord>> {
-        match parent_id(record).and_then(|id| by_id.get(&id).copied()) {
-            None => Ok(vec![]),
-            Some(parent) => {
-                let parent = resolve(parent, by_id, resolved, visiting)?;
-                let ancestors = resolved_ancestors(&parent, by_id, resolved, visiting);
-                Ok({
-                    let mut rustq_updated = vec![parent];
-                    rustq_updated.extend(ancestors?);
-                    rustq_updated
-                })
-            }
-        }
-    }
-    fn inherit_from(
-        record: &KiwiRecord,
-        ancestors: &[KiwiRecord],
-    ) -> NifResult<KiwiRecord> {
-        let definitions = inherit_definitions(record, ancestors)?;
-        if record.has(kiwi_records::NodeChange::COMPONENT_PROP_DEFS) {
-            Ok(
-                record
-                    .put_records(
-                        kiwi_records::NodeChange::COMPONENT_PROP_DEFS,
-                        definitions,
-                    ),
-            )
-        } else {
-            Ok(record.clone())
-        }
-    }
-    fn inherit_definitions(
-        record: &KiwiRecord,
-        ancestors: &[KiwiRecord],
-    ) -> NifResult<Vec<KiwiRecord>> {
-        record
-            .records(kiwi_records::NodeChange::COMPONENT_PROP_DEFS)
-            .into_iter()
-            .map(|definition| inherit_definition(definition, ancestors))
-            .collect()
-    }
-    fn inherit_definition(
-        definition: &KiwiRecord,
-        ancestors: &[KiwiRecord],
-    ) -> NifResult<KiwiRecord> {
-        match guid_key(
-            definition.record(kiwi_records::ComponentPropDef::PARENT_PROP_DEF_ID),
-        ) {
-            None => Ok(definition.clone()),
-            Some(parent_id) => {
-                let parent = parent_definition(ancestors, parent_id)?;
-                Ok(parent.merge(definition))
-            }
-        }
-    }
-    fn parent_definition(
-        ancestors: &[KiwiRecord],
-        parent_id: GuidKey,
-    ) -> NifResult<KiwiRecord> {
-        let found = ancestors
-            .iter()
-            .map(|ancestor| definitions_named(ancestor, parent_id))
-            .find(|definitions| !definitions.is_empty());
-        match found {
-            None => Ok(KiwiRecord::new(kiwi_record_definitions::COMPONENT_PROP_DEF)),
-            Some(definitions) => {
-                match definitions.as_slice() {
-                    [definition] => Ok((*definition).clone()),
-                    _definitions => Err(rustler::Error::BadArg),
-                }
-            }
-        }
-    }
-    fn definitions_named(ancestor: &KiwiRecord, id: GuidKey) -> Vec<&KiwiRecord> {
-        ancestor
-            .records(kiwi_records::NodeChange::COMPONENT_PROP_DEFS)
-            .into_iter()
-            .filter(|&definition| {
-                guid_key(definition.record(kiwi_records::ComponentPropDef::ID))
-                    == Some(id)
-            })
-            .collect::<Vec<&KiwiRecord>>()
-    }
-    fn apply_styles(records: Vec<KiwiRecord>) -> Vec<KiwiRecord> {
-        let styles = style_records(&records);
-        if styles.is_empty() {
-            records
-        } else {
-            let keys = style_keys(&records);
-            records
-                .into_iter()
-                .map(|record| apply_style_refs(&record, &styles, &keys))
-                .collect::<Vec<KiwiRecord>>()
-        }
-    }
-    fn style_records(records: &[KiwiRecord]) -> Styles {
-        records
-            .iter()
-            .filter_map(|item| match item {
-                record if record.has(kiwi_records::NodeChange::STYLE_TYPE) => {
-                    Some(record)
-                }
-                _ => None,
-            })
-            .map(|record| (record_id(record), record))
-            .filter_map(|item| match item {
-                (Some(id), record) => Some((id, record)),
-                _ => None,
-            })
-            .map(|(id, record)| (id, record.clone()))
-            .collect()
-    }
-    fn style_keys(records: &[KiwiRecord]) -> StyleKeys {
-        records.iter().flat_map(style_names).collect()
-    }
-    fn style_names(record: &KiwiRecord) -> Vec<(String, GuidKey)> {
-        match record.str(kiwi_records::NodeChange::KEY) {
-            Some(key) => {
-                match record_id(record) {
-                    Some(id) => {
-                        match record.str(kiwi_records::NodeChange::VERSION) {
-                            Some(version) => {
-                                vec![
-                                    (key.to_string(), id), (format!("{key}@{version}"), id)
-                                ]
-                            }
-                            None => vec![(key.to_string(), id)],
-                        }
-                    }
-                    _ => vec![],
-                }
-            }
-            _ => vec![],
-        }
-    }
-    fn apply_style_refs(
-        record: &KiwiRecord,
-        styles: &Styles,
-        keys: &StyleKeys,
-    ) -> KiwiRecord {
-        let fill = style_field(
-            record.clone(),
-            kiwi_records::NodeChange::STYLE_ID_FOR_FILL,
-            kiwi_records::StyleType::FILL,
-            kiwi_records::NodeChange::FILL_PAINTS,
-            kiwi_records::NodeChange::FILL_PAINTS,
-            styles,
-            keys,
-        );
-        let stroke = style_field(
-            fill,
-            kiwi_records::NodeChange::STYLE_ID_FOR_STROKE_FILL,
-            kiwi_records::StyleType::FILL,
-            kiwi_records::NodeChange::FILL_PAINTS,
-            kiwi_records::NodeChange::STROKE_PAINTS,
-            styles,
-            keys,
-        );
-        let effect = style_field(
-            stroke,
-            kiwi_records::NodeChange::STYLE_ID_FOR_EFFECT,
-            kiwi_records::StyleType::EFFECT,
-            kiwi_records::NodeChange::EFFECTS,
-            kiwi_records::NodeChange::EFFECTS,
-            styles,
-            keys,
-        );
-        let grid = style_field(
-            effect,
-            kiwi_records::NodeChange::STYLE_ID_FOR_GRID,
-            kiwi_records::StyleType::GRID,
-            kiwi_records::NodeChange::LAYOUT_GRIDS,
-            kiwi_records::NodeChange::LAYOUT_GRIDS,
-            styles,
-            keys,
-        );
-        text_style(grid, styles, keys)
-            .map_record(
-                kiwi_records::NodeChange::SYMBOL_DATA,
-                |data| {
-                    data.map_records(
-                        kiwi_records::SymbolData::SYMBOL_OVERRIDES,
-                        |layer| apply_style_refs(layer, styles, keys),
-                    )
-                },
-            )
-    }
-    fn style_field(
-        record: KiwiRecord,
-        field: u32,
-        style_type: u32,
-        source: u32,
-        target: u32,
-        styles: &Styles,
-        keys: &StyleKeys,
-    ) -> KiwiRecord {
-        match referenced_style(&record, field, styles, keys) {
-            Some(style) => {
-                match style.get(source) {
-                    Some(value) => {
-                        if style.enum_value(kiwi_records::NodeChange::STYLE_TYPE)
-                            == Some(style_type)
-                        {
-                            record.put(target, value.clone())
-                        } else {
-                            record
-                        }
-                    }
-                    _ => record,
-                }
-            }
-            _ => record,
-        }
-    }
-    fn text_style(record: KiwiRecord, styles: &Styles, keys: &StyleKeys) -> KiwiRecord {
-        match referenced_style(
-            &record,
-            kiwi_records::NodeChange::STYLE_ID_FOR_TEXT,
-            styles,
-            keys,
-        ) {
-            Some(style) => {
-                if style.enum_value(kiwi_records::NodeChange::TYPE)
-                    == Some(kiwi_records::NodeType::TEXT)
-                    && style.enum_value(kiwi_records::NodeChange::STYLE_TYPE)
-                        == Some(kiwi_records::StyleType::TEXT)
-                {
-                    with_text_style(record, &style)
-                } else {
-                    record
-                }
-            }
-            None => record,
-        }
-    }
-    fn with_text_style(record: KiwiRecord, style: &KiwiRecord) -> KiwiRecord {
-        let text = style
-            .take(
-                &[
-                    kiwi_records::NodeChange::FONT_SIZE,
-                    kiwi_records::NodeChange::FONT_NAME,
-                    kiwi_records::NodeChange::LINE_HEIGHT,
-                    kiwi_records::NodeChange::LETTER_SPACING,
-                    kiwi_records::NodeChange::TEXT_CASE,
-                ],
-            );
-        let merged = record.merge(&text);
-        match style.get(kiwi_records::NodeChange::TEXT_DECORATION) {
-            Some(decoration) => {
-                merged.put(kiwi_records::NodeChange::TEXT_DECORATION, decoration.clone())
-            }
-            None => merged.delete(kiwi_records::NodeChange::TEXT_DECORATION),
-        }
-    }
-    fn referenced_style(
-        record: &KiwiRecord,
-        field: u32,
-        styles: &Styles,
-        keys: &StyleKeys,
-    ) -> Option<KiwiRecord> {
-        match record.record(field) {
-            None => None,
-            Some(reference) => {
-                match guid_key(reference.record(kiwi_records::StyleId::GUID)) {
-                    Some(id) => style_by_id(styles, id),
-                    None => {
-                        match reference.record(kiwi_records::StyleId::ASSET_REF) {
-                            Some(asset) => asset_style(asset, styles, keys),
-                            None => None,
-                        }
-                    }
-                }
-            }
-        }
-    }
-    fn asset_style(
-        asset: &KiwiRecord,
-        styles: &Styles,
-        keys: &StyleKeys,
-    ) -> Option<KiwiRecord> {
-        match asset.str(kiwi_records::AssetRef::KEY) {
-            None => None,
-            Some(key) => {
-                match asset.str(kiwi_records::AssetRef::VERSION) {
-                    Some(version) => {
-                        match keys.get(&format!("{}@{}", key, version)).copied() {
-                            Some(id) => style_by_id(styles, id),
-                            None => unversioned_style(styles, keys, key),
-                        }
-                    }
-                    None => unversioned_style(styles, keys, key),
-                }
-            }
-        }
-    }
-    fn unversioned_style(
-        styles: &Styles,
-        keys: &StyleKeys,
-        key: &str,
-    ) -> Option<KiwiRecord> {
-        keys.get(key).copied().and_then(|id| style_by_id(styles, id))
-    }
-    fn style_by_id(styles: &Styles, id: GuidKey) -> Option<KiwiRecord> {
-        styles.get(&id).cloned()
-    }
-    pub type Children = HashMap<GuidKey, Vec<GuidKey>>;
-    #[derive(Clone, Debug)]
-    pub struct SourceIndex {
-        pub sources: Sources,
-        pub children: Children,
-    }
-    pub type Sources = HashMap<GuidKey, KiwiRecord>;
-    #[derive(Clone, Debug)]
-    pub struct StaticSegment {
-        pub count: usize,
-        pub record: Option<GuidKey>,
-        pub top: Option<GuidKey>,
-    }
-    fn source_index(message: &KiwiRecord, styles: bool) -> NifResult<SourceIndex> {
-        let live = live_records(message);
-        if duplicate_ids(&live) {
-            Err(rustler::Error::BadArg)
-        } else {
-            match prepare(
-                live.into_iter().cloned().collect::<Vec<KiwiRecord>>(),
-                styles,
-            ) {
-                Ok(prepared) => {
-                    Ok(SourceIndex {
-                        sources: sources(&prepared),
-                        children: children(&prepared),
-                    })
-                }
-                Err(error) => Err(error),
-            }
-        }
-    }
-    fn live(record: &KiwiRecord) -> bool {
-        record.enum_value(kiwi_records::NodeChange::PHASE)
-            != Some(kiwi_records::NodePhase::REMOVED)
-    }
-    fn live_records(message: &KiwiRecord) -> Vec<&KiwiRecord> {
-        message
-            .records(kiwi_records::Message::NODE_CHANGES)
-            .into_iter()
-            .filter_map(|item| match item {
-                record if live(record) => Some(record),
-                _ => None,
-            })
-            .collect()
-    }
-    fn duplicate_ids(records: &[&KiwiRecord]) -> bool {
-        let ids = record_ids(records);
-        ids.len() as i64 != ids.into_iter().collect::<HashSet<_>>().len() as i64
-    }
-    fn record_ids(records: &[&KiwiRecord]) -> Vec<GuidKey> {
-        records
-            .iter()
-            .map(|record| (record_id(record), record))
-            .filter_map(|item| match item {
-                (Some(id), record) => Some((id, record)),
-                _ => None,
-            })
-            .map(|(id, _)| id)
-            .collect()
-    }
-    fn sources(records: &[KiwiRecord]) -> Sources {
-        records
-            .iter()
-            .map(|record| (record_id(record), record))
-            .filter_map(|item| match item {
-                (Some(id), record) => Some((id, record)),
-                _ => None,
-            })
-            .map(|(id, record)| (id, record.clone()))
-            .collect()
-    }
-    fn children(records: &[KiwiRecord]) -> Children {
-        let mut rustq_groups: Children = HashMap::new();
-        for rustq_item in child_pairs(records) {
-            rustq_groups
-                .entry({
-                    let (parent, _id) = rustq_item;
-                    parent
-                })
-                .or_default()
-                .push({
-                    let (_parent, id) = rustq_item;
-                    id
-                });
-        }
-        rustq_groups
-    }
-    fn child_pairs(records: &[KiwiRecord]) -> Vec<(GuidKey, GuidKey)> {
-        let ordered = {
-            let mut rustq_updated = record_refs(records);
-            rustq_updated.sort_by_key(|rustq_item| position(rustq_item));
-            rustq_updated
-        };
-        ordered
-            .into_iter()
-            .map(|record| (record_id(record), record))
-            .filter_map(|item| match item {
-                (Some(id), record) => Some((id, record)),
-                _ => None,
-            })
-            .map(|(id, record)| (parent_id(record), (id, record)))
-            .filter_map(|item| match item {
-                (Some(parent), (id, record)) => Some((parent, id, record)),
-                _ => None,
-            })
-            .map(|(parent, id, _)| (parent, id))
-            .collect()
-    }
-    fn record_refs(records: &[KiwiRecord]) -> Vec<&KiwiRecord> {
-        records.iter().collect()
-    }
-    fn source(index: &SourceIndex, id: GuidKey) -> Option<&KiwiRecord> {
-        index.sources.get(&id)
-    }
-    fn children_of(index: &SourceIndex, id: GuidKey) -> &[GuidKey] {
-        match index.children.get(&id) {
-            Some(children) => children.as_slice(),
-            None => &[],
-        }
-    }
-    fn symbol_id(record: &KiwiRecord) -> Option<GuidKey> {
-        record
-            .record(kiwi_records::NodeChange::SYMBOL_DATA)
-            .and_then(|data| guid_key(data.record(kiwi_records::SymbolData::SYMBOL_ID)))
-    }
-    fn override_key(record: &KiwiRecord) -> Option<GuidKey> {
-        guid_key(record.record(kiwi_records::NodeChange::OVERRIDE_KEY))
-            .filter(|key| *key != (4294967295, 4294967295))
-    }
-    fn matches(record: &KiwiRecord, guid: GuidKey) -> bool {
-        record_id(record) == Some(guid) || override_key(record) == Some(guid)
-    }
-    fn find_static_segment(
-        index: &SourceIndex,
-        parent_id: GuidKey,
-        guid: GuidKey,
-    ) -> StaticSegment {
-        let found = children_of(index, parent_id)
-            .iter()
-            .copied()
-            .fold(vec![], |found, top| collect_static(index, top, top, guid, found));
-        match found.as_slice() {
-            [(record, top)] => {
-                StaticSegment {
-                    count: 1,
-                    record: Some(*record),
-                    top: Some(*top),
-                }
-            }
-            found => {
-                StaticSegment {
-                    count: found.len(),
-                    record: None,
-                    top: None,
-                }
-            }
-        }
-    }
-    fn collect_static(
-        index: &SourceIndex,
-        id: GuidKey,
-        top: GuidKey,
-        guid: GuidKey,
-        found: Vec<(GuidKey, GuidKey)>,
-    ) -> Vec<(GuidKey, GuidKey)> {
-        match source(index, id) {
-            Some(record) => {
-                if matches(record, guid) {
-                    {
-                        let mut rustq_updated = found;
-                        rustq_updated.push((id, top));
-                        rustq_updated
-                    }
-                } else if symbol_id(record).is_none() {
-                    children_of(index, id)
-                        .iter()
-                        .copied()
-                        .fold(
-                            found,
-                            |found, child| collect_static(index, child, top, guid, found),
-                        )
-                } else {
-                    found
-                }
-            }
-            None => found,
-        }
-    }
-    fn resolves_in_source_component(
-        index: &SourceIndex,
-        component_id: GuidKey,
-        path: &[GuidKey],
-    ) -> bool {
-        resolves_from(index, component_id, path, 0)
-    }
-    fn resolves_from(
-        index: &SourceIndex,
-        current: GuidKey,
-        path: &[GuidKey],
-        position: usize,
-    ) -> bool {
-        match path.get(position).copied() {
-            Some(segment) => {
-                match source(index, current) {
-                    Some(record) => {
-                        if position == 0 && matches(record, segment) {
-                            resolves_from(index, current, path, position + 1)
-                        } else {
-                            match find_static_segment(index, current, segment).record {
-                                Some(_found) if position + 1 == path.len() => true,
-                                Some(found) => {
-                                    match source(index, found).and_then(symbol_id) {
-                                        Some(next) => resolves_from(index, next, path, position + 1),
-                                        None => false,
-                                    }
-                                }
-                                None => false,
-                            }
-                        }
-                    }
-                    _ => false,
-                }
-            }
-            _ => false,
-        }
-    }
-    #[derive(Clone, Debug)]
-    pub struct BindingClaim {
-        pub definition_id: GuidKey,
-        pub field: BoundField,
-        pub origin: Origin,
-    }
-    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-    pub enum BoundField {
-        Visible,
-        TextData,
-        SymbolData,
-        SlotContent,
-    }
-    #[derive(Clone, Debug)]
-    pub struct Occurrence {
-        pub source_id: GuidKey,
-        pub override_key: Option<GuidKey>,
-        pub main_component_id: Option<GuidKey>,
-        pub main_component_override_key: Option<GuidKey>,
-        pub source_component_id: Option<GuidKey>,
-        pub source_component_override_key: Option<GuidKey>,
-        pub derived_size: Option<KiwiRecord>,
-        pub slot_content_id: Option<GuidKey>,
-        pub default_instance_name: Option<String>,
-        pub properties: KiwiRecord,
-        pub children: Vec<Occurrence>,
-        pub property_claims: Vec<PropertyClaim>,
-        pub binding_claims: Vec<BindingClaim>,
-        pub layout_scale: f64,
-        pub has_own_name: bool,
-        pub bound_fields: HashMap<u32, u32>,
-        pub replaced_components: Vec<GuidKey>,
-        pub overridden: HashSet<u32>,
-    }
-    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-    pub enum Origin {
-        Default,
-        Assignment,
-    }
-    #[derive(Clone, Debug)]
-    pub struct PropertyClaim {
-        pub declared_by: GuidKey,
-        pub path: Vec<GuidKey>,
-        pub properties: KiwiRecord,
-    }
-    pub type SegmentTable = HashMap<GuidKey, Vec<Vec<usize>>>;
-    pub type SegmentTables = HashMap<Vec<usize>, SegmentTable>;
-    fn instance(occurrence: &Occurrence) -> bool {
-        occurrence.main_component_id.is_some()
-    }
-    fn root_guid(owner: &Occurrence, guid: GuidKey) -> bool {
-        symbol_id(&owner.properties) == Some(guid)
-            || owner.main_component_override_key == Some(guid)
-            || owner.source_component_override_key == Some(guid)
-            || owner.source_component_id == Some(guid)
-    }
-    fn find_segment(root: &Occurrence, guid: GuidKey) -> Result<Vec<usize>, usize> {
-        let found = root
-            .children
-            .iter()
-            .cloned()
-            .enumerate()
-            .map(|(index, item)| (item, index))
-            .fold(
-                vec![],
-                |found, (child, index)| find_within(&child, vec![index], guid, found),
-            );
-        match found.as_slice() {
-            [path] => Ok(path.clone()),
-            found => Err(found.len()),
-        }
-    }
-    fn find_within(
-        node: &Occurrence,
-        path: Vec<usize>,
-        guid: GuidKey,
-        found: Vec<Vec<usize>>,
-    ) -> Vec<Vec<usize>> {
-        if node.override_key == Some(guid) || node.source_id == guid {
-            {
-                let mut rustq_updated = found;
-                rustq_updated.push(path);
-                rustq_updated
-            }
-        } else if instance(node) {
-            found
-        } else {
-            node.children
-                .iter()
-                .cloned()
-                .enumerate()
-                .map(|(index, item)| (item, index))
-                .fold(
-                    found,
-                    |found, (child, index)| find_within(
-                        &child,
-                        path.iter().copied().chain(vec![index]).collect::<Vec<usize>>(),
-                        guid,
-                        found,
-                    ),
-                )
-        }
-    }
-    fn resolve_path(
-        owner: &Occurrence,
-        path: &[GuidKey],
-        tables: &mut SegmentTables,
-    ) -> Result<Vec<usize>, (GuidKey, usize)> {
-        match path {
-            [first, _rest @ ..] => {
-                let start = if root_guid(owner, *first) { 1 } else { 0 };
-                resolve_segments(owner, path, start, vec![], tables)
-            }
-            [] => Ok(vec![]),
-        }
-    }
-    fn resolve_segments(
-        owner: &Occurrence,
-        path: &[GuidKey],
-        position: usize,
-        at: Vec<usize>,
-        tables: &mut SegmentTables,
-    ) -> Result<Vec<usize>, (GuidKey, usize)> {
-        match path.get(position).copied() {
-            Some(guid) => {
-                match segment_matches(owner, &at, guid, tables).as_slice() {
-                    [segment] => {
-                        resolve_segments(
-                            owner,
-                            path,
-                            position + 1,
-                            {
-                                let mut rustq_updated = at;
-                                rustq_updated.extend(segment.iter());
-                                rustq_updated
-                            },
-                            tables,
-                        )
-                    }
-                    matches => Err((guid, matches.len())),
-                }
-            }
-            None => Ok(at),
-        }
-    }
-    fn segment_matches(
-        owner: &Occurrence,
-        at: &[usize],
-        guid: GuidKey,
-        tables: &mut SegmentTables,
-    ) -> Vec<Vec<usize>> {
-        tables.entry(at.to_vec()).or_insert_with(|| segment_lookup(get_at(owner, at)));
-        tables[at].get(&guid).cloned().unwrap_or_default()
-    }
-    fn segment_lookup(root: &Occurrence) -> SegmentTable {
-        root.children
-            .iter()
-            .cloned()
-            .enumerate()
-            .map(|(index, item)| (item, index))
-            .fold(
-                HashMap::new(),
-                |table, (child, index)| collect_segments(
-                    &child,
-                    vec![index],
-                    &HashSet::new(),
-                    table,
-                ),
-            )
-    }
-    fn collect_segments(
-        node: &Occurrence,
-        path: Vec<usize>,
-        matched: &HashSet<GuidKey>,
-        table: SegmentTable,
-    ) -> SegmentTable {
-        let new_keys = new_segment_keys(node, matched);
-        let table = new_keys
-            .iter()
-            .copied()
-            .fold(
-                table,
-                |table, key| {
-                    let mut rustq_updated = table;
-                    let rustq_key = key;
-                    let rustq_value = match rustq_updated.remove(&rustq_key) {
-                        Some(paths) => {
-                            let mut rustq_updated = paths;
-                            rustq_updated.push(path.clone());
-                            rustq_updated
-                        }
-                        None => vec![path.clone()],
-                    };
-                    rustq_updated.insert(rustq_key, rustq_value);
-                    rustq_updated
-                },
-            );
-        if instance(node) {
-            table
-        } else {
-            let matched = {
-                let mut rustq_updated = matched.clone();
-                rustq_updated.extend(new_keys.into_iter().collect::<HashSet<_>>());
-                rustq_updated
-            };
-            node.children
-                .iter()
-                .cloned()
-                .enumerate()
-                .map(|(index, item)| (item, index))
-                .fold(
-                    table,
-                    |table, (child, index)| collect_segments(
-                        &child,
-                        path.iter().copied().chain(vec![index]).collect::<Vec<usize>>(),
-                        &matched,
-                        table,
-                    ),
-                )
-        }
-    }
-    fn new_segment_keys(node: &Occurrence, matched: &HashSet<GuidKey>) -> Vec<GuidKey> {
-        segment_keys(node)
-            .into_iter()
-            .filter_map(|item| match item {
-                key if !matched.contains(&key) => Some(key),
-                _ => None,
-            })
-            .collect()
-    }
-    fn segment_keys(node: &Occurrence) -> Vec<GuidKey> {
-        match node.override_key {
-            Some(key) if key != node.source_id => vec![key, node.source_id],
-            _ => vec![node.source_id],
-        }
-    }
-    fn get_at<'a>(occurrence: &'a Occurrence, path: &[usize]) -> &'a Occurrence {
-        match path {
-            [index, rest @ ..] => get_at(&occurrence.children[*index], rest),
-            [] => occurrence,
-        }
-    }
-    fn at_mut<'a>(occurrence: &'a mut Occurrence, path: &[usize]) -> &'a mut Occurrence {
-        match path {
-            [index, rest @ ..] => at_mut(&mut occurrence.children[*index], rest),
-            [] => occurrence,
-        }
-    }
-    fn component_identity() -> &'static [u32] {
-        &[
-            kiwi_records::NodeChange::COMPONENT_KEY,
-            kiwi_records::NodeChange::SOURCE_LIBRARY_KEY,
-            kiwi_records::NodeChange::PUBLISH_ID,
-            kiwi_records::NodeChange::PUBLISHED_VERSION,
-            kiwi_records::NodeChange::SHARED_SYMBOL_VERSION,
-            kiwi_records::NodeChange::IS_SYMBOL_PUBLISHABLE,
-            kiwi_records::NodeChange::VARIANT_PROP_SPECS,
-            kiwi_records::NodeChange::COMPONENT_PROP_DEFS,
-            kiwi_records::NodeChange::OVERRIDE_KEY,
-        ]
-    }
-    fn text_shaping() -> &'static [u32] {
-        &[
-            kiwi_records::NodeChange::FONT_SIZE,
-            kiwi_records::NodeChange::FONT_NAME,
-            kiwi_records::NodeChange::FONT_VARIATIONS,
-            kiwi_records::NodeChange::LETTER_SPACING,
-            kiwi_records::NodeChange::LINE_HEIGHT,
-            kiwi_records::NodeChange::TEXT_CASE,
-            kiwi_records::NodeChange::TEXT_ALIGN_HORIZONTAL,
-            kiwi_records::NodeChange::TEXT_ALIGN_VERTICAL,
-            kiwi_records::NodeChange::TEXT_AUTO_RESIZE,
-            kiwi_records::NodeChange::STYLE_ID_FOR_TEXT,
-            kiwi_records::NodeChange::FONT_VARIANT_COMMON_LIGATURES,
-            kiwi_records::NodeChange::FONT_VARIANT_CONTEXTUAL_LIGATURES,
-        ]
-    }
-    fn retained(props: &KiwiRecord, target: &Occurrence, owner_rank: u32) -> KiwiRecord {
-        let kept = props
-            .field_ids()
-            .into_iter()
-            .filter_map(|item| match item {
-                field if target.bound_fields.get(&field).copied().unwrap_or(owner_rank)
-                    >= owner_rank => Some(field),
-                _ => None,
-            })
-            .collect::<Vec<u32>>();
-        props.take(&kept)
-    }
-    fn apply_claim(target: &mut Occurrence, props: &KiwiRecord) {
-        let merged = invalidate_inherited_text(&target.properties, props).merge(props);
-        let properties = match merge_variable_consumption(&target.properties, props) {
-            Some(consumption) => {
-                merged
-                    .put_record(
-                        kiwi_records::NodeChange::PARAMETER_CONSUMPTION_MAP,
-                        consumption,
-                    )
-            }
-            None => merged,
-        };
-        target.properties = properties;
-        target.has_own_name = target.has_own_name
-            || props.has(kiwi_records::NodeChange::NAME);
-        target.overridden.extend(props.field_ids());
-    }
-    fn invalidate_inherited_text(
-        properties: &KiwiRecord,
-        patch: &KiwiRecord,
-    ) -> KiwiRecord {
-        if !patch.has(kiwi_records::NodeChange::DERIVED_TEXT_DATA)
-            && (changed_text(properties, patch) || changed_shaping(properties, patch))
-        {
-            properties.delete(kiwi_records::NodeChange::DERIVED_TEXT_DATA)
-        } else {
-            properties.clone()
-        }
-    }
-    fn changed_text(properties: &KiwiRecord, patch: &KiwiRecord) -> bool {
-        match patch.record(kiwi_records::NodeChange::TEXT_DATA) {
-            Some(text) => {
-                match properties.record(kiwi_records::NodeChange::TEXT_DATA) {
-                    Some(source) => {
-                        text.fields()
-                            .into_iter()
-                            .any(|(field, value)| source.get(field) != Some(value))
-                    }
-                    None => true,
-                }
-            }
-            None => false,
-        }
-    }
-    fn changed_shaping(properties: &KiwiRecord, patch: &KiwiRecord) -> bool {
-        text_shaping()
-            .iter()
-            .copied()
-            .any(|field| patch.has(field) && properties.get(field) != patch.get(field))
-    }
-    fn merge_variable_consumption(
-        base: &KiwiRecord,
-        patch: &KiwiRecord,
-    ) -> Option<KiwiRecord> {
-        let incoming = consumption_entries(patch);
-        if incoming.is_empty() {
-            None
-        } else {
-            let entries = dedupe_by_field(
-                &{
-                    let mut rustq_updated = consumption_entries(base);
-                    rustq_updated.extend(incoming);
-                    rustq_updated
-                },
-            );
-            Some(
-                KiwiRecord::new(kiwi_record_definitions::VARIABLE_DATA_MAP)
-                    .put_records(kiwi_records::VariableDataMap::ENTRIES, entries),
-            )
-        }
-    }
-    fn consumption_entries(record: &KiwiRecord) -> Vec<KiwiRecord> {
-        let entries = {
-            let mut rustq_updated = map_entries(
-                record,
-                kiwi_records::NodeChange::VARIABLE_CONSUMPTION_MAP,
-            );
-            rustq_updated
-                .extend(
-                    map_entries(
-                        record,
-                        kiwi_records::NodeChange::PARAMETER_CONSUMPTION_MAP,
-                    ),
-                );
-            rustq_updated
-        };
-        let (keyed, unkeyed) = entries
-            .into_iter()
-            .partition::<Vec<KiwiRecord>, _>(|entry| variable_field(entry).is_some());
-        {
-            let mut rustq_updated = unkeyed;
-            rustq_updated.extend(dedupe_by_field(&keyed));
-            rustq_updated
-        }
-    }
-    fn map_entries(record: &KiwiRecord, field: u32) -> Vec<KiwiRecord> {
-        match record.record(field) {
-            Some(map) => {
-                map.records(kiwi_records::VariableDataMap::ENTRIES)
-                    .into_iter()
-                    .cloned()
-                    .collect()
-            }
-            None => vec![],
-        }
-    }
-    fn dedupe_by_field(entries: &[KiwiRecord]) -> Vec<KiwiRecord> {
-        let last = entries
-            .iter()
-            .enumerate()
-            .map(|(index, entry)| (variable_field(entry), (index, entry)))
-            .filter_map(|item| match item {
-                (Some(field), (index, entry)) => Some((field, index, entry)),
-                _ => None,
-            })
-            .map(|(field, index, _)| (field, index))
-            .collect::<HashMap<u32, usize>>();
-        let first = entries
-            .iter()
-            .cloned()
-            .enumerate()
-            .map(|(index, item)| (item, index))
-            .rev()
-            .map(|(entry, index)| (variable_field(&entry), (entry, index)))
-            .filter_map(|item| match item {
-                (Some(field), (entry, index)) => Some((field, entry, index)),
-                _ => None,
-            })
-            .map(|(field, _, index)| (field, index))
-            .collect::<HashMap<u32, usize>>();
-        entries
-            .iter()
-            .enumerate()
-            .filter_map(|item| match item {
-                (
-                    index,
-                    entry,
-                ) if match variable_field(entry) {
-                    Some(field) => first[&field] == index,
-                    None => true,
-                } => Some((index, entry)),
-                _ => None,
-            })
-            .map(|(_, entry)| match variable_field(entry) {
-                Some(field) => entries[last[&field]].clone(),
-                None => entry.clone(),
-            })
-            .collect()
-    }
-    fn variable_field(entry: &KiwiRecord) -> Option<u32> {
-        entry.enum_value(kiwi_records::VariableDataMapEntry::VARIABLE_FIELD)
-    }
-    #[derive(Clone, Debug)]
-    pub struct Binding {
-        pub id: GuidKey,
-        pub value: PropValue,
-        pub origin: Origin,
-        pub rank: Option<u32>,
-        pub superseded: Vec<PropValue>,
-    }
-    #[derive(Clone, Debug)]
-    pub struct PropValue {
-        pub bool: Option<bool>,
-        pub text: Option<String>,
-        pub guid: Option<KiwiRecord>,
-        pub has_slot_content: bool,
-        pub slot_content: Option<GuidKey>,
-    }
-    fn empty_value() -> PropValue {
-        PropValue {
-            bool: None,
-            text: None,
-            guid: None,
-            has_slot_content: false,
-            slot_content: None,
-        }
-    }
-    fn component(definitions: &[&KiwiRecord]) -> Vec<Binding> {
-        definitions
-            .iter()
-            .map(|definition| (
-                guid_key(definition.record(kiwi_records::ComponentPropDef::ID)),
-                definition,
-            ))
-            .filter_map(|item| match item {
-                (Some(id), definition) => Some((id, definition)),
-                _ => None,
-            })
-            .map(|(id, definition)| (
-                definition.record(kiwi_records::ComponentPropDef::INITIAL_VALUE),
-                (id, definition),
-            ))
-            .filter_map(|item| match item {
-                (Some(value), (id, definition)) => Some((value, id, definition)),
-                _ => None,
-            })
-            .map(|(value, id, _)| Binding {
-                id,
-                value: prop_value(value),
-                origin: Origin::Default,
-                rank: None,
-                superseded: vec![],
-            })
-            .collect()
-    }
-    fn prop_value(value: &KiwiRecord) -> PropValue {
-        if value.definition() == kiwi_record_definitions::COMPONENT_PROP_VALUE {
-            PropValue {
-                bool: value.bool(kiwi_records::ComponentPropValue::BOOL_VALUE),
-                text: text_characters(
-                    value.record(kiwi_records::ComponentPropValue::TEXT_VALUE),
-                ),
-                guid: value
-                    .record(kiwi_records::ComponentPropValue::GUID_VALUE)
-                    .cloned(),
-                ..empty_value()
-            }
-        } else {
-            let text = match value.str(kiwi_records::VariableAnyValue::TEXT_VALUE) {
-                Some(text) => Some(text.to_string()),
-                None => {
-                    text_characters(
-                        value.record(kiwi_records::VariableAnyValue::TEXT_DATA_VALUE),
-                    )
-                }
-            };
-            PropValue {
-                bool: value.bool(kiwi_records::VariableAnyValue::BOOL_VALUE),
-                text,
-                has_slot_content: value
-                    .has(kiwi_records::VariableAnyValue::SLOT_CONTENT_ID_VALUE),
-                slot_content: slot_content(value),
-                ..empty_value()
-            }
-        }
-    }
-    fn text_characters(text: Option<&KiwiRecord>) -> Option<String> {
-        text.and_then(|text| text.str(kiwi_records::TextData::CHARACTERS))
-            .map(|characters| characters.to_string())
-    }
-    fn slot_content(value: &KiwiRecord) -> Option<GuidKey> {
-        value
-            .record(kiwi_records::VariableAnyValue::SLOT_CONTENT_ID_VALUE)
-            .and_then(|slot| guid_key(slot.record(kiwi_records::SlotContentId::GUID)))
-            .filter(|key| *key != (4294967295, 4294967295))
-    }
-    fn assign(
-        bindings: Vec<Binding>,
-        assignments: &[&KiwiRecord],
-        rank: Option<u32>,
-    ) -> Vec<Binding> {
-        assignments
-            .iter()
-            .copied()
-            .fold(
-                bindings,
-                |bindings, assignment| match assignment_binding(assignment, rank) {
-                    Some(binding) => assigned(bindings, binding),
-                    None => bindings,
-                },
-            )
-    }
-    fn assigned(bindings: Vec<Binding>, binding: Binding) -> Vec<Binding> {
-        let last = bindings
-            .iter()
-            .map(|previous| previous.id)
-            .enumerate()
-            .map(|(index, item)| (item, index))
-            .rev()
-            .find_map(|(id, index)| if id == binding.id { Some(index) } else { None });
-        match last {
-            Some(index) => {
-                let superseded = bindings[index]
-                    .superseded
-                    .iter()
-                    .cloned()
-                    .chain(vec![bindings[index].value.clone()])
-                    .collect::<Vec<PropValue>>();
-                {
-                    let rustq_item = Binding { superseded, ..binding };
-                    {
-                        let mut rustq_updated = bindings;
-                        if let Some(rustq_slot) = rustq_updated.get_mut(index) {
-                            *rustq_slot = rustq_item;
-                        }
-                        rustq_updated
-                    }
-                }
-            }
-            None => {
-                let mut rustq_updated = bindings;
-                rustq_updated.push(binding);
-                rustq_updated
-            }
-        }
-    }
-    fn assignment_binding(
-        assignment: &KiwiRecord,
-        rank: Option<u32>,
-    ) -> Option<Binding> {
-        match guid_key(
-            assignment.record(kiwi_records::ComponentPropAssignment::DEF_ID),
-        ) {
-            Some(id) => {
-                match assignment_value(assignment) {
-                    Some(value) => {
-                        Some(Binding {
-                            id,
-                            value,
-                            origin: Origin::Assignment,
-                            rank,
-                            superseded: vec![],
-                        })
-                    }
-                    _ => None,
-                }
-            }
-            _ => None,
-        }
-    }
-    fn assignment_value(assignment: &KiwiRecord) -> Option<PropValue> {
-        let value = assignment.record(kiwi_records::ComponentPropAssignment::VALUE);
-        let variable = assignment
-            .record(kiwi_records::ComponentPropAssignment::VAR_VALUE)
-            .and_then(|variable| variable.record(kiwi_records::VariableData::VALUE));
-        let symbol = variable
-            .and_then(|variable| {
-                variable.record(kiwi_records::VariableAnyValue::SYMBOL_ID_VALUE)
-            })
-            .and_then(|symbol| symbol.record(kiwi_records::SymbolId::GUID));
-        match (value, symbol, variable) {
-            (
-                Some(value),
-                _symbol,
-                _variable,
-            ) if value.has(kiwi_records::ComponentPropValue::BOOL_VALUE)
-                || value.has(kiwi_records::ComponentPropValue::TEXT_VALUE)
-                || value.has(kiwi_records::ComponentPropValue::GUID_VALUE) => {
-                Some(prop_value(value))
-            }
-            (_value, Some(symbol), _variable) => {
-                Some(PropValue {
-                    guid: Some(symbol.clone()),
-                    ..empty_value()
-                })
-            }
-            (_value, _symbol, Some(variable)) => variable_value(variable),
-            _ => None,
-        }
-    }
-    fn variable_value(variable: &KiwiRecord) -> Option<PropValue> {
-        let value = prop_value(variable);
-        if variable.has(kiwi_records::VariableAnyValue::BOOL_VALUE) {
-            Some(PropValue {
-                bool: value.bool,
-                ..empty_value()
-            })
-        } else if variable.has(kiwi_records::VariableAnyValue::TEXT_VALUE)
-            || variable.has(kiwi_records::VariableAnyValue::TEXT_DATA_VALUE)
-        {
-            Some(PropValue {
-                text: value.text,
-                ..empty_value()
-            })
-        } else if variable.has(kiwi_records::VariableAnyValue::SLOT_CONTENT_ID_VALUE) {
-            Some(PropValue {
-                has_slot_content: true,
-                slot_content: value.slot_content,
-                ..empty_value()
-            })
-        } else {
-            None
-        }
-    }
-    fn bind(
-        record: &KiwiRecord,
-        bindings: &[Binding],
-    ) -> (KiwiRecord, Vec<(BindingClaim, Binding)>) {
-        record
-            .records(kiwi_records::NodeChange::COMPONENT_PROP_REFS)
-            .into_iter()
-            .fold(
-                (record.clone(), vec![]),
-                |(bound, claims), reference| match bind_ref(
-                    &bound,
-                    reference,
-                    bindings,
-                ) {
-                    Some((next, claim, binding)) => {
-                        (
-                            next,
-                            {
-                                let mut rustq_updated = claims;
-                                rustq_updated.push((claim, binding));
-                                rustq_updated
-                            },
-                        )
-                    }
-                    None => (bound, claims),
-                },
-            )
-    }
-    fn bind_ref(
-        record: &KiwiRecord,
-        reference: &KiwiRecord,
-        bindings: &[Binding],
-    ) -> Option<(KiwiRecord, BindingClaim, Binding)> {
-        match reference.bool(kiwi_records::ComponentPropRef::IS_DELETED).unwrap_or(false)
-        {
-            false => {
-                match guid_key(
-                    reference.record(kiwi_records::ComponentPropRef::DEF_ID),
-                ) {
-                    Some(id) => {
-                        match bindings.iter().find(|binding| binding.id == id).cloned() {
-                            Some(binding) => {
-                                match bind_field(record, reference, &binding.value) {
-                                    Some((bound, field)) => {
-                                        let claim = BindingClaim {
-                                            definition_id: id,
-                                            field,
-                                            origin: binding.origin,
-                                        };
-                                        Some((bound, claim, binding))
-                                    }
-                                    _ => None,
-                                }
-                            }
-                            _ => None,
-                        }
-                    }
-                    _ => None,
-                }
-            }
-            _ => None,
-        }
-    }
-    fn bind_field(
-        record: &KiwiRecord,
-        reference: &KiwiRecord,
-        value: &PropValue,
-    ) -> Option<(KiwiRecord, BoundField)> {
-        match (
-            reference
-                .enum_value(kiwi_records::ComponentPropRef::COMPONENT_PROP_NODE_FIELD),
-            &value.bool,
-            &value.text,
-            &value.guid,
-        ) {
-            (
-                Some(kiwi_records::ComponentPropNodeField::VISIBLE),
-                Some(visible),
-                _text,
-                _guid,
-            ) => {
-                Some((
-                    record.put_bool(kiwi_records::NodeChange::VISIBLE, *visible),
-                    BoundField::Visible,
-                ))
-            }
-            (
-                Some(kiwi_records::ComponentPropNodeField::TEXT_DATA),
-                _visible,
-                Some(text),
-                _guid,
-            ) => Some((bind_text(record, text), BoundField::TextData)),
-            (
-                Some(kiwi_records::ComponentPropNodeField::OVERRIDDEN_SYMBOL_ID),
-                _visible,
-                _text,
-                Some(guid),
-            ) => Some((bind_symbol(record, guid), BoundField::SymbolData)),
-            (
-                Some(kiwi_records::ComponentPropNodeField::SLOT_CONTENT_ID),
-                _visible,
-                _text,
-                _guid,
-            ) if value.has_slot_content => {
-                Some((record.clone(), BoundField::SlotContent))
-            }
-            _ => None,
-        }
-    }
-    fn bind_symbol(record: &KiwiRecord, guid: &KiwiRecord) -> KiwiRecord {
-        let symbol_data = match record.record(kiwi_records::NodeChange::SYMBOL_DATA) {
-            Some(data) => data.clone(),
-            None => KiwiRecord::new(kiwi_record_definitions::SYMBOL_DATA),
-        };
-        record
-            .put_record(
-                kiwi_records::NodeChange::SYMBOL_DATA,
-                symbol_data.put_record(kiwi_records::SymbolData::SYMBOL_ID, guid.clone()),
-            )
-    }
-    fn bind_text(record: &KiwiRecord, text: &str) -> KiwiRecord {
-        let text_data = match record.record(kiwi_records::NodeChange::TEXT_DATA) {
-            Some(text_data) => text_data.clone(),
-            None => KiwiRecord::new(kiwi_record_definitions::TEXT_DATA),
-        };
-        let record = if text_data.str(kiwi_records::TextData::CHARACTERS) != Some(text) {
-            record.delete(kiwi_records::NodeChange::DERIVED_TEXT_DATA)
-        } else {
-            record.clone()
-        };
-        record
-            .put_record(
-                kiwi_records::NodeChange::TEXT_DATA,
-                text_data.put_str(kiwi_records::TextData::CHARACTERS, text),
-            )
-    }
-    #[derive(Clone, Debug)]
-    pub struct Boundary {
-        pub replaced: Vec<GuidKey>,
-        pub path: Vec<GuidKey>,
-    }
-    #[derive(Clone, Debug)]
-    pub struct Claim {
-        pub path: Vec<GuidKey>,
-        pub props: KiwiRecord,
-    }
-    #[derive(Clone, Debug)]
-    pub struct Layer {
-        pub owner: LayerOwner,
-        pub declared_path: Vec<GuidKey>,
-        pub path: Vec<GuidKey>,
-        pub swap: Option<GuidKey>,
-        pub boundary: Option<Boundary>,
-        pub assignments: Vec<KiwiRecord>,
-    }
-    #[derive(Clone, Debug)]
-    pub struct LayerOwner {
-        pub id: GuidKey,
-        pub rank: u32,
-    }
-    fn own(source: &KiwiRecord, owner: LayerOwner) -> (Vec<Layer>, Vec<Claim>) {
-        let overrides = match source.record(kiwi_records::NodeChange::SYMBOL_DATA) {
-            Some(data) => data.records(kiwi_records::SymbolData::SYMBOL_OVERRIDES),
-            None => vec![],
-        };
-        let layers = overrides
-            .iter()
-            .cloned()
-            .map(|r#override| (structural_layer(r#override, &owner), r#override))
-            .filter_map(|item| match item {
-                (Some(layer), r#override) => Some((layer, r#override)),
-                _ => None,
-            })
-            .map(|(layer, _)| layer)
-            .collect::<Vec<Layer>>();
-        let claims = overrides
-            .into_iter()
-            .map(|r#override| (override_path(r#override), r#override))
-            .map(|(path, r#override)| (
-                r#override.drop(&structural_fields()),
-                (path, r#override),
-            ))
-            .filter_map(|item| match item {
-                (props, (path, r#override)) if !path.is_empty() && !props.is_empty() => {
-                    Some((props, path, r#override))
-                }
-                _ => None,
-            })
-            .map(|(props, path, _)| Claim { path, props })
-            .collect::<Vec<_>>();
-        (
-            layers,
-            {
-                let mut rustq_updated = mode_claims(source);
-                rustq_updated.extend(claims);
-                rustq_updated
-            },
-        )
-    }
-    fn mode_claims(source: &KiwiRecord) -> Vec<Claim> {
-        match source.enum_value(kiwi_records::NodeChange::TYPE)
-            == Some(kiwi_records::NodeType::INSTANCE)
-        {
-            true => {
-                match source.has(kiwi_records::NodeChange::VARIABLE_MODE_BY_SET_MAP) {
-                    true => {
-                        match symbol_id(source) {
-                            Some(symbol_id) => {
-                                vec![
-                                    Claim { path : vec![symbol_id], props : source.take(&
-                                    [kiwi_records::NodeChange::VARIABLE_MODE_BY_SET_MAP]) }
-                                ]
-                            }
-                            _ => vec![],
-                        }
-                    }
-                    _ => vec![],
-                }
-            }
-            _ => vec![],
-        }
-    }
-    fn structural_fields() -> &'static [u32] {
-        &[
-            kiwi_records::NodeChange::GUID_PATH,
-            kiwi_records::NodeChange::OVERRIDDEN_SYMBOL_ID,
-            kiwi_records::NodeChange::COMPONENT_PROP_ASSIGNMENTS,
-        ]
-    }
-    fn override_path(r#override: &KiwiRecord) -> Vec<GuidKey> {
-        match r#override.record(kiwi_records::NodeChange::GUID_PATH) {
-            Some(path) => {
-                path.records(kiwi_records::GuidPath::GUIDS)
-                    .into_iter()
-                    .map(|guid| (guid_key(Some(guid)), guid))
-                    .filter_map(|item| match item {
-                        (Some(key), guid) => Some((key, guid)),
-                        _ => None,
-                    })
-                    .map(|(key, _)| key)
-                    .collect()
-            }
-            None => vec![],
-        }
-    }
-    fn structural_layer(r#override: &KiwiRecord, owner: &LayerOwner) -> Option<Layer> {
-        let path = override_path(r#override);
-        let swap = guid_key(
-            r#override.record(kiwi_records::NodeChange::OVERRIDDEN_SYMBOL_ID),
-        );
-        let assignments = r#override
-            .records(kiwi_records::NodeChange::COMPONENT_PROP_ASSIGNMENTS)
-            .into_iter()
-            .cloned()
-            .collect::<Vec<KiwiRecord>>();
-        if !path.is_empty() && (swap.is_some() || !assignments.is_empty()) {
-            Some(Layer {
-                owner: owner.clone(),
-                declared_path: path.clone(),
-                path,
-                swap,
-                boundary: None,
-                assignments,
-            })
-        } else {
-            None
-        }
-    }
-    fn descend(layer: &Layer) -> Layer {
-        Layer {
-            path: layer.path.iter().copied().skip(1).collect(),
-            ..layer.clone()
-        }
-    }
-    fn visual_lengths() -> &'static [u32] {
-        &[
-            kiwi_records::NodeChange::STROKE_WEIGHT,
-            kiwi_records::NodeChange::CORNER_RADIUS,
-            kiwi_records::NodeChange::RECTANGLE_TOP_LEFT_CORNER_RADIUS,
-            kiwi_records::NodeChange::RECTANGLE_TOP_RIGHT_CORNER_RADIUS,
-            kiwi_records::NodeChange::RECTANGLE_BOTTOM_LEFT_CORNER_RADIUS,
-            kiwi_records::NodeChange::RECTANGLE_BOTTOM_RIGHT_CORNER_RADIUS,
-        ]
-    }
-    fn layout_distances() -> &'static [u32] {
-        &[
-            kiwi_records::NodeChange::STACK_PADDING,
-            kiwi_records::NodeChange::STACK_SPACING,
-            kiwi_records::NodeChange::STACK_COUNTER_SPACING,
-            kiwi_records::NodeChange::STACK_HORIZONTAL_PADDING,
-            kiwi_records::NodeChange::STACK_VERTICAL_PADDING,
-            kiwi_records::NodeChange::STACK_PADDING_RIGHT,
-            kiwi_records::NodeChange::STACK_PADDING_BOTTOM,
-        ]
-    }
-    fn scaled_fields() -> &'static [u32] {
-        &[
-            kiwi_records::NodeChange::STACK_PADDING,
-            kiwi_records::NodeChange::STACK_SPACING,
-            kiwi_records::NodeChange::STACK_COUNTER_SPACING,
-            kiwi_records::NodeChange::STACK_HORIZONTAL_PADDING,
-            kiwi_records::NodeChange::STACK_VERTICAL_PADDING,
-            kiwi_records::NodeChange::STACK_PADDING_RIGHT,
-            kiwi_records::NodeChange::STACK_PADDING_BOTTOM,
-            kiwi_records::NodeChange::STROKE_WEIGHT,
-            kiwi_records::NodeChange::CORNER_RADIUS,
-            kiwi_records::NodeChange::RECTANGLE_TOP_LEFT_CORNER_RADIUS,
-            kiwi_records::NodeChange::RECTANGLE_TOP_RIGHT_CORNER_RADIUS,
-            kiwi_records::NodeChange::RECTANGLE_BOTTOM_LEFT_CORNER_RADIUS,
-            kiwi_records::NodeChange::RECTANGLE_BOTTOM_RIGHT_CORNER_RADIUS,
-            kiwi_records::NodeChange::FONT_SIZE,
-            kiwi_records::NodeChange::LINE_HEIGHT,
-            kiwi_records::NodeChange::LETTER_SPACING,
-            kiwi_records::NodeChange::TEXT_DATA,
-            kiwi_records::NodeChange::DERIVED_TEXT_DATA,
-            kiwi_records::NodeChange::DASH_PATTERN,
-            kiwi_records::NodeChange::EFFECTS,
-            kiwi_records::NodeChange::SIZE,
-            kiwi_records::NodeChange::TRANSFORM,
-        ]
-    }
-    fn derived_fields() -> &'static [u32] {
-        &[
-            kiwi_records::NodeChange::DERIVED_TEXT_DATA,
-            kiwi_records::NodeChange::FONT_SIZE,
-            kiwi_records::NodeChange::LINE_HEIGHT,
-            kiwi_records::NodeChange::LETTER_SPACING,
-            kiwi_records::NodeChange::SIZE,
-            kiwi_records::NodeChange::TRANSFORM,
-            kiwi_records::NodeChange::FILL_GEOMETRY,
-            kiwi_records::NodeChange::STROKE_GEOMETRY,
-            kiwi_records::NodeChange::VECTOR_DATA,
-        ]
-    }
-    fn uniform_scale(record: &KiwiRecord) -> f64 {
-        match record
-            .record(kiwi_records::NodeChange::SYMBOL_DATA)
-            .and_then(|data| data.float(kiwi_records::SymbolData::UNIFORM_SCALE_FACTOR))
-        {
-            Some(factor) => factor as f64,
-            None => 1.0,
-        }
-    }
-    fn apply_layout_scale(
-        root: Occurrence,
-        source: &KiwiRecord,
-    ) -> NifResult<Occurrence> {
-        let factor = uniform_scale(source);
-        if factor == 1.0 {
-            Ok(root)
-        } else if factor > 0.0 {
-            let scaled = scale_occurrence(root, factor);
-            let properties = scaled.properties.merge(&source.take(scaled_fields()));
-            Ok(Occurrence { properties, ..scaled })
-        } else {
-            Err(rustler::Error::BadArg)
-        }
-    }
-    fn scale_occurrence(occurrence: Occurrence, factor: f64) -> Occurrence {
-        let properties = scale_properties(&occurrence.properties, factor);
-        let derived_size = occurrence
-            .derived_size
-            .as_ref()
-            .map(|size| scale_vector(size, factor));
-        let layout_scale = occurrence.layout_scale * factor;
-        let children = occurrence
-            .children
-            .into_iter()
-            .map(|child| scale_occurrence(child, factor))
-            .collect::<Vec<_>>();
-        Occurrence {
-            properties,
-            derived_size,
-            layout_scale,
-            children,
-            ..occurrence
-        }
-    }
-    fn scale_properties(properties: &KiwiRecord, factor: f64) -> KiwiRecord {
-        scale_floats(
-                scale_numbers(
-                    &scale_numbers(
-                        &scale_text_layout(properties, factor),
-                        visual_lengths(),
-                        factor,
-                    ),
-                    layout_distances(),
-                    factor,
-                ),
-                kiwi_records::NodeChange::DASH_PATTERN,
-                factor,
-            )
-            .map_records(
-                kiwi_records::NodeChange::EFFECTS,
-                |effect| scale_effect(effect, factor),
-            )
-            .map_record(
-                kiwi_records::NodeChange::SIZE,
-                |size| scale_vector(size, factor),
-            )
-            .map_record(
-                kiwi_records::NodeChange::TRANSFORM,
-                |transform| scale_numbers(
-                    transform,
-                    &[kiwi_records::Matrix::M02, kiwi_records::Matrix::M12],
-                    factor,
-                ),
-            )
-    }
-    fn scale_effect(effect: &KiwiRecord, factor: f64) -> KiwiRecord {
-        scale_numbers(
-            &effect
-                .map_record(
-                    kiwi_records::Effect::OFFSET,
-                    |offset| scale_vector(offset, factor),
-                ),
-            &[kiwi_records::Effect::RADIUS, kiwi_records::Effect::SPREAD],
-            factor,
-        )
-    }
-    fn scale_text_layout(properties: &KiwiRecord, factor: f64) -> KiwiRecord {
-        scale_pixel_value(
-                scale_pixel_value(
-                    scale_numbers(
-                        properties,
-                        &[kiwi_records::NodeChange::FONT_SIZE],
-                        factor,
-                    ),
-                    kiwi_records::NodeChange::LINE_HEIGHT,
-                    factor,
-                ),
-                kiwi_records::NodeChange::LETTER_SPACING,
-                factor,
-            )
-            .map_record(
-                kiwi_records::NodeChange::TEXT_DATA,
-                |text| {
-                    text.map_records(
-                        kiwi_records::TextData::STYLE_OVERRIDE_TABLE,
-                        |style| scale_text_layout(style, factor),
-                    )
-                },
-            )
-            .map_record(
-                kiwi_records::NodeChange::DERIVED_TEXT_DATA,
-                |derived| scale_derived_text(derived, factor),
-            )
-    }
-    fn scale_derived_text(derived: &KiwiRecord, factor: f64) -> KiwiRecord {
-        scale_numbers(
-                &derived
-                    .map_record(
-                        kiwi_records::DerivedTextData::LAYOUT_SIZE,
-                        |size| scale_vector(size, factor),
-                    ),
-                &[kiwi_records::DerivedTextData::TRUNCATED_HEIGHT],
-                factor,
-            )
-            .map_records(
-                kiwi_records::DerivedTextData::GLYPHS,
-                |glyph| scale_glyph(glyph, factor),
-            )
-            .map_records(
-                kiwi_records::DerivedTextData::BASELINES,
-                |baseline| scale_baseline(baseline, factor),
-            )
-    }
-    fn scale_glyph(glyph: &KiwiRecord, factor: f64) -> KiwiRecord {
-        scale_numbers(
-            &glyph
-                .map_record(
-                    kiwi_records::Glyph::POSITION,
-                    |position| scale_vector(position, factor),
-                ),
-            &[kiwi_records::Glyph::FONT_SIZE],
-            factor,
-        )
-    }
-    fn scale_baseline(baseline: &KiwiRecord, factor: f64) -> KiwiRecord {
-        scale_numbers(
-            &baseline
-                .map_record(
-                    kiwi_records::Baseline::POSITION,
-                    |position| scale_vector(position, factor),
-                ),
-            &[
-                kiwi_records::Baseline::WIDTH,
-                kiwi_records::Baseline::LINE_HEIGHT,
-                kiwi_records::Baseline::LINE_ASCENT,
-                kiwi_records::Baseline::LINE_Y,
-            ],
-            factor,
-        )
-    }
-    fn scale_pixel_value(properties: KiwiRecord, field: u32, factor: f64) -> KiwiRecord {
-        properties
-            .map_record(
-                field,
-                |metric| {
-                    if metric.enum_value(kiwi_records::Number::UNITS)
-                        == Some(kiwi_records::NumberUnits::PIXELS)
-                    {
-                        scale_numbers(metric, &[kiwi_records::Number::VALUE], factor)
-                    } else {
-                        metric.clone()
-                    }
-                },
-            )
-    }
-    fn scale_numbers(record: &KiwiRecord, fields: &[u32], factor: f64) -> KiwiRecord {
-        fields
-            .iter()
-            .copied()
-            .fold(
-                record.clone(),
-                |scaled, field| match scaled.float(field) {
-                    Some(value) => {
-                        scaled.put_float(field, (value as f64 * factor) as f32)
-                    }
-                    None => scaled,
-                },
-            )
-    }
-    fn scale_vector(vector: &KiwiRecord, factor: f64) -> KiwiRecord {
-        scale_numbers(
-            vector,
-            &[kiwi_records::Vector::X, kiwi_records::Vector::Y],
-            factor,
-        )
-    }
-    fn scale_floats(record: KiwiRecord, field: u32, factor: f64) -> KiwiRecord {
-        if record.has(field) {
-            let values = record
-                .floats(field)
-                .into_iter()
-                .map(|value| (value as f64 * factor) as f32)
-                .collect::<Vec<f32>>();
-            record.put_floats(field, values)
-        } else {
-            record
-        }
-    }
-    fn vector_size(vector: &KiwiRecord) -> (f64, f64) {
-        (
-            vector.float(kiwi_records::Vector::X).unwrap_or(0.0) as f64,
-            vector.float(kiwi_records::Vector::Y).unwrap_or(0.0) as f64,
-        )
-    }
-    fn apply_placed_constraints(
-        root: Occurrence,
-        base: Option<&Occurrence>,
-        source: &KiwiRecord,
-    ) -> Occurrence {
-        match base {
-            Some(base) => {
-                match base.properties.record(kiwi_records::NodeChange::SIZE) {
-                    Some(base_size) => {
-                        match source.record(kiwi_records::NodeChange::SIZE) {
-                            Some(size) => {
-                                let (width, height) = vector_size(base_size);
-                                let factor = uniform_scale(source);
-                                resize(
-                                    root,
-                                    (width * factor, height * factor),
-                                    vector_size(size),
-                                )
-                            }
-                            _ => root,
-                        }
-                    }
-                    _ => root,
-                }
-            }
-            _ => root,
-        }
-    }
-    fn resize(
-        root: Occurrence,
-        before_size: (f64, f64),
-        after_size: (f64, f64),
-    ) -> Occurrence {
-        if before_size == after_size {
-            root
-        } else {
-            let auto_layout = match root
-                .properties
-                .enum_value(kiwi_records::NodeChange::STACK_MODE)
-            {
-                Some(kiwi_records::StackMode::NONE) => false,
-                Some(_mode) => true,
-                None => false,
-            };
-            let children = root
-                .children
-                .into_iter()
-                .map(|child| resize_child(child, before_size, after_size, auto_layout))
-                .collect::<Vec<_>>();
-            Occurrence { children, ..root }
-        }
-    }
-    fn resize_child(
-        child: Occurrence,
-        before_size: (f64, f64),
-        after_size: (f64, f64),
-        auto_layout: bool,
-    ) -> Occurrence {
-        let absolute = child
-            .properties
-            .enum_value(kiwi_records::NodeChange::STACK_POSITIONING)
-            == Some(kiwi_records::StackPositioning::ABSOLUTE);
-        if auto_layout && !absolute
-            || !child.properties.has(kiwi_records::NodeChange::SIZE)
-        {
-            child
-        } else {
-            resized_child(child, before_size, after_size)
-        }
-    }
-    fn resized_child(
-        child: Occurrence,
-        before_size: (f64, f64),
-        after_size: (f64, f64),
-    ) -> Occurrence {
-        let transform = match child
-            .properties
-            .record(kiwi_records::NodeChange::TRANSFORM)
-        {
-            Some(transform) => transform.clone(),
-            None => identity_matrix(),
-        };
-        let size = match child.properties.record(kiwi_records::NodeChange::SIZE) {
-            Some(size) => size.clone(),
-            None => KiwiRecord::new(kiwi_record_definitions::VECTOR),
-        };
-        let (width, height) = vector_size(&size);
-        let (before_width, before_height) = before_size;
-        let (after_width, after_height) = after_size;
-        let (x, new_width) = constrained_axis(
-            transform.float(kiwi_records::Matrix::M02).unwrap_or(0.0) as f64,
-            width,
-            before_width,
-            after_width,
-            child.properties.enum_value(kiwi_records::NodeChange::HORIZONTAL_CONSTRAINT),
-        );
-        let (y, new_height) = constrained_axis(
-            transform.float(kiwi_records::Matrix::M12).unwrap_or(0.0) as f64,
-            height,
-            before_height,
-            after_height,
-            child.properties.enum_value(kiwi_records::NodeChange::VERTICAL_CONSTRAINT),
-        );
-        let child = resize(child, (width, height), (new_width, new_height));
-        let new_size = size
-            .put_float(kiwi_records::Vector::X, new_width as f32)
-            .put_float(kiwi_records::Vector::Y, new_height as f32);
-        let placed = transform
-            .put_float(kiwi_records::Matrix::M02, x as f32)
-            .put_float(kiwi_records::Matrix::M12, y as f32);
-        let properties = child
-            .properties
-            .put_record(kiwi_records::NodeChange::SIZE, new_size)
-            .put_record(kiwi_records::NodeChange::TRANSFORM, placed);
-        Occurrence { properties, ..child }
-    }
-    fn constrained_axis(
-        position: f64,
-        size: f64,
-        before_size: f64,
-        after_size: f64,
-        constraint: Option<u32>,
-    ) -> (f64, f64) {
-        let delta = after_size - before_size;
-        match constraint {
-            Some(kiwi_records::ConstraintType::SCALE) if before_size > 0.0 => {
-                (
-                    position * (after_size / before_size),
-                    size * (after_size / before_size),
-                )
-            }
-            Some(kiwi_records::ConstraintType::MAX) => (position + delta, size),
-            Some(kiwi_records::ConstraintType::CENTER) => (position + delta / 2.0, size),
-            Some(kiwi_records::ConstraintType::STRETCH) => {
-                (position, (size + delta).max(0.0))
-            }
-            _ => (position, size),
-        }
-    }
-    fn identity_matrix() -> KiwiRecord {
-        KiwiRecord::new(kiwi_record_definitions::MATRIX)
-            .put_float(kiwi_records::Matrix::M00, 1.0)
-            .put_float(kiwi_records::Matrix::M01, 0.0)
-            .put_float(kiwi_records::Matrix::M02, 0.0)
-            .put_float(kiwi_records::Matrix::M10, 0.0)
-            .put_float(kiwi_records::Matrix::M11, 1.0)
-            .put_float(kiwi_records::Matrix::M12, 0.0)
-    }
-    fn apply_derived_entry(target: &mut Occurrence, entry: &KiwiRecord) {
-        let derived = entry.take(derived_fields());
-        if let Some(size) = derived.record(kiwi_records::NodeChange::SIZE) {
-            target.derived_size = Some(size.clone());
-        }
-        target.properties = target.properties.merge(&derived);
-    }
-    #[derive(Clone, Debug)]
-    pub struct BoundRecord {
-        pub source: KiwiRecord,
-        pub claims: Vec<BindingClaim>,
-        pub bound: HashMap<u32, u32>,
-        pub superseded: Vec<GuidKey>,
-        pub slot_content: Option<GuidKey>,
-    }
-    #[derive(Clone, Debug)]
-    pub struct Diagnostic {
-        pub kind: DiagnosticKind,
-        pub owner: GuidKey,
-        pub component: Option<GuidKey>,
-        pub path: Vec<GuidKey>,
-        pub reason: Option<TargetReason>,
-    }
-    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-    pub enum DiagnosticKind {
-        UnresolvedProperty,
-        UnresolvedAssignment,
-        MissingComponent,
-        MissingSlotContent,
-    }
-    #[derive(Clone, Debug)]
-    pub struct Group {
-        pub assignments: Vec<KiwiRecord>,
-        pub rank: u32,
-    }
-    #[derive(Clone, Debug)]
-    pub struct Pending {
-        pub path: Vec<GuidKey>,
-        pub reason: TargetReason,
-    }
-    #[derive(Clone, Debug)]
-    pub struct Root {
-        pub effective: Option<GuidKey>,
-        pub replaced: Vec<GuidKey>,
-        pub keys: Vec<GuidKey>,
-        pub groups: Vec<Group>,
-        pub descendant: Vec<Layer>,
-    }
-    #[derive(Clone, Debug)]
-    pub struct State {
-        pub expanding: HashSet<GuidKey>,
-        pub diagnostics: Vec<Diagnostic>,
-        pub pending: HashMap<GuidKey, Vec<Pending>>,
-    }
-    #[derive(Clone, Debug)]
-    pub struct Subtree {
-        pub base: Option<Occurrence>,
-        pub dangling: bool,
-    }
-    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-    pub enum TargetReason {
-        MissingTarget,
-        AmbiguousTarget,
-    }
-    fn interpret(
-        index: &SourceIndex,
-        root_id: GuidKey,
-    ) -> NifResult<(Occurrence, Vec<Diagnostic>)> {
-        let mut state = State {
-            expanding: HashSet::new(),
-            diagnostics: vec![],
-            pending: HashMap::new(),
-        };
-        let occurrence = expand(index, root_id, &[], vec![], 0, &mut state)?;
-        Ok((drop_slot_content(index, occurrence), state.diagnostics))
-    }
-    fn drop_slot_content(index: &SourceIndex, occurrence: Occurrence) -> Occurrence {
-        if node_type(index, occurrence.source_id) == Some(kiwi_records::NodeType::CANVAS)
-        {
-            let children = occurrence
-                .children
-                .iter()
-                .cloned()
-                .filter_map(|item| match item {
-                    child if !child
-                        .properties
-                        .bool(kiwi_records::NodeChange::IS_SLOT_CONTENT)
-                        .unwrap_or(false) => Some(child),
-                    _ => None,
-                })
-                .collect::<Vec<Occurrence>>();
-            Occurrence {
-                children,
-                ..occurrence
-            }
-        } else {
-            occurrence
-        }
-    }
-    fn expand(
-        index: &SourceIndex,
-        id: GuidKey,
-        bindings: &[Binding],
-        layers: Vec<Layer>,
-        rank: u32,
-        state: &mut State,
-    ) -> NifResult<Occurrence> {
-        match source(index, id) {
-            Some(raw) if !state.expanding.contains(&id) => {
-                expand_source(index, id, raw, bindings, layers, rank, state)
-            }
-            _ => Err(rustler::Error::BadArg),
-        }
-    }
-    fn expand_source(
-        index: &SourceIndex,
-        id: GuidKey,
-        raw: &KiwiRecord,
-        bindings: &[Binding],
-        layers: Vec<Layer>,
-        rank: u32,
-        state: &mut State,
-    ) -> NifResult<Occurrence> {
-        let record = bind_record(index, raw, bindings, state);
-        state.expanding.insert(id);
-        let owner = LayerOwner { id, rank };
-        let (structural, own_claims) = own(&record.source, owner.clone());
-        let structural = {
-            let mut rustq_updated = {
-                let mut rustq_updated = structural;
-                rustq_updated.extend(layers);
-                rustq_updated
-            };
-            rustq_updated
-                .sort_by_key(|rustq_item| std::cmp::Reverse(rustq_item.owner.rank));
-            rustq_updated
-        };
-        let root = resolve_root(index, raw, &record, structural, rank)?;
-        let (subtree, children) = expand_subtree(
-            index,
-            &owner,
-            &record,
-            bindings,
-            &root,
-            rank,
-            state,
-        )?;
-        let base = subtree.base.as_ref();
-        let occurrence = create_occurrence(
-            index,
-            id,
-            raw,
-            &record.source,
-            &root,
-            base,
-            children,
-        );
-        let occurrence = Occurrence {
-            binding_claims: record.claims.clone(),
-            slot_content_id: record.slot_content,
-            bound_fields: record.bound.clone(),
-            overridden: assigned_visibility(&record.claims),
-            replaced_components: if base.is_some() {
-                root.replaced.clone()
-            } else {
-                vec![]
-            },
-            ..occurrence
-        };
-        let claims = if subtree.dangling {
-            own_claims
-                .into_iter()
-                .filter_map(|item| match item {
-                    claim if root_claim(&occurrence, &claim) => Some(claim),
-                    _ => None,
-                })
-                .collect()
-        } else {
-            own_claims
-        };
-        let occurrence = finish_occurrence(
-            index,
-            occurrence,
-            &subtree,
-            &record.source,
-            claims,
-            rank,
-            state,
-        )?;
-        report_owner(state, id, occurrence.main_component_id);
-        state.expanding.remove(&id);
-        Ok(occurrence)
-    }
-    fn expand_subtree(
-        index: &SourceIndex,
-        owner: &LayerOwner,
-        record: &BoundRecord,
-        bindings: &[Binding],
-        root: &Root,
-        rank: u32,
-        state: &mut State,
-    ) -> NifResult<(Subtree, Vec<Occurrence>)> {
-        match (root.effective, record.slot_content) {
-            (Some(_effective), _content) => expand_base(index, owner, root, rank, state),
-            (None, Some(content)) => {
-                expand_children_of(index, content, &[], &root.descendant, rank, state)
-            }
-            _ if record.source.enum_value(kiwi_records::NodeChange::TYPE)
-                == Some(kiwi_records::NodeType::SYMBOL) => {
-                expand_children_of(
-                    index,
-                    owner.id,
-                    &scoped_bindings(&record.source, &root.groups),
-                    &root.descendant,
-                    rank,
-                    state,
-                )
-            }
-            _ => {
-                expand_children_of(
-                    index,
-                    owner.id,
-                    bindings,
-                    &root.descendant,
-                    rank,
-                    state,
-                )
-            }
-        }
-    }
-    fn root_claim(occurrence: &Occurrence, claim: &Claim) -> bool {
-        match claim.path.as_slice() {
-            [segment] => root_guid(occurrence, *segment),
-            _ => false,
-        }
-    }
-    fn bind_record(
-        index: &SourceIndex,
-        raw: &KiwiRecord,
-        bindings: &[Binding],
-        state: &mut State,
-    ) -> BoundRecord {
-        let (source, bound_claims) = bind(raw, bindings);
-        let unbound = BoundRecord {
-            source,
-            claims: vec![],
-            bound: HashMap::new(),
-            superseded: vec![],
-            slot_content: None,
-        };
-        let record = bound_claims
-            .into_iter()
-            .fold(
-                unbound,
-                |record, (claim, binding)| collect_binding(record, &claim, &binding),
-            );
-        match record.slot_content {
-            Some(content) if !index.sources.contains_key(&content) => {
-                state
-                    .diagnostics
-                    .push(Diagnostic {
-                        kind: DiagnosticKind::MissingSlotContent,
-                        owner: record_id(raw).unwrap_or_default(),
-                        component: Some(content),
-                        path: vec![],
-                        reason: None,
-                    });
-                BoundRecord {
-                    slot_content: None,
-                    ..record
-                }
-            }
-            _ => record,
-        }
-    }
-    fn collect_binding(
-        record: BoundRecord,
-        claim: &BindingClaim,
-        binding: &Binding,
-    ) -> BoundRecord {
-        let bound = match (binding.origin, binding.rank, bound_node_field(claim.field)) {
-            (Origin::Assignment, Some(rank), Some(field)) => {
-                let mut rustq_updated = record.bound.clone();
-                rustq_updated.insert(field, rank);
-                rustq_updated
-            }
-            _ => record.bound,
-        };
-        let record = BoundRecord {
-            claims: {
-                let mut rustq_updated = record.claims;
-                rustq_updated.push(claim.clone());
-                rustq_updated
-            },
-            bound,
-            ..record
-        };
-        match claim.field {
-            BoundField::SymbolData => {
-                let superseded = binding
-                    .superseded
-                    .iter()
-                    .cloned()
-                    .map(|value| (guid_key(value.guid.as_ref()), value))
-                    .filter_map(|item| match item {
-                        (Some(guid), value) => Some((guid, value)),
-                        _ => None,
-                    })
-                    .map(|(guid, _)| guid)
-                    .collect::<Vec<GuidKey>>();
-                BoundRecord {
-                    superseded: {
-                        let mut rustq_updated = superseded;
-                        rustq_updated.extend(record.superseded);
-                        rustq_updated
-                    },
-                    ..record
-                }
-            }
-            BoundField::SlotContent => {
-                BoundRecord {
-                    slot_content: binding.value.slot_content,
-                    ..record
-                }
-            }
-            _ => record,
-        }
-    }
-    fn bound_node_field(field: BoundField) -> Option<u32> {
-        match field {
-            BoundField::Visible => Some(kiwi_records::NodeChange::VISIBLE),
-            BoundField::TextData => Some(kiwi_records::NodeChange::TEXT_DATA),
-            BoundField::SymbolData => Some(kiwi_records::NodeChange::SYMBOL_DATA),
-            BoundField::SlotContent => None,
-        }
-    }
-    fn assigned_visibility(claims: &[BindingClaim]) -> HashSet<u32> {
-        if claims.iter().any(assigned_visible) {
-            HashSet::from([kiwi_records::NodeChange::VISIBLE])
-        } else {
-            HashSet::new()
-        }
-    }
-    fn assigned_visible(claim: &BindingClaim) -> bool {
-        match (claim.field, claim.origin) {
-            (BoundField::Visible, Origin::Assignment) => true,
-            _ => false,
-        }
-    }
-    fn component_keys(index: &SourceIndex, guid: Option<GuidKey>) -> Vec<GuidKey> {
-        match guid {
-            Some(guid) => {
-                match source(index, guid).and_then(override_key) {
-                    Some(key) => vec![guid, key],
-                    None => vec![guid],
-                }
-            }
-            None => vec![],
-        }
-    }
-    fn resolve_root(
-        index: &SourceIndex,
-        raw: &KiwiRecord,
-        record: &BoundRecord,
-        structural: Vec<Layer>,
-        rank: u32,
-    ) -> NifResult<Root> {
-        let original = symbol_id(raw);
-        let effective = symbol_id(&record.source);
-        let keys = {
-            let mut rustq_updated = component_keys(index, original);
-            rustq_updated.extend(component_keys(index, effective));
-            rustq_updated
-        };
-        let assignments = record
-            .source
-            .records(kiwi_records::NodeChange::COMPONENT_PROP_ASSIGNMENTS)
-            .into_iter()
-            .cloned()
-            .collect::<Vec<KiwiRecord>>();
-        let mut root = Root {
-            effective,
-            replaced: replaced_before(original, effective, &record.superseded),
-            keys,
-            groups: vec![Group { assignments, rank }],
-            descendant: vec![],
-        };
-        for layer in structural {
-            route_root_layer(index, &mut root, layer)?;
-        }
-        Ok(root)
-    }
-    fn replaced_before(
-        original: Option<GuidKey>,
-        effective: Option<GuidKey>,
-        superseded: &[GuidKey],
-    ) -> Vec<GuidKey> {
-        match effective {
-            Some(effective) => {
-                original
-                    .into_iter()
-                    .chain(superseded.iter().copied())
-                    .filter(|component| *component != effective)
-                    .collect()
-            }
-            None => vec![],
-        }
-    }
-    fn route_root_layer(
-        index: &SourceIndex,
-        root: &mut Root,
-        layer: Layer,
-    ) -> NifResult<()> {
-        match layer.path.as_slice() {
-            [first, _rest @ ..] if !root.keys.contains(&first) => {
-                root.descendant.push(layer);
-                Ok(())
-            }
-            [_first, _second, _rest @ ..] => {
-                root.descendant.push(descend(&layer));
-                Ok(())
-            }
-            _ => {
-                swap_root(index, root, layer.swap)?;
-                if !layer.assignments.is_empty() {
-                    root.groups
-                        .push(Group {
-                            assignments: layer.assignments,
-                            rank: layer.owner.rank,
-                        });
-                }
-                Ok(())
-            }
-        }
-    }
-    fn swap_root(
-        index: &SourceIndex,
-        root: &mut Root,
-        swap: Option<GuidKey>,
-    ) -> NifResult<()> {
-        match (swap, root.effective) {
-            (None, _effective) => Ok(()),
-            (Some(_swap), None) => Err(rustler::Error::BadArg),
-            (Some(swap), Some(effective)) if swap == effective => Ok(()),
-            (Some(swap), Some(effective)) => {
-                for key in component_keys(index, Some(swap)) {
-                    if !root.keys.contains(&key) {
-                        root.keys.push(key);
-                    }
-                }
-                root.replaced.push(effective);
-                root.effective = Some(swap);
-                Ok(())
-            }
-        }
-    }
-    fn scoped_bindings(source: &KiwiRecord, groups: &[Group]) -> Vec<Binding> {
-        let defaults = component(
-            &source.records(kiwi_records::NodeChange::COMPONENT_PROP_DEFS),
-        );
-        groups
-            .iter()
-            .fold(
-                defaults,
-                |bindings, group| assign(
-                    bindings,
-                    &group.assignments.iter().collect::<Vec<_>>(),
-                    Some(group.rank),
-                ),
-            )
-    }
-    fn expand_base(
-        index: &SourceIndex,
-        owner: &LayerOwner,
-        root: &Root,
-        rank: u32,
-        state: &mut State,
-    ) -> NifResult<(Subtree, Vec<Occurrence>)> {
-        let component_id = root.effective.unwrap();
-        if index.sources.contains_key(&component_id) {
-            let layers = {
-                let mut rustq_updated = root_layers(owner, &root.groups);
-                rustq_updated
-                    .extend(
-                        root
-                            .descendant
-                            .iter()
-                            .map(|layer| cross_boundary(layer, &root.replaced)),
-                    );
-                rustq_updated
-            };
-            let base = expand(index, component_id, &[], layers, rank + 1, state)?;
-            let children = base.children;
-            Ok((
-                Subtree {
-                    base: Some(Occurrence {
-                        children: vec![],
-                        ..base
-                    }),
-                    dangling: false,
-                },
-                children,
-            ))
-        } else {
-            state
-                .diagnostics
-                .push(Diagnostic {
-                    kind: DiagnosticKind::MissingComponent,
-                    owner: owner.id,
-                    component: Some(component_id),
-                    path: vec![],
-                    reason: None,
-                });
-            Ok((
-                Subtree {
-                    base: None,
-                    dangling: true,
-                },
-                vec![],
-            ))
-        }
-    }
-    fn root_layers(owner: &LayerOwner, groups: &[Group]) -> Vec<Layer> {
-        groups
-            .iter()
-            .filter_map(|item| match item {
-                group if !group.assignments.is_empty() => Some(group),
-                _ => None,
-            })
-            .map(|group| Layer {
-                owner: LayerOwner {
-                    id: owner.id,
-                    rank: group.rank,
-                },
-                declared_path: vec![],
-                path: vec![],
-                swap: None,
-                boundary: None,
-                assignments: group.assignments.clone(),
-            })
-            .collect()
-    }
-    fn cross_boundary(layer: &Layer, replaced: &[GuidKey]) -> Layer {
-        if replaced.is_empty() {
-            layer.clone()
-        } else {
-            let boundary = Boundary {
-                replaced: replaced.to_vec(),
-                path: layer.path.clone(),
-            };
-            Layer {
-                boundary: Some(boundary),
-                ..layer.clone()
-            }
-        }
-    }
-    fn expand_children_of(
-        index: &SourceIndex,
-        id: GuidKey,
-        bindings: &[Binding],
-        descendant: &[Layer],
-        rank: u32,
-        state: &mut State,
-    ) -> NifResult<(Subtree, Vec<Occurrence>)> {
-        let mut routed = route_to_children(index, id, descendant, state);
-        let mut children = vec![];
-        for child_id in children_of(index, id) {
-            let layers = routed.remove(child_id).unwrap_or_default();
-            children.push(expand(index, *child_id, bindings, layers, rank + 1, state)?);
-        }
-        Ok((
-            Subtree {
-                base: None,
-                dangling: false,
-            },
-            children,
+        let guid = guid?;
+        Some((
+            guid.uint(kiwi_records::Guid::SESSION_ID)?,
+            guid.uint(kiwi_records::Guid::LOCAL_ID)?,
         ))
-    }
-    fn route_to_children(
-        index: &SourceIndex,
-        id: GuidKey,
-        layers: &[Layer],
-        state: &mut State,
-    ) -> HashMap<GuidKey, Vec<Layer>> {
-        {
-            let mut routed: HashMap<GuidKey, Vec<Layer>> = HashMap::new();
-            for layer in layers {
-                routed = {
-                    let found = find_static_segment(index, id, layer.path[0]);
-                    match found.top {
-                        Some(top) => {
-                            let routed_layer = routed_layer(index, top, layer);
-                            {
-                                let mut rustq_updated = routed;
-                                let rustq_key = top;
-                                let rustq_value = match rustq_updated.remove(&rustq_key) {
-                                    Some(found) => {
-                                        let mut rustq_updated = found;
-                                        rustq_updated.push(routed_layer.clone());
-                                        rustq_updated
-                                    }
-                                    None => vec![routed_layer.clone()],
-                                };
-                                rustq_updated.insert(rustq_key, rustq_value);
-                                rustq_updated
-                            }
-                        }
-                        None => {
-                            unresolved_structural(index, layer, found.count, state);
-                            routed
-                        }
-                    }
-                };
-            }
-            routed
-        }
-    }
-    fn routed_layer(index: &SourceIndex, top: GuidKey, layer: &Layer) -> Layer {
-        if source(index, top).is_some_and(|record| matches(record, layer.path[0])) {
-            descend(layer)
-        } else {
-            layer.clone()
-        }
-    }
-    fn unresolved_structural(
-        index: &SourceIndex,
-        layer: &Layer,
-        count: usize,
-        state: &mut State,
-    ) {
-        if count != 0 || !stale_layer(index, layer) {
-            state
-                .pending
-                .entry(layer.owner.id)
-                .or_default()
-                .push(Pending {
-                    path: layer.declared_path.clone(),
-                    reason: reason(count),
-                });
-        }
-    }
-    fn stale_layer(index: &SourceIndex, layer: &Layer) -> bool {
-        match &layer.boundary {
-            Some(boundary) => {
-                boundary
-                    .replaced
-                    .iter()
-                    .copied()
-                    .any(|component| resolves_in_source_component(
-                        index,
-                        component,
-                        &boundary.path,
-                    ))
-            }
-            None => false,
-        }
-    }
-    fn report_owner(state: &mut State, id: GuidKey, main_component_id: Option<GuidKey>) {
-        for pending in state.pending.remove(&id).unwrap_or_default() {
-            state
-                .diagnostics
-                .push(Diagnostic {
-                    kind: DiagnosticKind::UnresolvedAssignment,
-                    owner: id,
-                    component: main_component_id,
-                    path: pending.path,
-                    reason: Some(pending.reason),
-                });
-        }
-    }
-    fn create_occurrence(
-        index: &SourceIndex,
-        id: GuidKey,
-        raw: &KiwiRecord,
-        source: &KiwiRecord,
-        root: &Root,
-        base: Option<&Occurrence>,
-        children: Vec<Occurrence>,
-    ) -> Occurrence {
-        let original = symbol_id(raw);
-        let occurrence = new_occurrence(
-            id,
-            effective_properties(index, source, base, original, root),
-            children,
-        );
-        let occurrence = Occurrence {
-            source_component_id: original,
-            source_component_override_key: component_keys(index, original)
-                .get(1)
-                .copied(),
-            override_key: override_key(source),
-            ..occurrence
-        };
-        let occurrence = match base {
-            Some(base) => {
-                let inherited = Occurrence {
-                    main_component_id: base.main_component_id.or(Some(base.source_id)),
-                    main_component_override_key: base
-                        .main_component_override_key
-                        .or(base.override_key),
-                    property_claims: base.property_claims.clone(),
-                    has_own_name: node_type(index, base.source_id)
-                        == Some(kiwi_records::NodeType::INSTANCE) && base.has_own_name,
-                    ..occurrence
-                };
-                rename_swapped(inherited, base, &root.replaced)
-            }
-            None => occurrence,
-        };
-        let name = default_instance_name(index, &occurrence);
-        Occurrence {
-            default_instance_name: name,
-            ..occurrence
-        }
-    }
-    fn new_occurrence(
-        id: GuidKey,
-        properties: KiwiRecord,
-        children: Vec<Occurrence>,
-    ) -> Occurrence {
-        Occurrence {
-            source_id: id,
-            override_key: None,
-            main_component_id: None,
-            main_component_override_key: None,
-            source_component_id: None,
-            source_component_override_key: None,
-            derived_size: None,
-            slot_content_id: None,
-            default_instance_name: None,
-            properties,
-            children,
-            property_claims: vec![],
-            binding_claims: vec![],
-            layout_scale: 1.0,
-            has_own_name: false,
-            bound_fields: HashMap::new(),
-            replaced_components: vec![],
-            overridden: HashSet::new(),
-        }
-    }
-    fn effective_properties(
-        index: &SourceIndex,
-        source: &KiwiRecord,
-        base: Option<&Occurrence>,
-        original: Option<GuidKey>,
-        root: &Root,
-    ) -> KiwiRecord {
-        let placed = if base.is_some() && original != root.effective
-            && source.enum_value(kiwi_records::NodeChange::TYPE)
-                == Some(kiwi_records::NodeType::INSTANCE)
-        {
-            source
-                .drop(
-                    &[
-                        kiwi_records::NodeChange::FILL_PAINTS,
-                        kiwi_records::NodeChange::STYLE_ID_FOR_FILL,
-                    ],
-                )
-        } else {
-            source.clone()
-        };
-        let base_properties = match base {
-            Some(base) => base.properties.clone(),
-            None => KiwiRecord::new(kiwi_record_definitions::NODE_CHANGE),
-        };
-        let properties = put_effective_symbol(
-            base_properties.drop(component_identity()).merge(&placed),
-            root.effective,
-            source,
-        );
-        let properties = match merge_variable_consumption(&base_properties, source) {
-            Some(consumption) => {
-                properties
-                    .put_record(
-                        kiwi_records::NodeChange::PARAMETER_CONSUMPTION_MAP,
-                        consumption,
-                    )
-            }
-            None => properties,
-        };
-        put_assignments(index, properties, source, &root.groups)
-    }
-    fn put_effective_symbol(
-        properties: KiwiRecord,
-        effective: Option<GuidKey>,
-        source: &KiwiRecord,
-    ) -> KiwiRecord {
-        match (effective, source.record(kiwi_records::NodeChange::SYMBOL_DATA)) {
-            (Some(effective), Some(symbol_data)) => {
-                properties
-                    .put_record(
-                        kiwi_records::NodeChange::SYMBOL_DATA,
-                        symbol_data
-                            .put_record(
-                                kiwi_records::SymbolData::SYMBOL_ID,
-                                guid_record(effective),
-                            ),
-                    )
-            }
-            _ => properties,
-        }
-    }
-    fn guid_record(guid: GuidKey) -> KiwiRecord {
-        let (session_id, local_id) = guid;
-        KiwiRecord::new(kiwi_record_definitions::GUID)
-            .put_uint(kiwi_records::Guid::SESSION_ID, session_id)
-            .put_uint(kiwi_records::Guid::LOCAL_ID, local_id)
-    }
-    fn put_assignments(
-        index: &SourceIndex,
-        properties: KiwiRecord,
-        source: &KiwiRecord,
-        groups: &[Group],
-    ) -> KiwiRecord {
-        if source.enum_value(kiwi_records::NodeChange::TYPE)
-            == Some(kiwi_records::NodeType::INSTANCE)
-        {
-            let assignments = groups
-                .iter()
-                .flat_map(|group| Vec::from_iter(
-                    group
-                        .assignments
-                        .iter()
-                        .filter_map(|item| match item {
-                            assignment if !missing_slot_content(index, assignment) => {
-                                Some(assignment)
-                            }
-                            _ => None,
-                        })
-                        .cloned(),
-                ))
-                .collect::<Vec<KiwiRecord>>();
-            properties
-                .put_records(
-                    kiwi_records::NodeChange::COMPONENT_PROP_ASSIGNMENTS,
-                    assignments,
-                )
-        } else {
-            properties
-        }
-    }
-    fn missing_slot_content(index: &SourceIndex, assignment: &KiwiRecord) -> bool {
-        assignment
-            .record(kiwi_records::ComponentPropAssignment::VAR_VALUE)
-            .and_then(|variable| variable.record(kiwi_records::VariableData::VALUE))
-            .and_then(slot_content)
-            .is_some_and(|content| !index.sources.contains_key(&content))
-    }
-    fn rename_swapped(
-        occurrence: Occurrence,
-        base: &Occurrence,
-        replaced: &[GuidKey],
-    ) -> Occurrence {
-        if replaced.is_empty() || occurrence.has_own_name {
-            occurrence
-        } else {
-            let name = match &base.default_instance_name {
-                Some(name) => Some(name.clone()),
-                None => {
-                    base.properties
-                        .str(kiwi_records::NodeChange::NAME)
-                        .map(|name| name.to_string())
-                }
-            };
-            let properties = match name {
-                Some(name) => {
-                    occurrence.properties.put_str(kiwi_records::NodeChange::NAME, &name)
-                }
-                None => occurrence.properties.delete(kiwi_records::NodeChange::NAME),
-            };
-            Occurrence {
-                properties,
-                ..occurrence
-            }
-        }
-    }
-    fn default_instance_name(
-        index: &SourceIndex,
-        occurrence: &Occurrence,
-    ) -> Option<String> {
-        let parent = source(index, occurrence.source_id)
-            .and_then(parent_id)
-            .and_then(|parent| source(index, parent));
-        match parent {
-            Some(
-                set,
-            ) if node_type(index, occurrence.source_id)
-                != Some(kiwi_records::NodeType::INSTANCE)
-                && set.bool(kiwi_records::NodeChange::IS_STATE_GROUP) == Some(true) => {
-                set.str(kiwi_records::NodeChange::NAME).map(|name| name.to_string())
-            }
-            _ => {
-                occurrence
-                    .properties
-                    .str(kiwi_records::NodeChange::NAME)
-                    .map(|name| name.to_string())
-            }
-        }
-    }
-    fn finish_occurrence(
-        index: &SourceIndex,
-        mut occurrence: Occurrence,
-        subtree: &Subtree,
-        source: &KiwiRecord,
-        claims: Vec<Claim>,
-        rank: u32,
-        state: &mut State,
-    ) -> NifResult<Occurrence> {
-        let mut tables = HashMap::new();
-        for claim in claims {
-            if let Some(target_path) = resolve_claim_target(
-                index,
-                &occurrence,
-                &claim.path,
-                state,
-                &mut tables,
-            ) {
-                apply_property_claim(&mut occurrence, rank, &target_path, &claim);
-            }
-        }
-        let scaled = apply_layout_scale(occurrence, source)?;
-        let placed = put_instance_size(
-            apply_placed_constraints(scaled, subtree.base.as_ref(), source),
-            source,
-        );
-        if subtree.dangling {
-            Ok(placed)
-        } else {
-            Ok(apply_derived_bounds(index, placed, source, state))
-        }
-    }
-    fn put_instance_size(occurrence: Occurrence, source: &KiwiRecord) -> Occurrence {
-        match source.record(kiwi_records::NodeChange::SIZE) {
-            Some(
-                size,
-            ) if source.enum_value(kiwi_records::NodeChange::TYPE)
-                == Some(kiwi_records::NodeType::INSTANCE) => {
-                Occurrence {
-                    properties: occurrence
-                        .properties
-                        .put_record(kiwi_records::NodeChange::SIZE, size.clone()),
-                    derived_size: Some(size.clone()),
-                    ..occurrence
-                }
-            }
-            _ => occurrence,
-        }
-    }
-    fn apply_property_claim(
-        owner: &mut Occurrence,
-        owner_rank: u32,
-        target_path: &[usize],
-        claim: &Claim,
-    ) {
-        let retained = retained(&claim.props, get_at(owner, target_path), owner_rank);
-        if !retained.is_empty() {
-            apply_claim(at_mut(owner, target_path), &retained);
-            owner
-                .property_claims
-                .push(PropertyClaim {
-                    declared_by: owner.source_id,
-                    path: claim.path.clone(),
-                    properties: retained,
-                });
-        }
-    }
-    fn resolve_claim_target(
-        index: &SourceIndex,
-        owner: &Occurrence,
-        path: &[GuidKey],
-        state: &mut State,
-        tables: &mut SegmentTables,
-    ) -> Option<Vec<usize>> {
-        match resolve_path(owner, path, tables) {
-            Ok(target_path) => Some(target_path),
-            Err((_segment, 0)) => {
-                if !removed_target(index, owner, path) {
-                    state.diagnostics.push(unresolved_property(owner, path, 0));
-                }
-                None
-            }
-            Err((_segment, count)) => {
-                state.diagnostics.push(unresolved_property(owner, path, count));
-                None
-            }
-        }
-    }
-    fn unresolved_property(
-        owner: &Occurrence,
-        path: &[GuidKey],
-        count: usize,
-    ) -> Diagnostic {
-        Diagnostic {
-            kind: DiagnosticKind::UnresolvedProperty,
-            owner: owner.source_id,
-            component: owner.main_component_id,
-            path: path.to_vec(),
-            reason: Some(reason(count)),
-        }
-    }
-    fn removed_target(
-        index: &SourceIndex,
-        owner: &Occurrence,
-        path: &[GuidKey],
-    ) -> bool {
-        removed_from(index, owner, path, 0)
-    }
-    fn removed_from(
-        index: &SourceIndex,
-        current: &Occurrence,
-        path: &[GuidKey],
-        position: usize,
-    ) -> bool {
-        let rest = path.iter().copied().skip(position).collect::<Vec<GuidKey>>();
-        match rest.as_slice() {
-            [segment, _later @ ..] => {
-                if current
-                    .replaced_components
-                    .iter()
-                    .copied()
-                    .any(|component| resolves_in_source_component(
-                        index,
-                        component,
-                        &rest,
-                    ))
-                {
-                    true
-                } else if position == 0 && root_guid(current, *segment) {
-                    removed_from(index, current, path, position + 1)
-                } else {
-                    match find_segment(current, *segment) {
-                        Ok(indexes) => {
-                            removed_from(
-                                index,
-                                get_at(current, &indexes),
-                                path,
-                                position + 1,
-                            )
-                        }
-                        Err(_count) => false,
-                    }
-                }
-            }
-            [] => false,
-        }
-    }
-    fn apply_derived_bounds(
-        index: &SourceIndex,
-        mut owner: Occurrence,
-        source: &KiwiRecord,
-        state: &mut State,
-    ) -> Occurrence {
-        let mut tables = HashMap::new();
-        for entry in source.records(kiwi_records::NodeChange::DERIVED_SYMBOL_DATA) {
-            let path = override_path(entry);
-            if !path.is_empty() {
-                match resolve_claim_target(index, &owner, &path, state, &mut tables) {
-                    Some(target_path) if !target_path.is_empty() => {
-                        apply_derived_entry(at_mut(&mut owner, &target_path), entry);
-                    }
-                    _ => {}
-                };
-            }
-        }
-        owner
-    }
-    fn reason(count: usize) -> TargetReason {
-        if count == 0 {
-            TargetReason::MissingTarget
-        } else {
-            TargetReason::AmbiguousTarget
-        }
-    }
-    fn node_type(index: &SourceIndex, id: GuidKey) -> Option<u32> {
-        source(index, id)
-            .and_then(|record| record.enum_value(kiwi_records::NodeChange::TYPE))
-    }
-    #[derive(Clone, Debug)]
-    pub struct Collection {
-        pub default_mode: GuidKey,
-        pub modes: Vec<GuidKey>,
-    }
-    #[derive(Clone, Debug)]
-    pub struct Color {
-        pub r: f64,
-        pub g: f64,
-        pub b: f64,
-        pub a: f64,
-    }
-    #[derive(Clone, Debug)]
-    pub enum ColorOperand {
-        Literal(VariableValue),
-        Alias(GuidKey),
-        Other,
-    }
-    #[derive(Clone, Debug)]
-    pub struct Composed {
-        pub color: ColorOperand,
-        pub opacity: ColorOperand,
-    }
-    #[derive(Clone, Debug)]
-    pub enum Formula {
-        Literal(VariableValue),
-        Alias(GuidKey),
-        Operation(Operation),
-    }
-    pub type Modes = HashMap<GuidKey, GuidKey>;
-    #[derive(Clone, Debug)]
-    pub struct Operation {
-        pub operator: u32,
-        pub operands: Vec<Formula>,
-    }
-    #[derive(Clone, Debug)]
-    pub enum Stored {
-        Literal(VariableValue),
-        Alias(GuidKey),
-        Formula(Operation),
-        ComposeColor(Composed),
-        Unsupported,
-    }
-    #[derive(Clone, Debug)]
-    pub struct UnsupportedExpression {
-        pub variable: GuidKey,
-        pub mode: GuidKey,
-    }
-    #[derive(Clone, Debug)]
-    pub struct Variable {
-        pub id: GuidKey,
-        pub r#type: VariableType,
-        pub collection: GuidKey,
-        pub values: BTreeMap<GuidKey, Stored>,
-    }
-    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-    pub enum VariableType {
-        Float,
-        Boolean,
-        String,
-        Color,
-    }
-    #[derive(Clone, Debug)]
-    pub enum VariableValue {
-        Float(f64),
-        Boolean(bool),
-        String(String),
-        Color(Color),
-    }
-    #[derive(Clone, Debug)]
-    pub struct Variables {
-        pub collections: HashMap<GuidKey, Collection>,
-        pub variables: HashMap<GuidKey, Variable>,
-        pub keys: HashMap<String, HashMap<String, GuidKey>>,
-        pub diagnostics: Vec<UnsupportedExpression>,
-    }
-    fn new_variables(records: &Sources) -> Variables {
-        let collections = records
-            .iter()
-            .map(|(key, value)| (*key, value))
-            .filter_map(|item| match item {
-                (
-                    id,
-                    record,
-                ) if record.enum_value(kiwi_records::NodeChange::TYPE)
-                    == Some(kiwi_records::NodeType::VARIABLE_SET) => Some((id, record)),
-                _ => None,
-            })
-            .map(|(id, record)| (collection(record), (id, record)))
-            .filter_map(|item| match item {
-                (Some(collection), (id, record)) => Some((collection, id, record)),
-                _ => None,
-            })
-            .map(|(collection, id, _)| (id, collection))
-            .collect::<HashMap<GuidKey, Collection>>();
-        let vars = Variables {
-            collections,
-            variables: HashMap::new(),
-            keys: asset_keys(records),
-            diagnostics: vec![],
-        };
-        {
-            let mut rustq_updated = records
-                .iter()
-                .map(|(key, value)| (*key, value))
-                .filter_map(|item| match item {
-                    (
-                        id,
-                        record,
-                    ) if record.enum_value(kiwi_records::NodeChange::TYPE)
-                        == Some(kiwi_records::NodeType::VARIABLE) => Some((id, record)),
-                    _ => None,
-                })
-                .map(|(id, _)| id)
-                .collect::<Vec<_>>();
-            rustq_updated.sort();
-            rustq_updated
-        }
-            .into_iter()
-            .fold(vars, |vars, id| put_variable(vars, &records[&id]))
-    }
-    fn asset_keys(records: &Sources) -> HashMap<String, HashMap<String, GuidKey>> {
-        records
-            .iter()
-            .map(|(key, value)| (*key, value))
-            .map(|(id, record)| (
-                record.str(kiwi_records::NodeChange::KEY),
-                (id, record),
-            ))
-            .filter_map(|item| match item {
-                (Some(key), (id, record)) => Some((key, id, record)),
-                _ => None,
-            })
-            .map(|(key, id, record)| (id, record, key))
-            .fold(
-                HashMap::new(),
-                |keys, (id, record, key)| {
-                    let version = record
-                        .str(kiwi_records::NodeChange::VERSION)
-                        .unwrap_or("")
-                        .to_string();
-                    {
-                        let mut rustq_updated = keys;
-                        let rustq_key = key.to_string();
-                        let rustq_value = match rustq_updated.remove(&rustq_key) {
-                            Some(versions) => {
-                                let mut rustq_updated = versions;
-                                rustq_updated.insert(version, id);
-                                rustq_updated
-                            }
-                            None => HashMap::from([(version, id)]),
-                        };
-                        rustq_updated.insert(rustq_key, rustq_value);
-                        rustq_updated
-                    }
-                },
-            )
-    }
-    fn reference(vars: &Variables, reference: &KiwiRecord) -> Option<GuidKey> {
-        match guid_key(reference.record(kiwi_records::VariableId::GUID)) {
-            Some(id) => Some(id),
-            None => {
-                reference
-                    .record(kiwi_records::VariableId::ASSET_REF)
-                    .and_then(|asset| asset_reference(vars, asset))
-            }
-        }
-    }
-    fn asset_reference(vars: &Variables, asset: &KiwiRecord) -> Option<GuidKey> {
-        match asset.str(kiwi_records::AssetRef::KEY) {
-            Some(key) => {
-                match vars.keys.get(key) {
-                    Some(versions) => {
-                        match asset.str(kiwi_records::AssetRef::VERSION) {
-                            Some(version) if !version.is_empty() => {
-                                versions.get(version).cloned()
-                            }
-                            _ => {
-                                match (versions.get("").cloned(), versions.len() as i64) {
-                                    (Some(id), _count) => Some(id),
-                                    (None, 1) => versions.values().cloned().next(),
-                                    _ => None,
-                                }
-                            }
-                        }
-                    }
-                    _ => None,
-                }
-            }
-            _ => None,
-        }
-    }
-    fn collection(record: &KiwiRecord) -> Option<Collection> {
-        let modes = record
-            .records(kiwi_records::NodeChange::VARIABLE_SET_MODES)
-            .into_iter()
-            .map(|mode| (guid_key(mode.record(kiwi_records::VariableSetMode::ID)), mode))
-            .filter_map(|item| match item {
-                (Some(id), mode) => Some((id, mode)),
-                _ => None,
-            })
-            .map(|(id, _)| id)
-            .collect::<Vec<GuidKey>>();
-        match modes.as_slice() {
-            [default, _rest @ ..] => {
-                Some(Collection {
-                    default_mode: *default,
-                    modes,
-                })
-            }
-            [] => None,
-        }
-    }
-    fn variable_type(record: &KiwiRecord) -> Option<VariableType> {
-        match record.enum_value(kiwi_records::NodeChange::VARIABLE_RESOLVED_TYPE) {
-            Some(kiwi_records::VariableResolvedDataType::FLOAT) => {
-                Some(VariableType::Float)
-            }
-            Some(kiwi_records::VariableResolvedDataType::BOOLEAN) => {
-                Some(VariableType::Boolean)
-            }
-            Some(kiwi_records::VariableResolvedDataType::STRING) => {
-                Some(VariableType::String)
-            }
-            Some(kiwi_records::VariableResolvedDataType::COLOR) => {
-                Some(VariableType::Color)
-            }
-            _ => None,
-        }
-    }
-    fn put_variable(vars: Variables, record: &KiwiRecord) -> Variables {
-        let collection = record
-            .record(kiwi_records::NodeChange::VARIABLE_SET_ID)
-            .and_then(|set| reference(&vars, set))
-            .or_else(|| parent_id(record));
-        match record_id(record) {
-            Some(id) => {
-                match variable_type(record) {
-                    Some(r#type) => {
-                        match collection {
-                            Some(collection) => {
-                                match vars.collections.get(&collection) {
-                                    Some(found) => {
-                                        let (values, diagnostics) = mode_values(
-                                            &vars,
-                                            record,
-                                            id,
-                                            &found.modes,
-                                        );
-                                        let vars = Variables {
-                                            diagnostics: {
-                                                let mut rustq_updated = vars.diagnostics;
-                                                rustq_updated.extend(diagnostics);
-                                                rustq_updated
-                                            },
-                                            ..vars
-                                        };
-                                        if values.is_empty() {
-                                            vars
-                                        } else {
-                                            let variable = Variable {
-                                                id,
-                                                r#type,
-                                                collection,
-                                                values,
-                                            };
-                                            Variables {
-                                                variables: {
-                                                    let mut rustq_updated = vars.variables;
-                                                    rustq_updated.insert(id, variable);
-                                                    rustq_updated
-                                                },
-                                                ..vars
-                                            }
-                                        }
-                                    }
-                                    _ => vars,
-                                }
-                            }
-                            _ => vars,
-                        }
-                    }
-                    _ => vars,
-                }
-            }
-            _ => vars,
-        }
-    }
-    fn mode_values(
-        vars: &Variables,
-        record: &KiwiRecord,
-        id: GuidKey,
-        modes: &[GuidKey],
-    ) -> (BTreeMap<GuidKey, Stored>, Vec<UnsupportedExpression>) {
-        let entries = match record.record(kiwi_records::NodeChange::VARIABLE_DATA_VALUES)
-        {
-            Some(data_values) => {
-                data_values.records(kiwi_records::VariableDataValues::ENTRIES)
-            }
-            None => vec![],
-        };
-        let stored = entries
-            .into_iter()
-            .map(|entry| (
-                guid_key(entry.record(kiwi_records::VariableDataValuesEntry::MODE_ID)),
-                entry,
-            ))
-            .filter_map(|item| match item {
-                (Some(mode), entry) if modes.contains(&mode) => Some((mode, entry)),
-                _ => None,
-            })
-            .map(|(mode, entry)| (
-                mode,
-                stored_value(
-                    vars,
-                    entry.record(kiwi_records::VariableDataValuesEntry::VARIABLE_DATA),
-                    0,
-                ),
-            ))
-            .collect::<Vec<(GuidKey, Stored)>>();
-        let diagnostics = stored
-            .iter()
-            .map(|(element1, element2)| (*element1, element2))
-            .filter_map(|item| match item {
-                (mode, Stored::Unsupported) => Some(mode),
-                _ => None,
-            })
-            .map(|mode| UnsupportedExpression {
-                variable: id,
-                mode,
-            })
-            .collect::<Vec<UnsupportedExpression>>();
-        (stored.into_iter().collect(), diagnostics)
-    }
-    fn stored_value(vars: &Variables, data: Option<&KiwiRecord>, depth: u32) -> Stored {
-        match data {
-            Some(data) if depth <= 64 => {
-                let value = data.record(kiwi_records::VariableData::VALUE);
-                let data_type = data
-                    .enum_value(kiwi_records::VariableData::DATA_TYPE)
-                    .or_else(|| {
-                        data.enum_value(kiwi_records::VariableData::RESOLVED_DATA_TYPE)
-                    });
-                match (data_type, value) {
-                    (Some(kiwi_records::VariableDataType::ALIAS), Some(value)) => {
-                        alias_value(vars, value)
-                    }
-                    (Some(kiwi_records::VariableDataType::EXPRESSION), _value) => {
-                        expression(vars, data, depth)
-                    }
-                    (Some(data_type), Some(value)) => {
-                        match literal(data_type, value) {
-                            Some(literal) => Stored::Literal(literal),
-                            None => Stored::Unsupported,
-                        }
-                    }
-                    _ => Stored::Unsupported,
-                }
-            }
-            _ => Stored::Unsupported,
-        }
-    }
-    fn literal(data_type: u32, value: &KiwiRecord) -> Option<VariableValue> {
-        match (
-            data_type,
-            value.record(kiwi_records::VariableAnyValue::COLOR_VALUE),
-            value.bool(kiwi_records::VariableAnyValue::BOOL_VALUE),
-            value.str(kiwi_records::VariableAnyValue::TEXT_VALUE),
-            value.float(kiwi_records::VariableAnyValue::FLOAT_VALUE),
-        ) {
-            (
-                kiwi_records::VariableDataType::COLOR,
-                Some(color),
-                _flag,
-                _text,
-                _number,
-            ) => Some(VariableValue::Color(literal_color(color))),
-            (
-                kiwi_records::VariableDataType::BOOLEAN,
-                _color,
-                Some(flag),
-                _text,
-                _number,
-            ) => Some(VariableValue::Boolean(flag)),
-            (
-                kiwi_records::VariableDataType::STRING,
-                _color,
-                _flag,
-                Some(text),
-                _number,
-            ) => Some(VariableValue::String(text.to_string())),
-            (
-                kiwi_records::VariableDataType::FLOAT,
-                _color,
-                _flag,
-                _text,
-                Some(number),
-            ) => Some(VariableValue::Float(number as f64)),
-            _ => None,
-        }
-    }
-    fn literal_color(color: &KiwiRecord) -> Color {
-        Color {
-            r: color.float(kiwi_records::Color::R).unwrap_or(0.0) as f64,
-            g: color.float(kiwi_records::Color::G).unwrap_or(0.0) as f64,
-            b: color.float(kiwi_records::Color::B).unwrap_or(0.0) as f64,
-            a: color.float(kiwi_records::Color::A).unwrap_or(1.0) as f64,
-        }
-    }
-    fn alias_value(vars: &Variables, value: &KiwiRecord) -> Stored {
-        match value
-            .record(kiwi_records::VariableAnyValue::ALIAS)
-            .and_then(|variable| reference(vars, variable))
-        {
-            Some(id) => Stored::Alias(id),
-            None => Stored::Unsupported,
-        }
-    }
-    fn expression(vars: &Variables, data: &KiwiRecord, depth: u32) -> Stored {
-        match data
-            .record(kiwi_records::VariableData::VALUE)
-            .and_then(|value| {
-                value.record(kiwi_records::VariableAnyValue::EXPRESSION_VALUE)
-            })
-        {
-            Some(expression) => {
-                let arguments = expression
-                    .records(kiwi_records::Expression::EXPRESSION_ARGUMENTS);
-                match expression
-                    .enum_value(kiwi_records::Expression::EXPRESSION_FUNCTION)
-                {
-                    Some(kiwi_records::ExpressionFunction::COMPOSE_COLOR) => {
-                        compose_color(vars, &arguments, depth)
-                    }
-                    Some(function) => formula(vars, function, &arguments, depth),
-                    None => Stored::Unsupported,
-                }
-            }
-            None => Stored::Unsupported,
-        }
-    }
-    fn compose_color(vars: &Variables, arguments: &[&KiwiRecord], depth: u32) -> Stored {
-        match arguments {
-            [color, opacity] => {
-                match (
-                    color_operand(stored_value(vars, Some(color), depth + 1)),
-                    color_operand(stored_value(vars, Some(opacity), depth + 1)),
-                ) {
-                    (Some(color), Some(opacity)) => {
-                        Stored::ComposeColor(Composed { color, opacity })
-                    }
-                    _ => Stored::Unsupported,
-                }
-            }
-            _ => Stored::Unsupported,
-        }
-    }
-    fn color_operand(stored: Stored) -> Option<ColorOperand> {
-        match stored {
-            Stored::Literal(literal) => Some(ColorOperand::Literal(literal)),
-            Stored::Alias(id) => Some(ColorOperand::Alias(id)),
-            Stored::ComposeColor(_composed) => Some(ColorOperand::Other),
-            _ => None,
-        }
-    }
-    fn formula(
-        vars: &Variables,
-        function: u32,
-        arguments: &[&KiwiRecord],
-        depth: u32,
-    ) -> Stored {
-        if [
-            kiwi_records::ExpressionFunction::ADDITION,
-            kiwi_records::ExpressionFunction::SUBTRACTION,
-            kiwi_records::ExpressionFunction::MULTIPLY,
-            kiwi_records::ExpressionFunction::DIVIDE,
-            kiwi_records::ExpressionFunction::NEGATE,
-            kiwi_records::ExpressionFunction::EQUALS,
-            kiwi_records::ExpressionFunction::NOT_EQUAL,
-            kiwi_records::ExpressionFunction::LESS_THAN,
-            kiwi_records::ExpressionFunction::LESS_THAN_OR_EQUAL,
-            kiwi_records::ExpressionFunction::GREATER_THAN,
-            kiwi_records::ExpressionFunction::GREATER_THAN_OR_EQUAL,
-            kiwi_records::ExpressionFunction::AND,
-            kiwi_records::ExpressionFunction::OR,
-            kiwi_records::ExpressionFunction::NOT,
-            kiwi_records::ExpressionFunction::STRINGIFY,
-            kiwi_records::ExpressionFunction::IS_TRUTHY,
-            kiwi_records::ExpressionFunction::TERNARY,
-        ]
-            .contains(&function)
-        {
-            match formula_operands(vars, arguments, depth) {
-                Some(operands) => {
-                    Stored::Formula(Operation {
-                        operator: function,
-                        operands,
-                    })
-                }
-                None => Stored::Unsupported,
-            }
-        } else {
-            Stored::Unsupported
-        }
-    }
-    fn formula_operands(
-        vars: &Variables,
-        arguments: &[&KiwiRecord],
-        depth: u32,
-    ) -> Option<Vec<Formula>> {
-        arguments
-            .iter()
-            .map(|argument| formula_operand(
-                stored_value(vars, Some(argument), depth + 1),
-            ))
-            .collect::<Option<Vec<Formula>>>()
-    }
-    fn formula_operand(stored: Stored) -> Option<Formula> {
-        match stored {
-            Stored::Literal(literal) => Some(Formula::Literal(literal)),
-            Stored::Alias(id) => Some(Formula::Alias(id)),
-            Stored::Formula(operation) => Some(Formula::Operation(operation)),
-            _ => None,
-        }
-    }
-    fn resolve_variable(
-        vars: &Variables,
-        id: GuidKey,
-        modes: &Modes,
-    ) -> Option<VariableValue> {
-        vars.variables
-            .get(&id)
-            .and_then(|variable| resolve_chain(
-                vars,
-                variable,
-                modes,
-                &HashSet::new(),
-                0,
-            ))
-    }
-    fn resolve_chain(
-        vars: &Variables,
-        variable: &Variable,
-        modes: &Modes,
-        visiting: &HashSet<GuidKey>,
-        depth: u32,
-    ) -> Option<VariableValue> {
-        if depth >= 64 {
-            None
-        } else {
-            let visited = {
-                let mut rustq_updated = visiting.clone();
-                rustq_updated.insert(variable.id);
-                rustq_updated
-            };
-            match value_in_mode(vars, variable, modes) {
-                Some(Stored::Alias(next)) => {
-                    if visiting.contains(next) {
-                        None
-                    } else {
-                        vars.variables
-                            .get(next)
-                            .and_then(|target| resolve_chain(
-                                vars,
-                                target,
-                                modes,
-                                &visited,
-                                depth + 1,
-                            ))
-                            .and_then(|value| drawable(value, variable.r#type))
-                    }
-                }
-                Some(stored) => {
-                    evaluate(vars, stored, modes, &visited)
-                        .and_then(|value| drawable(value, variable.r#type))
-                }
-                None => None,
-            }
-        }
-    }
-    fn value_in_mode<'a>(
-        vars: &Variables,
-        variable: &'a Variable,
-        modes: &Modes,
-    ) -> Option<&'a Stored> {
-        match vars.collections.get(&variable.collection) {
-            Some(collection) => {
-                let mode = modes
-                    .get(&variable.collection)
-                    .copied()
-                    .unwrap_or(collection.default_mode);
-                variable
-                    .values
-                    .get(&mode)
-                    .or_else(|| variable.values.get(&collection.default_mode))
-                    .or_else(|| variable.values.values().next())
-            }
-            _ => None,
-        }
-    }
-    fn evaluate(
-        vars: &Variables,
-        stored: &Stored,
-        modes: &Modes,
-        visiting: &HashSet<GuidKey>,
-    ) -> Option<VariableValue> {
-        match stored {
-            Stored::Literal(literal) => Some(literal.clone()),
-            Stored::Formula(operation) => {
-                evaluate_formula(
-                    vars,
-                    &Formula::Operation(operation.clone()),
-                    modes,
-                    visiting,
-                )
-            }
-            Stored::ComposeColor(composed) => {
-                match evaluate_operand(vars, &composed.color, modes, visiting) {
-                    Some(VariableValue::Color(color)) => {
-                        match evaluate_operand(
-                            vars,
-                            &composed.opacity,
-                            modes,
-                            visiting,
-                        ) {
-                            Some(VariableValue::Float(opacity)) => {
-                                Some(
-                                    VariableValue::Color(Color {
-                                        a: (opacity / 100.0).clamp(0.0, 1.0),
-                                        ..color
-                                    }),
-                                )
-                            }
-                            _ => None,
-                        }
-                    }
-                    _ => None,
-                }
-            }
-            _ => None,
-        }
-    }
-    fn evaluate_operand(
-        vars: &Variables,
-        operand: &ColorOperand,
-        modes: &Modes,
-        visiting: &HashSet<GuidKey>,
-    ) -> Option<VariableValue> {
-        match operand {
-            ColorOperand::Literal(literal) => Some(literal.clone()),
-            ColorOperand::Alias(id) => resolve_reference(vars, *id, modes, visiting),
-            ColorOperand::Other => None,
-        }
-    }
-    fn resolve_reference(
-        vars: &Variables,
-        id: GuidKey,
-        modes: &Modes,
-        visiting: &HashSet<GuidKey>,
-    ) -> Option<VariableValue> {
-        if visiting.contains(&id) {
-            None
-        } else {
-            vars.variables
-                .get(&id)
-                .and_then(|variable| resolve_chain(
-                    vars,
-                    variable,
-                    modes,
-                    visiting,
-                    visiting.len() as u32,
-                ))
-        }
-    }
-    fn drawable(value: VariableValue, r#type: VariableType) -> Option<VariableValue> {
-        if value_type(&value) == r#type { Some(value) } else { None }
-    }
-    fn value_type(value: &VariableValue) -> VariableType {
-        match value {
-            VariableValue::Float(_value) => VariableType::Float,
-            VariableValue::Boolean(_value) => VariableType::Boolean,
-            VariableValue::String(_value) => VariableType::String,
-            VariableValue::Color(_value) => VariableType::Color,
-        }
-    }
-    fn evaluate_formula(
-        vars: &Variables,
-        formula: &Formula,
-        modes: &Modes,
-        visiting: &HashSet<GuidKey>,
-    ) -> Option<VariableValue> {
-        match formula {
-            Formula::Literal(literal) => finite(literal.clone()),
-            Formula::Alias(id) => {
-                resolve_reference(vars, *id, modes, visiting).and_then(finite)
-            }
-            Formula::Operation(operation) => {
-                evaluated_operands(vars, &operation.operands, modes, visiting)
-                    .and_then(|operands| apply_operator(operation.operator, operands))
-                    .and_then(finite)
-            }
-        }
-    }
-    fn evaluated_operands(
-        vars: &Variables,
-        operands: &[Formula],
-        modes: &Modes,
-        visiting: &HashSet<GuidKey>,
-    ) -> Option<Vec<VariableValue>> {
-        operands
-            .iter()
-            .map(|operand| evaluate_formula(vars, operand, modes, visiting))
-            .collect::<Option<Vec<VariableValue>>>()
-    }
-    fn finite(value: VariableValue) -> Option<VariableValue> {
-        match value {
-            VariableValue::Float(number) if !number.is_finite() => None,
-            _ => Some(value),
-        }
-    }
-    fn apply_operator(
-        operator: u32,
-        operands: Vec<VariableValue>,
-    ) -> Option<VariableValue> {
-        match operands.as_slice() {
-            [operand] => unary(operator, operand),
-            [left, right] => binary(operator, left, right),
-            [condition, then, otherwise] => ternary(operator, condition, then, otherwise),
-            _ => None,
-        }
-    }
-    fn unary(operator: u32, operand: &VariableValue) -> Option<VariableValue> {
-        match (operator, operand) {
-            (kiwi_records::ExpressionFunction::NEGATE, VariableValue::Float(number)) => {
-                Some(VariableValue::Float(-number))
-            }
-            (kiwi_records::ExpressionFunction::NOT, VariableValue::Boolean(flag)) => {
-                Some(VariableValue::Boolean(!flag))
-            }
-            (kiwi_records::ExpressionFunction::STRINGIFY, _operand) => {
-                text(operand).map(|text| VariableValue::String(text))
-            }
-            (kiwi_records::ExpressionFunction::IS_TRUTHY, _operand) => {
-                truthy(operand).map(|truthy| VariableValue::Boolean(truthy))
-            }
-            _ => None,
-        }
-    }
-    fn binary(
-        operator: u32,
-        left: &VariableValue,
-        right: &VariableValue,
-    ) -> Option<VariableValue> {
-        match (operator, left, right) {
-            (
-                kiwi_records::ExpressionFunction::ADDITION,
-                VariableValue::Float(a),
-                VariableValue::Float(b),
-            ) => Some(VariableValue::Float(a + b)),
-            (kiwi_records::ExpressionFunction::ADDITION, _left, _right) => {
-                concatenated(left, right)
-            }
-            (
-                kiwi_records::ExpressionFunction::SUBTRACTION,
-                VariableValue::Float(a),
-                VariableValue::Float(b),
-            ) => Some(VariableValue::Float(a - b)),
-            (
-                kiwi_records::ExpressionFunction::MULTIPLY,
-                VariableValue::Float(a),
-                VariableValue::Float(b),
-            ) => Some(VariableValue::Float(a * b)),
-            (
-                kiwi_records::ExpressionFunction::DIVIDE,
-                VariableValue::Float(_a),
-                VariableValue::Float(b),
-            ) if *b == 0.0 => None,
-            (
-                kiwi_records::ExpressionFunction::DIVIDE,
-                VariableValue::Float(a),
-                VariableValue::Float(b),
-            ) => Some(VariableValue::Float(a / b)),
-            (kiwi_records::ExpressionFunction::EQUALS, _left, _right) => {
-                equal(left, right).map(|same| VariableValue::Boolean(same))
-            }
-            (kiwi_records::ExpressionFunction::NOT_EQUAL, _left, _right) => {
-                equal(left, right).map(|same| VariableValue::Boolean(!same))
-            }
-            (
-                kiwi_records::ExpressionFunction::LESS_THAN,
-                VariableValue::Float(a),
-                VariableValue::Float(b),
-            ) => Some(VariableValue::Boolean(a < b)),
-            (
-                kiwi_records::ExpressionFunction::LESS_THAN_OR_EQUAL,
-                VariableValue::Float(a),
-                VariableValue::Float(b),
-            ) => Some(VariableValue::Boolean(a <= b)),
-            (
-                kiwi_records::ExpressionFunction::GREATER_THAN,
-                VariableValue::Float(a),
-                VariableValue::Float(b),
-            ) => Some(VariableValue::Boolean(a > b)),
-            (
-                kiwi_records::ExpressionFunction::GREATER_THAN_OR_EQUAL,
-                VariableValue::Float(a),
-                VariableValue::Float(b),
-            ) => Some(VariableValue::Boolean(a >= b)),
-            (
-                kiwi_records::ExpressionFunction::AND,
-                VariableValue::Boolean(a),
-                VariableValue::Boolean(b),
-            ) => Some(VariableValue::Boolean(*a && *b)),
-            (
-                kiwi_records::ExpressionFunction::OR,
-                VariableValue::Boolean(a),
-                VariableValue::Boolean(b),
-            ) => Some(VariableValue::Boolean(*a || *b)),
-            _ => None,
-        }
-    }
-    fn ternary(
-        operator: u32,
-        condition: &VariableValue,
-        then: &VariableValue,
-        otherwise: &VariableValue,
-    ) -> Option<VariableValue> {
-        match (operator, condition) {
-            (
-                kiwi_records::ExpressionFunction::TERNARY,
-                VariableValue::Boolean(chosen),
-            ) if value_type(then) == value_type(otherwise) => {
-                if *chosen { Some(then.clone()) } else { Some(otherwise.clone()) }
-            }
-            _ => None,
-        }
-    }
-    fn equal(left: &VariableValue, right: &VariableValue) -> Option<bool> {
-        match (left, right) {
-            (VariableValue::Float(a), VariableValue::Float(b)) => Some(a == b),
-            (VariableValue::Boolean(a), VariableValue::Boolean(b)) => Some(a == b),
-            (VariableValue::String(a), VariableValue::String(b)) => Some(a == b),
-            _ => None,
-        }
-    }
-    fn concatenated(a: &VariableValue, b: &VariableValue) -> Option<VariableValue> {
-        match (
-            text(a),
-            text(b),
-            value_type(a) == VariableType::String
-                || value_type(b) == VariableType::String,
-        ) {
-            (Some(a), Some(b), true) => {
-                Some(VariableValue::String(format!("{}{}", a, b)))
-            }
-            _ => None,
-        }
-    }
-    fn text(value: &VariableValue) -> Option<String> {
-        match value {
-            VariableValue::String(text) => Some(text.clone()),
-            VariableValue::Boolean(flag) => Some(format!("{}", flag)),
-            VariableValue::Float(number) => Some(number_text(*number)),
-            VariableValue::Color(_color) => None,
-        }
-    }
-    fn number_text(input: f64) -> String {
-        let value = input as f32 as f64;
-        if value.abs() < 0.000001 {
-            "0".to_string()
-        } else if value == value.trunc() {
-            (value.trunc().clamp(-2147483648.0, 2147483647.0) as i64).to_string()
-        } else {
-            two_decimals(value)
-        }
-    }
-    fn two_decimals(value: f64) -> String {
-        let scaled = value.abs() * 100.0;
-        let floor = scaled.floor();
-        let cents = if scaled - floor == 0.5 {
-            floor as i64 + floor as i64 % 2
-        } else {
-            scaled.round() as i64
-        };
-        let sign = if value < 0.0 { "-" } else { "" };
-        format!("{sign}{}.{:02}", cents / 100, cents % 100)
-    }
-    fn truthy(value: &VariableValue) -> Option<bool> {
-        match value {
-            VariableValue::Boolean(flag) => Some(*flag),
-            VariableValue::Float(number) => Some(*number != 0.0),
-            VariableValue::String(text) => {
-                let word = text.trim().to_lowercase();
-                Some(
-                    !text.is_empty() && !["false", "no", "off"].contains(&word.as_str()),
-                )
-            }
-            VariableValue::Color(_color) => None,
-        }
-    }
-    #[derive(Clone, Debug, PartialEq, Eq, Hash)]
-    pub enum BoundTarget {
-        Field(u32),
-        FillPaint(usize),
-        StrokePaint(usize),
-    }
-    #[derive(Clone, Debug)]
-    pub struct Linear {
-        pub multiplier: f64,
-        pub reference: Option<KiwiRecord>,
-    }
-    #[derive(Clone, Debug)]
-    pub struct VariableBinding {
-        pub target: BoundTarget,
-        pub variable: Option<GuidKey>,
-        pub multiplier: f64,
-    }
-    fn bindable(field: u32) -> bool {
-        field == kiwi_records::VariableField::VISIBLE
-            || field == kiwi_records::VariableField::TEXT_DATA
-            || numeric_target(field).is_some()
-    }
-    fn field_target(field: u32) -> BoundTarget {
-        BoundTarget::Field(field)
-    }
-    fn paint_target(field: u32, index: usize) -> BoundTarget {
-        if field == kiwi_records::NodeChange::FILL_PAINTS {
-            BoundTarget::FillPaint(index)
-        } else {
-            BoundTarget::StrokePaint(index)
-        }
-    }
-    fn bound(record: &KiwiRecord, vars: &Variables) -> Vec<VariableBinding> {
-        bind_paints(
-            bind_paints(
-                consumption_entries(record)
-                    .into_iter()
-                    .fold(vec![], |bindings, entry| bind_entry(bindings, &entry, vars)),
-                record,
-                kiwi_records::NodeChange::FILL_PAINTS,
-                vars,
-            ),
-            record,
-            kiwi_records::NodeChange::STROKE_PAINTS,
-            vars,
-        )
-    }
-    fn bind_entry(
-        bindings: Vec<VariableBinding>,
-        entry: &KiwiRecord,
-        vars: &Variables,
-    ) -> Vec<VariableBinding> {
-        match entry.enum_value(kiwi_records::VariableDataMapEntry::VARIABLE_FIELD) {
-            Some(field) if bindable(field) => {
-                let data = entry
-                    .record(kiwi_records::VariableDataMapEntry::VARIABLE_DATA);
-                match data.and_then(|data| linear(data, 0)) {
-                    Some(Linear { multiplier, reference: Some(variable) }) => {
-                        put_binding(
-                            bindings,
-                            field_target(field),
-                            reference(vars, &variable),
-                            multiplier,
-                        )
-                    }
-                    _ => {
-                        let data_type = data
-                            .and_then(|data| {
-                                data.enum_value(kiwi_records::VariableData::DATA_TYPE)
-                            });
-                        if data_type != Some(kiwi_records::VariableDataType::ALIAS)
-                            && data_type
-                                != Some(kiwi_records::VariableDataType::EXPRESSION)
-                        {
-                            bindings
-                                .into_iter()
-                                .filter(|binding| !(binding.target == field_target(field)))
-                                .collect::<Vec<VariableBinding>>()
-                        } else {
-                            bindings
-                        }
-                    }
-                }
-            }
-            _ => bindings,
-        }
-    }
-    fn put_binding(
-        bindings: Vec<VariableBinding>,
-        target: BoundTarget,
-        variable: Option<GuidKey>,
-        multiplier: f64,
-    ) -> Vec<VariableBinding> {
-        let binding = VariableBinding {
-            target,
-            variable,
-            multiplier,
-        };
-        match bindings.iter().position(|existing| existing.target == binding.target) {
-            Some(index) => {
-                let rustq_item = binding;
-                {
-                    let mut rustq_updated = bindings;
-                    if let Some(rustq_slot) = rustq_updated.get_mut(index) {
-                        *rustq_slot = rustq_item;
-                    }
-                    rustq_updated
-                }
-            }
-            None => {
-                let mut rustq_updated = bindings;
-                rustq_updated.push(binding);
-                rustq_updated
-            }
-        }
-    }
-    fn linear(data: &KiwiRecord, depth: u32) -> Option<Linear> {
-        match data.record(kiwi_records::VariableData::VALUE) {
-            Some(value) if depth <= 64 => {
-                match (
-                    value.record(kiwi_records::VariableAnyValue::ALIAS),
-                    value.float(kiwi_records::VariableAnyValue::FLOAT_VALUE),
-                    value.record(kiwi_records::VariableAnyValue::EXPRESSION_VALUE),
-                ) {
-                    (Some(reference), _number, _expression) => {
-                        Some(Linear {
-                            multiplier: 1.0,
-                            reference: Some(reference.clone()),
-                        })
-                    }
-                    (None, Some(number), _expression) => {
-                        Some(Linear {
-                            multiplier: number as f64,
-                            reference: None,
-                        })
-                    }
-                    (None, None, Some(expression)) => {
-                        linear_expression(expression, depth)
-                    }
-                    _ => None,
-                }
-            }
-            _ => None,
-        }
-    }
-    fn linear_expression(expression: &KiwiRecord, depth: u32) -> Option<Linear> {
-        let arguments = expression
-            .records(kiwi_records::Expression::EXPRESSION_ARGUMENTS);
-        match (
-            expression.enum_value(kiwi_records::Expression::EXPRESSION_FUNCTION),
-            arguments.as_slice(),
-        ) {
-            (Some(kiwi_records::ExpressionFunction::STRINGIFY), [argument]) => {
-                argument_alias(argument)
-            }
-            (Some(kiwi_records::ExpressionFunction::IS_TRUTHY), [argument]) => {
-                argument_alias(argument)
-            }
-            (Some(kiwi_records::ExpressionFunction::MULTIPLY), [_first, _rest @ ..]) => {
-                linear_product(arguments.as_slice(), depth)
-            }
-            _ => None,
-        }
-    }
-    fn argument_alias(argument: &KiwiRecord) -> Option<Linear> {
-        argument
-            .record(kiwi_records::VariableData::VALUE)
-            .and_then(|value| value.record(kiwi_records::VariableAnyValue::ALIAS))
-            .map(|reference| Linear {
-                multiplier: 1.0,
-                reference: Some(reference.clone()),
-            })
-    }
-    fn linear_product(factors: &[&KiwiRecord], depth: u32) -> Option<Linear> {
-        factors
-            .iter()
-            .try_fold(
-                Linear {
-                    multiplier: 1.0,
-                    reference: None,
-                },
-                |product, factor| match linear(factor, depth + 1) {
-                    Some(Linear { multiplier: term, reference: None }) => {
-                        Some(Linear {
-                            multiplier: product.multiplier * term,
-                            reference: product.reference.clone(),
-                        })
-                    }
-                    Some(
-                        Linear { multiplier: term, reference: Some(reference) },
-                    ) if product.reference.is_none() => {
-                        Some(Linear {
-                            multiplier: product.multiplier * term,
-                            reference: Some(reference),
-                        })
-                    }
-                    _ => None,
-                },
-            )
-    }
-    fn bind_paints(
-        bindings: Vec<VariableBinding>,
-        record: &KiwiRecord,
-        field: u32,
-        vars: &Variables,
-    ) -> Vec<VariableBinding> {
-        record
-            .records(field)
-            .into_iter()
-            .enumerate()
-            .map(|(index, item)| (item, index))
-            .fold(
-                bindings,
-                |bindings, (paint, index)| {
-                    let reference = paint
-                        .record(kiwi_records::Paint::COLOR_VAR)
-                        .and_then(|color| {
-                            color.record(kiwi_records::VariableData::VALUE)
-                        })
-                        .and_then(|value| {
-                            value.record(kiwi_records::VariableAnyValue::ALIAS)
-                        })
-                        .and_then(|variable| reference(vars, variable));
-                    match reference {
-                        Some(id) => {
-                            put_binding(
-                                bindings,
-                                paint_target(field, index),
-                                Some(id),
-                                1.0,
-                            )
-                        }
-                        None => bindings,
-                    }
-                },
-            )
-    }
-    fn apply_bindings(
-        record: KiwiRecord,
-        occurrence: &Occurrence,
-        modes: &Modes,
-        vars: &Variables,
-    ) -> KiwiRecord {
-        bound(&record, vars)
-            .into_iter()
-            .fold(
-                record,
-                |record, binding| match binding
-                    .variable
-                    .and_then(|id| resolve_variable(vars, id, modes))
-                {
-                    Some(value) => apply_binding(record, &binding, &value, occurrence),
-                    None => record,
-                },
-            )
-    }
-    fn apply_binding(
-        record: KiwiRecord,
-        binding: &VariableBinding,
-        value: &VariableValue,
-        occurrence: &Occurrence,
-    ) -> KiwiRecord {
-        match (&binding.target, value) {
-            (BoundTarget::FillPaint(index), VariableValue::Color(color)) => {
-                apply_paint(record, kiwi_records::NodeChange::FILL_PAINTS, *index, color)
-            }
-            (BoundTarget::StrokePaint(index), VariableValue::Color(color)) => {
-                apply_paint(
-                    record,
-                    kiwi_records::NodeChange::STROKE_PAINTS,
-                    *index,
-                    color,
-                )
-            }
-            (BoundTarget::Field(kiwi_records::VariableField::TEXT_DATA), _value) => {
-                match text(value) {
-                    Some(
-                        text,
-                    ) if record.enum_value(kiwi_records::NodeChange::TYPE)
-                        == Some(kiwi_records::NodeType::TEXT) => put_text(record, &text),
-                    _ => record,
-                }
-            }
-            (BoundTarget::Field(kiwi_records::VariableField::VISIBLE), _value) => {
-                match truthy(value) {
-                    Some(
-                        visible,
-                    ) if !occurrence
-                        .overridden
-                        .contains(&kiwi_records::NodeChange::VISIBLE) => {
-                        record.put_bool(kiwi_records::NodeChange::VISIBLE, visible)
-                    }
-                    _ => record,
-                }
-            }
-            (BoundTarget::Field(field), VariableValue::Float(number)) => {
-                apply_number(record, *field, *number, binding.multiplier, occurrence)
-            }
-            _ => record,
-        }
-    }
-    fn apply_paint(
-        record: KiwiRecord,
-        field: u32,
-        index: usize,
-        color: &Color,
-    ) -> KiwiRecord {
-        let paints = record.records(field).into_iter().cloned().collect::<Vec<_>>();
-        if index < paints.len() {
-            let paint = paints[index]
-                .put_record(kiwi_records::Paint::COLOR, color_record(color))
-                .put_float(kiwi_records::Paint::OPACITY, color.a as f32);
-            record
-                .put_records(
-                    field,
-                    {
-                        let rustq_item = paint;
-                        {
-                            let mut rustq_updated = paints.clone();
-                            if let Some(rustq_slot) = rustq_updated.get_mut(index) {
-                                *rustq_slot = rustq_item;
-                            }
-                            rustq_updated
-                        }
-                    },
-                )
-        } else {
-            record
-        }
-    }
-    fn color_record(color: &Color) -> KiwiRecord {
-        KiwiRecord::new(kiwi_record_definitions::COLOR)
-            .put_float(kiwi_records::Color::R, color.r as f32)
-            .put_float(kiwi_records::Color::G, color.g as f32)
-            .put_float(kiwi_records::Color::B, color.b as f32)
-            .put_float(kiwi_records::Color::A, 1.0)
-    }
-    fn apply_number(
-        record: KiwiRecord,
-        field: u32,
-        value: f64,
-        multiplier: f64,
-        occurrence: &Occurrence,
-    ) -> KiwiRecord {
-        let placed = value * multiplier * occurrence.layout_scale;
-        match (field, numeric_target(field)) {
-            (kiwi_records::VariableField::OPACITY, _target) => {
-                record
-                    .put_float(
-                        kiwi_records::NodeChange::OPACITY,
-                        (value * 0.01).clamp(0.0, 1.0) as f32,
-                    )
-            }
-            (kiwi_records::VariableField::WIDTH, _target) => {
-                put_length(record, kiwi_records::Vector::X, placed, occurrence)
-            }
-            (kiwi_records::VariableField::HEIGHT, _target) => {
-                put_length(record, kiwi_records::Vector::Y, placed, occurrence)
-            }
-            (kiwi_records::VariableField::X_POSITION, _target) => {
-                put_position(record, kiwi_records::Matrix::M02, placed)
-            }
-            (kiwi_records::VariableField::Y_POSITION, _target) => {
-                put_position(record, kiwi_records::Matrix::M12, placed)
-            }
-            (
-                _field,
-                Some(target),
-            ) if target == kiwi_records::NodeChange::LETTER_SPACING
-                || target == kiwi_records::NodeChange::LINE_HEIGHT => {
-                record
-                    .put_record(
-                        target,
-                        KiwiRecord::new(kiwi_record_definitions::NUMBER)
-                            .put_float(kiwi_records::Number::VALUE, placed as f32)
-                            .put_enum(
-                                kiwi_records::Number::UNITS,
-                                kiwi_records::NumberUnits::PIXELS,
-                                kiwi_record_definitions::NUMBER_UNITS,
-                            ),
-                    )
-            }
-            (_field, Some(target)) => record.put_float(target, placed as f32),
-            _ => record,
-        }
-    }
-    fn put_text(record: KiwiRecord, text: &str) -> KiwiRecord {
-        let text_data = match record.record(kiwi_records::NodeChange::TEXT_DATA) {
-            Some(text_data) => text_data.clone(),
-            None => KiwiRecord::new(kiwi_record_definitions::TEXT_DATA),
-        };
-        if text_data.str(kiwi_records::TextData::CHARACTERS) == Some(text) {
-            record
-        } else {
-            record
-                .put_record(
-                    kiwi_records::NodeChange::TEXT_DATA,
-                    text_data.put_str(kiwi_records::TextData::CHARACTERS, text),
-                )
-                .delete(kiwi_records::NodeChange::DERIVED_TEXT_DATA)
-        }
-    }
-    fn put_length(
-        record: KiwiRecord,
-        axis: u32,
-        value: f64,
-        occurrence: &Occurrence,
-    ) -> KiwiRecord {
-        match record.record(kiwi_records::NodeChange::SIZE) {
-            Some(
-                size,
-            ) if occurrence.derived_size.is_none()
-                && !occurrence.overridden.contains(&kiwi_records::NodeChange::SIZE) => {
-                record
-                    .put_record(
-                        kiwi_records::NodeChange::SIZE,
-                        size.put_float(axis, value as f32),
-                    )
-            }
-            _ => record,
-        }
-    }
-    fn put_position(record: KiwiRecord, axis: u32, value: f64) -> KiwiRecord {
-        match record.record(kiwi_records::NodeChange::TRANSFORM) {
-            Some(
-                transform,
-            ) if transform.float(kiwi_records::Matrix::M01) == Some(0.0)
-                && transform.float(kiwi_records::Matrix::M10) == Some(0.0) => {
-                record
-                    .put_record(
-                        kiwi_records::NodeChange::TRANSFORM,
-                        transform.put_float(axis, value as f32),
-                    )
-            }
-            _ => record,
-        }
-    }
-    fn numeric_target(field: u32) -> Option<u32> {
-        match field {
-            kiwi_records::VariableField::CORNER_RADIUS => {
-                Some(kiwi_records::NodeChange::CORNER_RADIUS)
-            }
-            kiwi_records::VariableField::RECTANGLE_TOP_LEFT_CORNER_RADIUS => {
-                Some(kiwi_records::NodeChange::RECTANGLE_TOP_LEFT_CORNER_RADIUS)
-            }
-            kiwi_records::VariableField::RECTANGLE_TOP_RIGHT_CORNER_RADIUS => {
-                Some(kiwi_records::NodeChange::RECTANGLE_TOP_RIGHT_CORNER_RADIUS)
-            }
-            kiwi_records::VariableField::RECTANGLE_BOTTOM_LEFT_CORNER_RADIUS => {
-                Some(kiwi_records::NodeChange::RECTANGLE_BOTTOM_LEFT_CORNER_RADIUS)
-            }
-            kiwi_records::VariableField::RECTANGLE_BOTTOM_RIGHT_CORNER_RADIUS => {
-                Some(kiwi_records::NodeChange::RECTANGLE_BOTTOM_RIGHT_CORNER_RADIUS)
-            }
-            kiwi_records::VariableField::STROKE_WEIGHT => {
-                Some(kiwi_records::NodeChange::STROKE_WEIGHT)
-            }
-            kiwi_records::VariableField::BORDER_TOP_WEIGHT => {
-                Some(kiwi_records::NodeChange::BORDER_TOP_WEIGHT)
-            }
-            kiwi_records::VariableField::BORDER_BOTTOM_WEIGHT => {
-                Some(kiwi_records::NodeChange::BORDER_BOTTOM_WEIGHT)
-            }
-            kiwi_records::VariableField::BORDER_LEFT_WEIGHT => {
-                Some(kiwi_records::NodeChange::BORDER_LEFT_WEIGHT)
-            }
-            kiwi_records::VariableField::BORDER_RIGHT_WEIGHT => {
-                Some(kiwi_records::NodeChange::BORDER_RIGHT_WEIGHT)
-            }
-            kiwi_records::VariableField::STACK_SPACING => {
-                Some(kiwi_records::NodeChange::STACK_SPACING)
-            }
-            kiwi_records::VariableField::STACK_PADDING_LEFT => {
-                Some(kiwi_records::NodeChange::STACK_HORIZONTAL_PADDING)
-            }
-            kiwi_records::VariableField::STACK_PADDING_TOP => {
-                Some(kiwi_records::NodeChange::STACK_VERTICAL_PADDING)
-            }
-            kiwi_records::VariableField::STACK_PADDING_RIGHT => {
-                Some(kiwi_records::NodeChange::STACK_PADDING_RIGHT)
-            }
-            kiwi_records::VariableField::STACK_PADDING_BOTTOM => {
-                Some(kiwi_records::NodeChange::STACK_PADDING_BOTTOM)
-            }
-            kiwi_records::VariableField::STACK_COUNTER_SPACING => {
-                Some(kiwi_records::NodeChange::STACK_COUNTER_SPACING)
-            }
-            kiwi_records::VariableField::FONT_SIZE => {
-                Some(kiwi_records::NodeChange::FONT_SIZE)
-            }
-            kiwi_records::VariableField::OPACITY => {
-                Some(kiwi_records::NodeChange::OPACITY)
-            }
-            kiwi_records::VariableField::WIDTH => Some(kiwi_records::NodeChange::SIZE),
-            kiwi_records::VariableField::HEIGHT => Some(kiwi_records::NodeChange::SIZE),
-            kiwi_records::VariableField::X_POSITION => {
-                Some(kiwi_records::NodeChange::TRANSFORM)
-            }
-            kiwi_records::VariableField::Y_POSITION => {
-                Some(kiwi_records::NodeChange::TRANSFORM)
-            }
-            kiwi_records::VariableField::LETTER_SPACING => {
-                Some(kiwi_records::NodeChange::LETTER_SPACING)
-            }
-            kiwi_records::VariableField::LINE_HEIGHT => {
-                Some(kiwi_records::NodeChange::LINE_HEIGHT)
-            }
-            _ => None,
-        }
-    }
-    #[derive(Clone, Debug, PartialEq, Eq, Hash)]
-    pub struct CloneGuid {
-        pub root: GuidKey,
-        pub path: Vec<GuidKey>,
-    }
-    #[derive(Clone, Debug)]
-    pub struct Graph {
-        pub nodes: Vec<GraphNode>,
-        pub positions: HashMap<GraphGuid, usize>,
-        pub roots: Vec<GuidKey>,
-        pub unresolved: Vec<Unresolved>,
-    }
-    #[derive(Clone, Debug, PartialEq, Eq, Hash)]
-    pub enum GraphGuid {
-        Source(GuidKey),
-        Clone(CloneGuid),
-    }
-    #[derive(Clone, Debug)]
-    pub struct GraphNode {
-        pub guid: GraphGuid,
-        pub parent: Option<GraphGuid>,
-        pub record: KiwiRecord,
-        pub provenance: Option<Provenance>,
-        pub children: Vec<usize>,
-    }
-    #[derive(Clone, Debug)]
-    pub struct Placement {
-        pub guid: GraphGuid,
-        pub parent: Option<usize>,
-        pub owner: Option<GraphGuid>,
-    }
-    #[derive(Clone, Debug)]
-    pub struct Provenance {
-        pub clone: bool,
-        pub source_guid: GuidKey,
-        pub instance_guid: Option<GraphGuid>,
-        pub component_guid: Option<GuidKey>,
-        pub applied: Vec<PropertyClaim>,
-        pub bindings: Vec<BindingClaim>,
-    }
-    #[derive(Clone, Debug)]
-    pub enum Unresolved {
-        Variable(UnsupportedExpression),
-        Occurrence(Diagnostic),
-    }
-    fn build_graph(index: &SourceIndex, vars: Option<&Variables>) -> NifResult<Graph> {
-        let unresolved = match vars {
-            Some(vars) => {
-                vars.diagnostics.iter().cloned().map(Unresolved::Variable).collect()
-            }
-            None => vec![],
-        };
-        let mut graph = Graph {
-            nodes: vec![],
-            positions: HashMap::new(),
-            roots: vec![],
-            unresolved,
-        };
-        for id in root_ids(index) {
-            put_root(index, &mut graph, id, vars)?;
-        }
-        Ok(graph)
-    }
-    fn root_ids(index: &SourceIndex) -> Vec<GuidKey> {
-        let roots = index
-            .sources
-            .iter()
-            .map(|(key, value)| (*key, value))
-            .filter_map(|item| match item {
-                (
-                    id,
-                    record,
-                ) if parent_id(record)
-                    .is_none_or(|parent| !index.sources.contains_key(&parent)) => {
-                    Some((id, record))
-                }
-                _ => None,
-            })
-            .map(|(id, _)| id)
-            .collect::<Vec<GuidKey>>();
-        {
-            let mut rustq_updated = roots;
-            rustq_updated.sort();
-            rustq_updated
-        }
-    }
-    fn put_root(
-        index: &SourceIndex,
-        graph: &mut Graph,
-        id: GuidKey,
-        vars: Option<&Variables>,
-    ) -> NifResult<()> {
-        graph.roots.push(id);
-        match source(index, id) {
-            Some(
-                record,
-            ) if record.enum_value(kiwi_records::NodeChange::TYPE)
-                == Some(kiwi_records::NodeType::DOCUMENT) => {
-                let position = put_node(
-                    graph,
-                    GraphGuid::Source(id),
-                    None,
-                    record.clone(),
-                    None,
-                );
-                let modes = explicit_modes(record, vars);
-                for page in children_of(index, id) {
-                    put_interpreted(index, graph, *page, Some(position), &modes, vars)?;
-                }
-                Ok(())
-            }
-            _ => put_interpreted(index, graph, id, None, &HashMap::new(), vars),
-        }
-    }
-    fn put_interpreted(
-        index: &SourceIndex,
-        graph: &mut Graph,
-        id: GuidKey,
-        parent: Option<usize>,
-        modes: &Modes,
-        vars: Option<&Variables>,
-    ) -> NifResult<()> {
-        let (occurrence, diagnostics) = interpret(index, id)?;
-        graph
-            .unresolved
-            .extend(
-                diagnostics
-                    .into_iter()
-                    .map(Unresolved::Occurrence)
-                    .collect::<Vec<Unresolved>>(),
-            );
-        let placement = Placement {
-            guid: GraphGuid::Source(id),
-            parent,
-            owner: None,
-        };
-        put_occurrence(graph, occurrence, placement, modes, vars);
-        Ok(())
-    }
-    fn put_occurrence(
-        graph: &mut Graph,
-        occurrence: Occurrence,
-        placement: Placement,
-        modes: &Modes,
-        vars: Option<&Variables>,
-    ) {
-        let modes = {
-            let mut rustq_updated = modes.clone();
-            rustq_updated.extend(explicit_modes(&occurrence.properties, vars));
-            rustq_updated
-        };
-        let record = match vars {
-            Some(vars) => {
-                apply_bindings(occurrence.properties.clone(), &occurrence, &modes, vars)
-            }
-            None => occurrence.properties.clone(),
-        };
-        let provenance = provenance(&occurrence, &placement.guid, &placement.owner);
-        let position = put_node(
-            graph,
-            placement.guid.clone(),
-            placement.parent,
-            record,
-            provenance,
-        );
-        let owner = if instance(&occurrence) {
-            Some(placement.guid.clone())
-        } else {
-            placement.owner.clone()
-        };
-        let instance = instance(&occurrence);
-        for child in occurrence.children {
-            let guid = child_guid(&placement.guid, instance, child.source_id);
-            let child_placement = Placement {
-                guid,
-                parent: Some(position),
-                owner: owner.clone(),
-            };
-            put_occurrence(graph, child, child_placement, &modes, vars);
-        }
-    }
-    fn explicit_modes(record: &KiwiRecord, vars: Option<&Variables>) -> Modes {
-        match (vars, record.record(kiwi_records::NodeChange::VARIABLE_MODE_BY_SET_MAP)) {
-            (Some(vars), Some(set_map)) => {
-                set_map
-                    .records(kiwi_records::VariableModeBySetMap::ENTRIES)
-                    .into_iter()
-                    .map(|entry| (
-                        entry
-                            .record(
-                                kiwi_records::VariableModeBySetMapEntry::VARIABLE_SET_ID,
-                            ),
-                        entry,
-                    ))
-                    .filter_map(|item| match item {
-                        (Some(set), entry) => Some((set, entry)),
-                        _ => None,
-                    })
-                    .map(|(set, entry)| (reference(vars, set), (set, entry)))
-                    .filter_map(|item| match item {
-                        (Some(collection), (set, entry)) => {
-                            Some((collection, set, entry))
-                        }
-                        _ => None,
-                    })
-                    .map(|(collection, set, entry)| (
-                        guid_key(
-                            entry
-                                .record(
-                                    kiwi_records::VariableModeBySetMapEntry::VARIABLE_MODE_ID,
-                                ),
-                        ),
-                        (collection, set, entry),
-                    ))
-                    .filter_map(|item| match item {
-                        (Some(mode), (collection, set, entry)) => {
-                            Some((mode, collection, set, entry))
-                        }
-                        _ => None,
-                    })
-                    .map(|(mode, collection, _, _)| (collection, mode))
-                    .collect()
-            }
-            _ => HashMap::new(),
-        }
-    }
-    fn child_guid(guid: &GraphGuid, instance: bool, child: GuidKey) -> GraphGuid {
-        match guid {
-            GraphGuid::Clone(clone) => {
-                GraphGuid::Clone(CloneGuid {
-                    root: clone.root,
-                    path: clone
-                        .path
-                        .iter()
-                        .copied()
-                        .chain(vec![child])
-                        .collect::<Vec<GuidKey>>(),
-                })
-            }
-            GraphGuid::Source(id) if instance => {
-                GraphGuid::Clone(CloneGuid {
-                    root: *id,
-                    path: vec![child],
-                })
-            }
-            _ => GraphGuid::Source(child),
-        }
-    }
-    fn put_node(
-        graph: &mut Graph,
-        guid: GraphGuid,
-        parent: Option<usize>,
-        record: KiwiRecord,
-        provenance: Option<Provenance>,
-    ) -> usize {
-        let position = graph.nodes.len();
-        let parent_guid = parent.map(|parent| graph.nodes[parent].guid.clone());
-        if let Some(parent) = parent {
-            graph.nodes[parent].children.push(position);
-        }
-        graph.positions.insert(guid.clone(), position);
-        graph
-            .nodes
-            .push(GraphNode {
-                guid,
-                parent: parent_guid,
-                record,
-                provenance,
-                children: vec![],
-            });
-        position
-    }
-    fn provenance(
-        occurrence: &Occurrence,
-        guid: &GraphGuid,
-        owner: &Option<GraphGuid>,
-    ) -> Option<Provenance> {
-        let clone = match guid {
-            GraphGuid::Clone(_clone) => true,
-            _ => false,
-        };
-        if clone || instance(occurrence) || !occurrence.property_claims.is_empty()
-            || !occurrence.binding_claims.is_empty()
-        {
-            Some(Provenance {
-                clone,
-                source_guid: occurrence.source_id,
-                instance_guid: owner.clone(),
-                component_guid: occurrence.main_component_id,
-                applied: occurrence.property_claims.clone(),
-                bindings: occurrence.binding_claims.clone(),
-            })
-        } else {
-            None
-        }
-    }
-    /// Interprets `root` from the records of `message` and encodes the occurrence tree and
-    /// diagnostics as plain maps, for comparison with Elixir's interpreter.
-    pub fn encode_interpretation<'a>(
-        env: Env<'a>,
-        message: &KiwiRecord,
-        root: GuidKey,
-    ) -> NifResult<Term<'a>> {
-        let index = source_index(message, true)?;
-        let (occurrence, diagnostics) = interpret(&index, root)?;
-        let diagnostics = diagnostics
-            .iter()
-            .map(|diagnostic| encode_diagnostic(env, diagnostic))
-            .collect::<Vec<_>>();
-        Ok((encode_occurrence(env, &occurrence)?, diagnostics).encode(env))
-    }
-    fn encode_occurrence<'a>(
-        env: Env<'a>,
-        occurrence: &Occurrence,
-    ) -> NifResult<Term<'a>> {
-        let children = occurrence
-            .children
-            .iter()
-            .map(|child| encode_occurrence(env, child))
-            .collect::<NifResult<Vec<_>>>()?;
-        let property_claims = occurrence
-            .property_claims
-            .iter()
-            .map(|claim| {
-                Ok(
-                    map(
-                        env,
-                        &[
-                            ("declared_by", claim.declared_by.encode(env)),
-                            ("path", claim.path.encode(env)),
-                            ("properties", kiwi_encode_record(env, &claim.properties)?),
-                        ],
-                    ),
-                )
-            })
-            .collect::<NifResult<Vec<_>>>()?;
-        let binding_claims = occurrence
-            .binding_claims
-            .iter()
-            .map(|claim| {
-                map(
-                    env,
-                    &[
-                        ("definition_id", claim.definition_id.encode(env)),
-                        ("field", atom(env, bound_field_name(&claim.field))),
-                        (
-                            "origin",
-                            atom(
-                                env,
-                                match claim.origin {
-                                    Origin::Default => "default",
-                                    Origin::Assignment => "assignment",
-                                },
-                            ),
-                        ),
-                    ],
-                )
-            })
-            .collect::<Vec<_>>();
-        let (bound_keys, bound_values): (Vec<_>, Vec<_>) = occurrence
-            .bound_fields
-            .iter()
-            .map(|(field, rank)| (
-                atom(env, node_change_field(*field)),
-                rank.encode(env),
-            ))
-            .unzip();
-        let overridden = occurrence
-            .overridden
-            .iter()
-            .map(|field| atom(env, node_change_field(*field)))
-            .collect::<Vec<_>>();
-        let derived_size = match &occurrence.derived_size {
-            Some(size) => kiwi_encode_record(env, size)?,
-            None => atom(env, "nil"),
-        };
-        Ok(
-            map(
-                env,
-                &[
-                    ("source_id", occurrence.source_id.encode(env)),
-                    ("override_key", occurrence.override_key.encode(env)),
-                    ("main_component_id", occurrence.main_component_id.encode(env)),
-                    (
-                        "main_component_override_key",
-                        occurrence.main_component_override_key.encode(env),
-                    ),
-                    ("source_component_id", occurrence.source_component_id.encode(env)),
-                    (
-                        "source_component_override_key",
-                        occurrence.source_component_override_key.encode(env),
-                    ),
-                    ("derived_size", derived_size),
-                    ("slot_content_id", occurrence.slot_content_id.encode(env)),
-                    (
-                        "default_instance_name",
-                        occurrence.default_instance_name.encode(env),
-                    ),
-                    ("properties", kiwi_encode_record(env, &occurrence.properties)?),
-                    ("children", children.encode(env)),
-                    ("property_claims", property_claims.encode(env)),
-                    ("binding_claims", binding_claims.encode(env)),
-                    ("layout_scale", occurrence.layout_scale.encode(env)),
-                    ("has_own_name", occurrence.has_own_name.encode(env)),
-                    (
-                        "bound_fields",
-                        Term::map_from_term_arrays(env, &bound_keys, &bound_values)?,
-                    ),
-                    ("replaced_components", occurrence.replaced_components.encode(env)),
-                    ("overridden", overridden.encode(env)),
-                ],
-            ),
-        )
-    }
-    fn encode_diagnostic<'a>(env: Env<'a>, diagnostic: &Diagnostic) -> Term<'a> {
-        let reason = match diagnostic.reason {
-            Some(TargetReason::MissingTarget) => atom(env, "missing_target"),
-            Some(TargetReason::AmbiguousTarget) => atom(env, "ambiguous_target"),
-            None => atom(env, "nil"),
-        };
-        let owner = diagnostic.owner.encode(env);
-        let component = diagnostic.component.encode(env);
-        let path = diagnostic.path.encode(env);
-        match diagnostic.kind {
-            DiagnosticKind::UnresolvedProperty => {
-                (atom(env, "unresolved_property"), owner, component, path, reason)
-                    .encode(env)
-            }
-            DiagnosticKind::UnresolvedAssignment => {
-                (atom(env, "unresolved_assignment"), owner, component, path, reason)
-                    .encode(env)
-            }
-            DiagnosticKind::MissingComponent => {
-                (atom(env, "missing_component"), owner, component).encode(env)
-            }
-            DiagnosticKind::MissingSlotContent => {
-                (atom(env, "missing_slot_content"), owner, component).encode(env)
-            }
-        }
-    }
-    fn bound_field_name(field: &BoundField) -> &'static str {
-        match field {
-            BoundField::Visible => "visible",
-            BoundField::TextData => "text_data",
-            BoundField::SymbolData => "symbol_data",
-            BoundField::SlotContent => "slot_content",
-        }
     }
     fn node_change_field(field: u32) -> &'static str {
         let fields = KIWI_RECORD_DEFINITIONS[kiwi_record_definitions::NODE_CHANGE
@@ -22146,97 +21210,37 @@ pub mod graph {
             .map(|position| fields[position].name)
             .unwrap_or("unknown")
     }
-    fn atom<'a>(env: Env<'a>, name: &str) -> Term<'a> {
-        Atom::from_str(env, name).expect("atom").encode(env)
-    }
-    fn map<'a>(env: Env<'a>, entries: &[(&str, Term<'a>)]) -> Term<'a> {
-        let keys = entries.iter().map(|(key, _)| atom(env, key)).collect::<Vec<_>>();
-        let values = entries.iter().map(|(_, value)| *value).collect::<Vec<_>>();
-        Term::map_from_term_arrays(env, &keys, &values).expect("unique keys")
-    }
-    /// Resolves every variable in each mode of its collection, with the unsupported
-    /// expressions reported, for comparison with Elixir's `Variables`.
-    pub fn encode_variable_resolution<'a>(
-        env: Env<'a>,
-        message: &KiwiRecord,
-    ) -> NifResult<Term<'a>> {
-        let index = source_index(message, true)?;
-        let vars = new_variables(&index.sources);
-        let mut resolved = Vec::new();
-        for (id, variable) in &vars.variables {
-            let collection = &vars.collections[&variable.collection];
-            for mode in &collection.modes {
-                let modes = HashMap::from([(variable.collection, *mode)]);
-                let value = match resolve_variable(&vars, *id, &modes) {
-                    Some(value) => encode_variable_value(env, &value),
-                    None => atom(env, "nil"),
-                };
-                resolved.push((*id, *mode, value).encode(env));
-            }
-        }
-        let diagnostics = vars
-            .diagnostics
-            .iter()
-            .map(|diagnostic| {
-                (
-                    atom(env, "unsupported_variable_expression"),
-                    diagnostic.variable,
-                    diagnostic.mode,
-                )
-                    .encode(env)
-            })
-            .collect::<Vec<_>>();
-        Ok((resolved, diagnostics).encode(env))
-    }
-    fn encode_variable_value<'a>(env: Env<'a>, value: &VariableValue) -> Term<'a> {
-        match value {
-            VariableValue::Float(number) => number.encode(env),
-            VariableValue::Boolean(flag) => flag.encode(env),
-            VariableValue::String(text) => text.encode(env),
-            VariableValue::Color(color) => {
-                map(
-                    env,
-                    &[
-                        ("r", color.r.encode(env)),
-                        ("g", color.g.encode(env)),
-                        ("b", color.b.encode(env)),
-                        ("a", color.a.encode(env)),
-                    ],
-                )
-            }
-        }
-    }
-    /// An effective graph held natively, with its source records and the indexes
+    /// An effective graph held natively, with the document it was read from and the indexes
     /// `Figler.Scene.Graph` reads by type and name.
     pub struct GraphResource {
-        graph: Graph,
-        sources: Sources,
+        graph: effective::Graph,
+        document: open_pencil_fig::Document,
         by_type: HashMap<&'static str, Vec<usize>>,
         by_name: HashMap<String, Vec<usize>>,
     }
     impl rustler::Resource for GraphResource {}
-    /// Builds the effective graph of `message`, with the microseconds spent indexing and
-    /// interpreting.
+    /// Builds the effective graph of a file's schema and message, with the microseconds spent
+    /// indexing and reading. With `wanted`, only those records are placed.
     pub fn build_graph_resource(
-        message: &KiwiRecord,
-        styles: bool,
+        schema: &[u8],
+        message: &[u8],
+        wanted: Option<&HashSet<GuidKey>>,
         variables: bool,
     ) -> NifResult<(GraphResource, u64, u64)> {
         let started = std::time::Instant::now();
-        let index = source_index(message, styles)?;
+        let document = effective::open(schema, message)
+            .map_err(|reason| Error::Term(Box::new(reason)))?;
         let indexed = started.elapsed().as_micros() as u64;
         let started = std::time::Instant::now();
-        let vars = variables.then(|| new_variables(&index.sources));
-        let graph = build_graph(&index, vars.as_ref())?;
+        let graph = effective::build(&document, wanted, variables)
+            .map_err(|reason| Error::Term(Box::new(reason)))?;
         let mut by_type: HashMap<&'static str, Vec<usize>> = HashMap::new();
         let mut by_name: HashMap<String, Vec<usize>> = HashMap::new();
         for (position, node) in graph.nodes.iter().enumerate() {
-            if let Some(node_type) = enum_name(
-                node.record.get(kiwi_records::NodeChange::TYPE),
-            ) {
+            if let Some(node_type) = node.type_name() {
                 by_type.entry(node_type).or_default().push(position);
             }
-            if let Some(name) = node.record.str(kiwi_records::NodeChange::NAME) {
+            if let Some(name) = node.record.name() {
                 by_name.entry(name.to_string()).or_default().push(position);
             }
         }
@@ -22244,7 +21248,7 @@ pub mod graph {
         Ok((
             GraphResource {
                 graph,
-                sources: index.sources,
+                document,
                 by_type,
                 by_name,
             },
@@ -22347,7 +21351,12 @@ pub mod graph {
             position: usize,
             only: Option<&[u32]>,
         ) -> NifResult<Term<'a>> {
-            kiwi_encode_record_fields(env, &self.graph.nodes[position].record, only)
+            let record = self
+                .graph
+                .nodes[position]
+                .kiwi()
+                .map_err(|reason| Error::Term(Box::new(reason)))?;
+            kiwi_encode_record_fields(env, &record, only)
         }
         /// The effective records at GUIDs, as `{guid, record}` pairs, leaving out those the
         /// graph lacks.
@@ -22419,37 +21428,61 @@ pub mod graph {
                 .unresolved
                 .iter()
                 .map(|entry| match entry {
-                    Unresolved::Variable(diagnostic) => {
-                        (
-                            atom(env, "unsupported_variable_expression"),
-                            diagnostic.variable,
-                            diagnostic.mode,
-                        )
+                    Unresolved::VariableExpression(variable, mode) => {
+                        (atom(env, "unsupported_variable_expression"), *variable, *mode)
                             .encode(env)
                     }
-                    Unresolved::Occurrence(diagnostic) => {
-                        encode_diagnostic(env, diagnostic)
+                    Unresolved::Expansion(kind, count) => {
+                        (atom(env, kind), *count).encode(env)
                     }
                 })
                 .collect::<Vec<_>>()
                 .encode(env)
         }
+        fn source_record(&self, id: GuidKey) -> NifResult<Option<KiwiRecord>> {
+            let guid = u64::from(id.0) << 32 | u64::from(id.1);
+            match self.document.index.find(guid) {
+                Some(record) => {
+                    effective::source(&self.document, record)
+                        .map(Some)
+                        .map_err(|reason| Error::Term(Box::new(reason)))
+                }
+                None => Ok(None),
+            }
+        }
         /// The source record a graph node was built from, or `nil`.
         pub fn source<'a>(&self, env: Env<'a>, id: GuidKey) -> NifResult<Term<'a>> {
-            match self.sources.get(&id) {
-                Some(record) => kiwi_encode_record(env, record),
+            match self.source_record(id)? {
+                Some(record) => kiwi_encode_record(env, &record),
                 None => Ok(atom(env, "nil")),
             }
         }
         /// The source record a graph node was built from, projected as a scene node, or `nil`.
         pub fn source_node<'a>(&self, env: Env<'a>, id: GuidKey) -> NifResult<Term<'a>> {
-            match self.sources.get(&id) {
+            match self.source_record(id)? {
                 Some(record) => {
-                    let parent = parent_id(record).map(|parent| parent.encode(env));
-                    encode_record_node(env, record, id.encode(env), parent)
+                    let parent = record
+                        .record(kiwi_records::NodeChange::PARENT_INDEX)
+                        .and_then(|parent| guid_key(
+                            parent.record(kiwi_records::ParentIndex::GUID),
+                        ))
+                        .map(|parent| parent.encode(env));
+                    encode_record_node(env, &record, id.encode(env), parent)
                 }
                 None => Ok(atom(env, "nil")),
             }
+        }
+        /// How many things the graph could not resolve: each variable value, and every layer,
+        /// swap, or component an expansion could not place.
+        fn unresolved_count(&self) -> u64 {
+            self.graph
+                .unresolved
+                .iter()
+                .map(|entry| match entry {
+                    Unresolved::VariableExpression(..) => 1,
+                    Unresolved::Expansion(_, count) => u64::from(*count),
+                })
+                .sum()
         }
         /// Counts of nodes, clones, instances, unresolved overrides, and applied claims.
         pub fn stats<'a>(&self, env: Env<'a>) -> Term<'a> {
@@ -22475,7 +21508,7 @@ pub mod graph {
                         "instance_count",
                         self.by_type.get("instance").map_or(0, Vec::len).encode(env),
                     ),
-                    ("unresolved_count", self.graph.unresolved.len().encode(env)),
+                    ("unresolved_count", self.unresolved_count().encode(env)),
                     ("applied_count", applied.encode(env)),
                 ],
             )
@@ -22619,7 +21652,8 @@ pub mod graph {
         guid: Term<'a>,
     ) -> NifResult<Term<'a>> {
         let parent = node.parent.as_ref().map(|parent| encode_graph_guid(env, parent));
-        encode_record_node(env, &node.record, guid, parent)
+        let record = node.kiwi().map_err(|reason| Error::Term(Box::new(reason)))?;
+        encode_record_node(env, &record, guid, parent)
     }
     /// Projects a record into a `Figler.Scene.Node` with the GUIDs given.
     fn encode_record_node<'a>(
@@ -22744,9 +21778,9 @@ pub mod graph {
             .iter()
             .map(|claim| {
                 let mut fields = claim
-                    .properties
-                    .field_ids()
-                    .into_iter()
+                    .fields
+                    .iter()
+                    .copied()
                     .map(node_change_field)
                     .collect::<Vec<_>>();
                 fields.sort_unstable();
@@ -22771,19 +21805,19 @@ pub mod graph {
             .bindings
             .iter()
             .map(|claim| {
+                let field = match claim.field {
+                    BoundField::Visible => "visible",
+                    BoundField::TextData => "text_data",
+                };
                 map(
                     env,
                     &[
-                        ("definition_id", claim.definition_id.encode(env)),
-                        ("field", atom(env, bound_field_name(&claim.field))),
+                        ("field", atom(env, field)),
                         (
                             "origin",
                             atom(
                                 env,
-                                match claim.origin {
-                                    Origin::Default => "default",
-                                    Origin::Assignment => "assignment",
-                                },
+                                if claim.assigned { "assignment" } else { "default" },
                             ),
                         ),
                     ],
@@ -22830,57 +21864,6 @@ pub mod graph {
             _ => None,
         }
     }
-    #[cfg(test)]
-    mod tests {
-        use super::*;
-        use kiwi_records::ExpressionFunction as function;
-        fn float(value: f64) -> VariableValue {
-            VariableValue::Float(value)
-        }
-        fn string(value: &str) -> VariableValue {
-            VariableValue::String(value.to_string())
-        }
-        #[test]
-        fn evaluates_operators_with_figma_operand_types() {
-            assert!(
-                matches!(binary(function::MULTIPLY, & float(2.0), & float(4.0)),
-                Some(VariableValue::Float(8.0)))
-            );
-            assert!(
-                matches!(binary(function::ADDITION, & string("n="), & float(4.0)),
-                Some(VariableValue::String(text)) if text == "n=4")
-            );
-            assert!(
-                matches!(ternary(function::TERNARY, & VariableValue::Boolean(true), &
-                string("a"), & string("b")), Some(VariableValue::String(text)) if text ==
-                "a")
-            );
-            assert!(
-                matches!(unary(function::IS_TRUTHY, & string("off")),
-                Some(VariableValue::Boolean(false)))
-            );
-            assert!(binary(function::DIVIDE, & float(1.0), & float(0.0)).is_none());
-            assert!(
-                binary(function::SUBTRACTION, & string("a"), & float(1.0)).is_none()
-            );
-        }
-        #[test]
-        fn writes_numbers_as_text_the_way_figma_does() {
-            assert_eq!(number_text(0.0000001), "0");
-            assert_eq!(number_text(3.0), "3");
-            assert_eq!(number_text(0.125), "0.12");
-            assert_eq!(number_text(0.999), "1.00");
-            assert_eq!(number_text(- 0.004), "-0.00");
-            assert_eq!(text(& VariableValue::Boolean(true)).as_deref(), Some("true"));
-        }
-        #[test]
-        fn reads_text_and_numbers_as_true_or_false() {
-            assert_eq!(truthy(& string("No ")), Some(false));
-            assert_eq!(truthy(& string("yes")), Some(true));
-            assert_eq!(truthy(& float(0.0)), Some(false));
-            assert_eq!(truthy(& string("")), Some(false));
-        }
-    }
 }
 use crate::runtime::runtime_schema;
 pub fn decode_sparse_message_impl<'a>(
@@ -22907,32 +21890,6 @@ pub fn decode_record_message_impl<'a>(
     decoder.finish()?;
     kiwi_encode_record(env, &record)
 }
-/// The occurrence tree the native interpreter builds for `root`, encoded for comparison with
-/// Elixir's.
-pub fn graph_interpret_impl<'a>(
-    env: Env<'a>,
-    bytes: Binary<'a>,
-    schema: Binary<'a>,
-    root: (u32, u32),
-) -> NifResult<Term<'a>> {
-    let schema = runtime_schema(&schema)?;
-    let mut decoder = Decoder::with_schema(bytes.as_slice(), schema.as_ref());
-    let message = kiwi_decode_record(&mut decoder, kiwi_record_definitions::MESSAGE)?;
-    decoder.finish()?;
-    graph::encode_interpretation(env, &message, root)
-}
-/// Every variable resolved natively in each mode of its collection; a parity check.
-pub fn graph_resolve_variables_impl<'a>(
-    env: Env<'a>,
-    bytes: Binary<'a>,
-    schema: Binary<'a>,
-) -> NifResult<Term<'a>> {
-    let schema = runtime_schema(&schema)?;
-    let mut decoder = Decoder::with_schema(bytes.as_slice(), schema.as_ref());
-    let message = kiwi_decode_record(&mut decoder, kiwi_record_definitions::MESSAGE)?;
-    decoder.finish()?;
-    graph::encode_variable_resolution(env, &message)
-}
 type GraphRef = rustler::ResourceArc<graph::GraphResource>;
 /// Builds the effective graph natively, keeping it in a resource, with the microseconds spent
 /// decoding, indexing, and interpreting. With `focus`, only those subtrees, their ancestors,
@@ -22940,47 +21897,29 @@ type GraphRef = rustler::ResourceArc<graph::GraphResource>;
 pub fn graph_new_impl<'a>(
     bytes: Binary<'a>,
     schema: Binary<'a>,
-    styles: bool,
     variables: bool,
     focus: Vec<String>,
 ) -> NifResult<(GraphRef, u64, u64, u64)> {
     let started = std::time::Instant::now();
-    let schema = runtime_schema(&schema)?;
-    let message = if focus.is_empty() {
-        let mut decoder = Decoder::with_schema(bytes.as_slice(), schema.as_ref());
-        let message = kiwi_decode_record(
-            &mut decoder,
-            kiwi_record_definitions::MESSAGE,
-        )?;
-        decoder.finish()?;
-        message
+    let wanted = if focus.is_empty() {
+        None
     } else {
-        let mut index_decoder = Decoder::with_schema(bytes.as_slice(), schema.as_ref());
+        let runtime = runtime_schema(&schema)?;
+        let mut index_decoder = Decoder::with_schema(bytes.as_slice(), runtime.as_ref());
         let metas = graph_focus_index_message(&mut index_decoder)?;
         index_decoder.finish()?;
-        let wanted = graph_focus_wanted(&metas, &focus);
-        let mut records = Vec::new();
-        for meta in &metas {
-            if meta.guid.is_some_and(|guid| wanted.contains(&guid)) {
-                let slice = &bytes.as_slice()[meta.byte_start..meta.byte_end];
-                let mut decoder = Decoder::with_schema(slice, schema.as_ref());
-                records
-                    .push(
-                        kiwi_decode_record(
-                            &mut decoder,
-                            kiwi_record_definitions::NODE_CHANGE,
-                        )?,
-                    );
-                decoder.finish()?;
-            }
-        }
-        KiwiRecord::new(kiwi_record_definitions::MESSAGE)
-            .put_records(kiwi_records::Message::NODE_CHANGES, records)
+        Some(
+            graph_focus_wanted(&metas, &focus)
+                .into_iter()
+                .map(|guid| (guid.session_id, guid.local_id))
+                .collect::<std::collections::HashSet<_>>(),
+        )
     };
     let decoded = started.elapsed().as_micros() as u64;
     let (graph, indexed, interpreted) = graph::build_graph_resource(
-        &message,
-        styles,
+        schema.as_slice(),
+        bytes.as_slice(),
+        wanted.as_ref(),
         variables,
     )?;
     Ok((rustler::ResourceArc::new(graph), decoded, indexed, interpreted))
@@ -23255,31 +22194,13 @@ pub fn decode_record_message<'a>(
     decode_record_message_impl(env, bytes, schema)
 }
 #[rustler::nif(schedule = "DirtyCpu")]
-pub fn graph_interpret<'a>(
-    env: Env<'a>,
-    bytes: Binary<'a>,
-    schema: Binary<'a>,
-    root: (u32, u32),
-) -> NifResult<Term<'a>> {
-    graph_interpret_impl(env, bytes, schema, root)
-}
-#[rustler::nif(schedule = "DirtyCpu")]
-pub fn graph_resolve_variables<'a>(
-    env: Env<'a>,
-    bytes: Binary<'a>,
-    schema: Binary<'a>,
-) -> NifResult<Term<'a>> {
-    graph_resolve_variables_impl(env, bytes, schema)
-}
-#[rustler::nif(schedule = "DirtyCpu")]
 pub fn graph_new<'a>(
     bytes: Binary<'a>,
     schema: Binary<'a>,
-    styles: bool,
     variables: bool,
     focus: Vec<String>,
 ) -> NifResult<(GraphRef, u64, u64, u64)> {
-    graph_new_impl(bytes, schema, styles, variables, focus)
+    graph_new_impl(bytes, schema, variables, focus)
 }
 #[rustler::nif(schedule = "DirtyCpu")]
 pub fn graph_node<'a>(

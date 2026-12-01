@@ -10,13 +10,12 @@ defmodule Figler.Scene.Graph.Options do
   alias Figler.OptionError
   alias Figler.Scene.Graph.GUID
 
-  @build_keys [:focus, :root, :resolve_variables, :resolve_styles, :fields]
+  @build_keys [:focus, :root, :resolve_variables, :fields]
 
   @type build_option ::
           {:focus, String.t() | GUID.graph_guid() | [String.t() | GUID.graph_guid()]}
           | {:root, String.t() | GUID.graph_guid()}
           | {:resolve_variables, false | :known | :preserve}
-          | {:resolve_styles, false | :refs | :known}
           | {:fields, :all | [atom() | String.t()]}
 
   @type option_error :: OptionError.t()
@@ -47,12 +46,6 @@ defmodule Figler.Scene.Graph.Options do
     if value in [false, :known, :preserve],
       do: [],
       else: [error(:resolve_variables, :invalid_resolution_mode, value)]
-  end
-
-  defp build_option({:resolve_styles, value}) do
-    if value in [false, :refs, :known],
-      do: [],
-      else: [error(:resolve_styles, :invalid_resolution_mode, value)]
   end
 
   defp build_option({:fields, value}), do: fields_error(value)

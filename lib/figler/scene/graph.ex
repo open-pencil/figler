@@ -82,8 +82,6 @@ defmodule Figler.Scene.Graph do
     * `:resolve_variables` - `:known` resolves each layer's variable bindings
       in the modes it uses; `false` or `:preserve` keeps the values the file
       saved. Defaults to `:known`.
-    * `:resolve_styles` - `:known` applies the shared styles layers reference;
-      `false` or `:refs` keeps the values the file saved. Defaults to `:known`.
     * `:fields` - fields to project when building from an index.
   """
   @spec build(binary() | Scene.source() | Index.t() | reference() | t(), keyword()) :: t()
@@ -137,12 +135,14 @@ defmodule Figler.Scene.Graph do
 
   defp interpret({payload, schema} = source, opts) do
     opts = normalize_options(opts)
-    styles? = opts[:resolve_styles] == :known
+    # OpenPencil's reader reads a message with its schema; one that came without it is read
+    # with the vendored schema, as Figler's own decoder does.
+    schema = if schema == "", do: Figler.schema_binary(), else: schema
     variables? = opts[:resolve_variables] == :known
     focus = opts |> Keyword.get(:focus, []) |> Enum.map(&GUID.format/1)
 
     {native, decode_us, index_us, interpret_us} =
-      Native.graph_new(payload, schema, styles?, variables?, focus)
+      Native.graph_new(payload, schema, variables?, focus)
 
     graph = %__MODULE__{resource: nil, native: native, source: source, options: opts}
 
@@ -582,7 +582,6 @@ defmodule Figler.Scene.Graph do
     |> normalize_focus()
     |> Keyword.delete(:root)
     |> Keyword.put_new(:resolve_variables, :known)
-    |> Keyword.put_new(:resolve_styles, :known)
   end
 
   defp normalize_focus(opts) do

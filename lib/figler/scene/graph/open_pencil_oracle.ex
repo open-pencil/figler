@@ -235,32 +235,6 @@ defmodule Figler.Scene.Graph.OpenPencilOracle do
       else: Float.to_string(rounded)
   end
 
-  @doc """
-  Projects an occurrence tree, as the native `graph_interpret/3` returns it, into the
-  oracle's shape.
-  """
-  @spec project_occurrence(map()) :: map()
-  def project_occurrence(%{properties: properties} = occurrence) do
-    type = properties |> Map.get(:type) |> to_string() |> String.upcase()
-    size = Map.get(properties, :size)
-    transform = Map.get(properties, :transform)
-    opacity = Map.get(properties, :opacity)
-
-    %{
-      "source_id" => GUID.format(occurrence.source_id),
-      "type" => type,
-      "name" => Map.get(properties, :name),
-      "visible" => Map.get(properties, :visible, true),
-      "size" => size && [size.x, size.y],
-      "position" => transform && [transform.m02, transform.m12],
-      "opacity" => if(opacity not in [nil, 1, 1.0], do: opacity),
-      "characters" => if(type == "TEXT", do: get_in(properties, [:text_data, :characters]) || ""),
-      "main_component_id" =>
-        if(type == "INSTANCE", do: GUID.format(occurrence.main_component_id)),
-      "children" => Enum.map(occurrence.children, &project_occurrence/1)
-    }
-  end
-
   defp source_id(guid), do: guid |> GUID.parse!() |> GUID.leaf() |> GUID.format()
 
   defp main_component_id(graph, "INSTANCE", guid) do

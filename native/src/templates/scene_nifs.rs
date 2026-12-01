@@ -27,34 +27,6 @@ pub fn decode_record_message_impl<'a>(
     kiwi_encode_record(env, &record)
 }
 
-/// The occurrence tree the native interpreter builds for `root`, encoded for comparison with
-/// Elixir's.
-pub fn graph_interpret_impl<'a>(
-    env: Env<'a>,
-    bytes: Binary<'a>,
-    schema: Binary<'a>,
-    root: (u32, u32),
-) -> NifResult<Term<'a>> {
-    let schema = runtime_schema(&schema)?;
-    let mut decoder = Decoder::with_schema(bytes.as_slice(), schema.as_ref());
-    let message = kiwi_decode_record(&mut decoder, kiwi_record_definitions::MESSAGE)?;
-    decoder.finish()?;
-    graph::encode_interpretation(env, &message, root)
-}
-
-/// Every variable resolved natively in each mode of its collection; a parity check.
-pub fn graph_resolve_variables_impl<'a>(
-    env: Env<'a>,
-    bytes: Binary<'a>,
-    schema: Binary<'a>,
-) -> NifResult<Term<'a>> {
-    let schema = runtime_schema(&schema)?;
-    let mut decoder = Decoder::with_schema(bytes.as_slice(), schema.as_ref());
-    let message = kiwi_decode_record(&mut decoder, kiwi_record_definitions::MESSAGE)?;
-    decoder.finish()?;
-    graph::encode_variable_resolution(env, &message)
-}
-
 type GraphRef = rustler::ResourceArc<graph::GraphResource>;
 
 /// Builds the effective graph natively, keeping it in a resource, with the microseconds spent
@@ -63,36 +35,27 @@ type GraphRef = rustler::ResourceArc<graph::GraphResource>;
 pub fn graph_new_impl<'a>(
     bytes: Binary<'a>,
     schema: Binary<'a>,
-    styles: bool,
     variables: bool,
     focus: Vec<String>,
 ) -> NifResult<(GraphRef, u64, u64, u64)> {
     let started = std::time::Instant::now();
-    let schema = runtime_schema(&schema)?;
-    let message = if focus.is_empty() {
-        let mut decoder = Decoder::with_schema(bytes.as_slice(), schema.as_ref());
-        let message = kiwi_decode_record(&mut decoder, kiwi_record_definitions::MESSAGE)?;
-        decoder.finish()?;
-        message
+    let wanted = if focus.is_empty() {
+        None
     } else {
-        let mut index_decoder = Decoder::with_schema(bytes.as_slice(), schema.as_ref());
+        let runtime = runtime_schema(&schema)?;
+        let mut index_decoder = Decoder::with_schema(bytes.as_slice(), runtime.as_ref());
         let metas = graph_focus_index_message(&mut index_decoder)?;
         index_decoder.finish()?;
-        let wanted = graph_focus_wanted(&metas, &focus);
-        let mut records = Vec::new();
-        for meta in &metas {
-            if meta.guid.is_some_and(|guid| wanted.contains(&guid)) {
-                let slice = &bytes.as_slice()[meta.byte_start..meta.byte_end];
-                let mut decoder = Decoder::with_schema(slice, schema.as_ref());
-                records.push(kiwi_decode_record(&mut decoder, kiwi_record_definitions::NODE_CHANGE)?);
-                decoder.finish()?;
-            }
-        }
-        KiwiRecord::new(kiwi_record_definitions::MESSAGE)
-            .put_records(kiwi_records::Message::NODE_CHANGES, records)
+        Some(
+            graph_focus_wanted(&metas, &focus)
+                .into_iter()
+                .map(|guid| (guid.session_id, guid.local_id))
+                .collect::<std::collections::HashSet<_>>(),
+        )
     };
     let decoded = started.elapsed().as_micros() as u64;
-    let (graph, indexed, interpreted) = graph::build_graph_resource(&message, styles, variables)?;
+    let (graph, indexed, interpreted) =
+        graph::build_graph_resource(schema.as_slice(), bytes.as_slice(), wanted.as_ref(), variables)?;
     Ok((rustler::ResourceArc::new(graph), decoded, indexed, interpreted))
 }
 

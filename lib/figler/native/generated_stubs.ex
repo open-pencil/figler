@@ -10,15 +10,7 @@ defmodule Figler.Native.GeneratedStubs do
         :erlang.nif_error(:nif_not_loaded)
       end
 
-      def graph_interpret(_bytes, _schema, _root) do
-        :erlang.nif_error(:nif_not_loaded)
-      end
-
-      def graph_resolve_variables(_bytes, _schema) do
-        :erlang.nif_error(:nif_not_loaded)
-      end
-
-      def graph_new(_bytes, _schema, _styles, _variables, _focus) do
+      def graph_new(_bytes, _schema, _variables, _focus) do
         :erlang.nif_error(:nif_not_loaded)
       end
 

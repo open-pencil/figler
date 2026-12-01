@@ -1,172 +1,11 @@
-/// The native occurrence interpreter: source records and the effective graph built from them.
-// Generated from Rusty-Elixir, which writes closures that pass functions their arguments,
-// keeps references explicit, matches where `matches!` would do, and sorts by comparison.
-#[allow(
-    clippy::redundant_closure,
-    clippy::needless_borrow,
-    clippy::manual_map,
-    clippy::useless_vec,
-    clippy::match_like_matches_macro,
-    clippy::unnecessary_sort_by
-)]
+/// The effective graph `crate::effective` builds, held natively, with the indexes
+/// `Figler.Scene.Graph` reads by type and name.
 pub mod graph {
     use super::*;
-    use std::collections::{BTreeMap, HashMap, HashSet};
-
-    __rq_graph_records!();
-    __rq_graph_prepare!();
-    __rq_graph_source_index!();
-    __rq_graph_occurrence!();
-    __rq_graph_claims!();
-    __rq_graph_bindings!();
-    __rq_graph_layer!();
-    __rq_graph_geometry!();
-    __rq_graph_interpreter!();
-    __rq_graph_variables!();
-    __rq_graph_variable_bindings!();
-    __rq_graph_materialize!();
-
-    /// Interprets `root` from the records of `message` and encodes the occurrence tree and
-    /// diagnostics as plain maps, for comparison with Elixir's interpreter.
-    pub fn encode_interpretation<'a>(
-        env: Env<'a>,
-        message: &KiwiRecord,
-        root: GuidKey,
-    ) -> NifResult<Term<'a>> {
-        let index = source_index(message, true)?;
-        let (occurrence, diagnostics) = interpret(&index, root)?;
-        let diagnostics = diagnostics
-            .iter()
-            .map(|diagnostic| encode_diagnostic(env, diagnostic))
-            .collect::<Vec<_>>();
-        Ok((encode_occurrence(env, &occurrence)?, diagnostics).encode(env))
-    }
-
-    fn encode_occurrence<'a>(env: Env<'a>, occurrence: &Occurrence) -> NifResult<Term<'a>> {
-        let children = occurrence
-            .children
-            .iter()
-            .map(|child| encode_occurrence(env, child))
-            .collect::<NifResult<Vec<_>>>()?;
-        let property_claims = occurrence
-            .property_claims
-            .iter()
-            .map(|claim| {
-                Ok(map(
-                    env,
-                    &[
-                        ("declared_by", claim.declared_by.encode(env)),
-                        ("path", claim.path.encode(env)),
-                        ("properties", kiwi_encode_record(env, &claim.properties)?),
-                    ],
-                ))
-            })
-            .collect::<NifResult<Vec<_>>>()?;
-        let binding_claims = occurrence
-            .binding_claims
-            .iter()
-            .map(|claim| {
-                map(
-                    env,
-                    &[
-                        ("definition_id", claim.definition_id.encode(env)),
-                        ("field", atom(env, bound_field_name(&claim.field))),
-                        (
-                            "origin",
-                            atom(env, match claim.origin {
-                                Origin::Default => "default",
-                                Origin::Assignment => "assignment",
-                            }),
-                        ),
-                    ],
-                )
-            })
-            .collect::<Vec<_>>();
-        let (bound_keys, bound_values): (Vec<_>, Vec<_>) = occurrence
-            .bound_fields
-            .iter()
-            .map(|(field, rank)| (atom(env, node_change_field(*field)), rank.encode(env)))
-            .unzip();
-        let overridden = occurrence
-            .overridden
-            .iter()
-            .map(|field| atom(env, node_change_field(*field)))
-            .collect::<Vec<_>>();
-        let derived_size = match &occurrence.derived_size {
-            Some(size) => kiwi_encode_record(env, size)?,
-            None => atom(env, "nil"),
-        };
-
-        Ok(map(
-            env,
-            &[
-                ("source_id", occurrence.source_id.encode(env)),
-                ("override_key", occurrence.override_key.encode(env)),
-                ("main_component_id", occurrence.main_component_id.encode(env)),
-                ("main_component_override_key", occurrence.main_component_override_key.encode(env)),
-                ("source_component_id", occurrence.source_component_id.encode(env)),
-                (
-                    "source_component_override_key",
-                    occurrence.source_component_override_key.encode(env),
-                ),
-                ("derived_size", derived_size),
-                ("slot_content_id", occurrence.slot_content_id.encode(env)),
-                ("default_instance_name", occurrence.default_instance_name.encode(env)),
-                ("properties", kiwi_encode_record(env, &occurrence.properties)?),
-                ("children", children.encode(env)),
-                ("property_claims", property_claims.encode(env)),
-                ("binding_claims", binding_claims.encode(env)),
-                ("layout_scale", occurrence.layout_scale.encode(env)),
-                ("has_own_name", occurrence.has_own_name.encode(env)),
-                ("bound_fields", Term::map_from_term_arrays(env, &bound_keys, &bound_values)?),
-                ("replaced_components", occurrence.replaced_components.encode(env)),
-                ("overridden", overridden.encode(env)),
-            ],
-        ))
-    }
-
-    fn encode_diagnostic<'a>(env: Env<'a>, diagnostic: &Diagnostic) -> Term<'a> {
-        let reason = match diagnostic.reason {
-            Some(TargetReason::MissingTarget) => atom(env, "missing_target"),
-            Some(TargetReason::AmbiguousTarget) => atom(env, "ambiguous_target"),
-            None => atom(env, "nil"),
-        };
-        let owner = diagnostic.owner.encode(env);
-        let component = diagnostic.component.encode(env);
-        let path = diagnostic.path.encode(env);
-
-        match diagnostic.kind {
-            DiagnosticKind::UnresolvedProperty => {
-                (atom(env, "unresolved_property"), owner, component, path, reason).encode(env)
-            }
-            DiagnosticKind::UnresolvedAssignment => {
-                (atom(env, "unresolved_assignment"), owner, component, path, reason).encode(env)
-            }
-            DiagnosticKind::MissingComponent => {
-                (atom(env, "missing_component"), owner, component).encode(env)
-            }
-            DiagnosticKind::MissingSlotContent => {
-                (atom(env, "missing_slot_content"), owner, component).encode(env)
-            }
-        }
-    }
-
-    fn bound_field_name(field: &BoundField) -> &'static str {
-        match field {
-            BoundField::Visible => "visible",
-            BoundField::TextData => "text_data",
-            BoundField::SymbolData => "symbol_data",
-            BoundField::SlotContent => "slot_content",
-        }
-    }
-
-    fn node_change_field(field: u32) -> &'static str {
-        let fields = KIWI_RECORD_DEFINITIONS[kiwi_record_definitions::NODE_CHANGE as usize].fields;
-        fields
-            .binary_search_by_key(&field, |candidate| candidate.id)
-            .map(|position| fields[position].name)
-            .unwrap_or("unknown")
-    }
+    use crate::effective::{
+        self, BoundField, CloneGuid, GraphGuid, GraphNode, GuidKey, Provenance, Unresolved,
+    };
+    use std::collections::{HashMap, HashSet};
 
     fn atom<'a>(env: Env<'a>, name: &str) -> Term<'a> {
         Atom::from_str(env, name).expect("atom").encode(env)
@@ -178,88 +17,57 @@ pub mod graph {
         Term::map_from_term_arrays(env, &keys, &values).expect("unique keys")
     }
 
-    /// Resolves every variable in each mode of its collection, with the unsupported
-    /// expressions reported, for comparison with Elixir's `Variables`.
-    pub fn encode_variable_resolution<'a>(env: Env<'a>, message: &KiwiRecord) -> NifResult<Term<'a>> {
-        let index = source_index(message, true)?;
-        let vars = new_variables(&index.sources);
-        let mut resolved = Vec::new();
-        for (id, variable) in &vars.variables {
-            let collection = &vars.collections[&variable.collection];
-            for mode in &collection.modes {
-                let modes = HashMap::from([(variable.collection, *mode)]);
-                let value = match resolve_variable(&vars, *id, &modes) {
-                    Some(value) => encode_variable_value(env, &value),
-                    None => atom(env, "nil"),
-                };
-                resolved.push((*id, *mode, value).encode(env));
-            }
-        }
-        let diagnostics = vars
-            .diagnostics
-            .iter()
-            .map(|diagnostic| {
-                (atom(env, "unsupported_variable_expression"), diagnostic.variable, diagnostic.mode).encode(env)
-            })
-            .collect::<Vec<_>>();
-        Ok((resolved, diagnostics).encode(env))
+    fn guid_key(guid: Option<&KiwiRecord>) -> Option<GuidKey> {
+        let guid = guid?;
+        Some((guid.uint(kiwi_records::Guid::SESSION_ID)?, guid.uint(kiwi_records::Guid::LOCAL_ID)?))
     }
 
-    fn encode_variable_value<'a>(env: Env<'a>, value: &VariableValue) -> Term<'a> {
-        match value {
-            VariableValue::Float(number) => number.encode(env),
-            VariableValue::Boolean(flag) => flag.encode(env),
-            VariableValue::String(text) => text.encode(env),
-            VariableValue::Color(color) => map(
-                env,
-                &[
-                    ("r", color.r.encode(env)),
-                    ("g", color.g.encode(env)),
-                    ("b", color.b.encode(env)),
-                    ("a", color.a.encode(env)),
-                ],
-            ),
-        }
+    fn node_change_field(field: u32) -> &'static str {
+        let fields = KIWI_RECORD_DEFINITIONS[kiwi_record_definitions::NODE_CHANGE as usize].fields;
+        fields
+            .binary_search_by_key(&field, |candidate| candidate.id)
+            .map(|position| fields[position].name)
+            .unwrap_or("unknown")
     }
 
-    /// An effective graph held natively, with its source records and the indexes
+    /// An effective graph held natively, with the document it was read from and the indexes
     /// `Figler.Scene.Graph` reads by type and name.
     pub struct GraphResource {
-        graph: Graph,
-        sources: Sources,
+        graph: effective::Graph,
+        document: open_pencil_fig::Document,
         by_type: HashMap<&'static str, Vec<usize>>,
         by_name: HashMap<String, Vec<usize>>,
     }
 
     impl rustler::Resource for GraphResource {}
 
-    /// Builds the effective graph of `message`, with the microseconds spent indexing and
-    /// interpreting.
+    /// Builds the effective graph of a file's schema and message, with the microseconds spent
+    /// indexing and reading. With `wanted`, only those records are placed.
     pub fn build_graph_resource(
-        message: &KiwiRecord,
-        styles: bool,
+        schema: &[u8],
+        message: &[u8],
+        wanted: Option<&HashSet<GuidKey>>,
         variables: bool,
     ) -> NifResult<(GraphResource, u64, u64)> {
         let started = std::time::Instant::now();
-        let index = source_index(message, styles)?;
+        let document = effective::open(schema, message).map_err(|reason| Error::Term(Box::new(reason)))?;
         let indexed = started.elapsed().as_micros() as u64;
 
         let started = std::time::Instant::now();
-        let vars = variables.then(|| new_variables(&index.sources));
-        let graph = build_graph(&index, vars.as_ref())?;
+        let graph = effective::build(&document, wanted, variables).map_err(|reason| Error::Term(Box::new(reason)))?;
         let mut by_type: HashMap<&'static str, Vec<usize>> = HashMap::new();
         let mut by_name: HashMap<String, Vec<usize>> = HashMap::new();
         for (position, node) in graph.nodes.iter().enumerate() {
-            if let Some(node_type) = enum_name(node.record.get(kiwi_records::NodeChange::TYPE)) {
+            if let Some(node_type) = node.type_name() {
                 by_type.entry(node_type).or_default().push(position);
             }
-            if let Some(name) = node.record.str(kiwi_records::NodeChange::NAME) {
+            if let Some(name) = node.record.name() {
                 by_name.entry(name.to_string()).or_default().push(position);
             }
         }
         let interpreted = started.elapsed().as_micros() as u64;
 
-        Ok((GraphResource { graph, sources: index.sources, by_type, by_name }, indexed, interpreted))
+        Ok((GraphResource { graph, document, by_type, by_name }, indexed, interpreted))
     }
 
     /// Reads a graph GUID as Elixir's graph holds it.
@@ -340,7 +148,8 @@ pub mod graph {
         }
 
         fn record_at<'a>(&self, env: Env<'a>, position: usize, only: Option<&[u32]>) -> NifResult<Term<'a>> {
-            kiwi_encode_record_fields(env, &self.graph.nodes[position].record, only)
+            let record = self.graph.nodes[position].kiwi().map_err(|reason| Error::Term(Box::new(reason)))?;
+            kiwi_encode_record_fields(env, &record, only)
         }
 
         /// The effective records at GUIDs, as `{guid, record}` pairs, leaving out those the
@@ -402,33 +211,58 @@ pub mod graph {
                 .unresolved
                 .iter()
                 .map(|entry| match entry {
-                    Unresolved::Variable(diagnostic) => {
-                        (atom(env, "unsupported_variable_expression"), diagnostic.variable, diagnostic.mode)
-                            .encode(env)
+                    Unresolved::VariableExpression(variable, mode) => {
+                        (atom(env, "unsupported_variable_expression"), *variable, *mode).encode(env)
                     }
-                    Unresolved::Occurrence(diagnostic) => encode_diagnostic(env, diagnostic),
+                    Unresolved::Expansion(kind, count) => (atom(env, kind), *count).encode(env),
                 })
                 .collect::<Vec<_>>()
                 .encode(env)
         }
 
+        fn source_record(&self, id: GuidKey) -> NifResult<Option<KiwiRecord>> {
+            let guid = u64::from(id.0) << 32 | u64::from(id.1);
+            match self.document.index.find(guid) {
+                Some(record) => effective::source(&self.document, record)
+                    .map(Some)
+                    .map_err(|reason| Error::Term(Box::new(reason))),
+                None => Ok(None),
+            }
+        }
+
         /// The source record a graph node was built from, or `nil`.
         pub fn source<'a>(&self, env: Env<'a>, id: GuidKey) -> NifResult<Term<'a>> {
-            match self.sources.get(&id) {
-                Some(record) => kiwi_encode_record(env, record),
+            match self.source_record(id)? {
+                Some(record) => kiwi_encode_record(env, &record),
                 None => Ok(atom(env, "nil")),
             }
         }
 
         /// The source record a graph node was built from, projected as a scene node, or `nil`.
         pub fn source_node<'a>(&self, env: Env<'a>, id: GuidKey) -> NifResult<Term<'a>> {
-            match self.sources.get(&id) {
+            match self.source_record(id)? {
                 Some(record) => {
-                    let parent = parent_id(record).map(|parent| parent.encode(env));
-                    encode_record_node(env, record, id.encode(env), parent)
+                    let parent = record
+                        .record(kiwi_records::NodeChange::PARENT_INDEX)
+                        .and_then(|parent| guid_key(parent.record(kiwi_records::ParentIndex::GUID)))
+                        .map(|parent| parent.encode(env));
+                    encode_record_node(env, &record, id.encode(env), parent)
                 }
                 None => Ok(atom(env, "nil")),
             }
+        }
+
+        /// How many things the graph could not resolve: each variable value, and every layer,
+        /// swap, or component an expansion could not place.
+        fn unresolved_count(&self) -> u64 {
+            self.graph
+                .unresolved
+                .iter()
+                .map(|entry| match entry {
+                    Unresolved::VariableExpression(..) => 1,
+                    Unresolved::Expansion(_, count) => u64::from(*count),
+                })
+                .sum()
         }
 
         /// Counts of nodes, clones, instances, unresolved overrides, and applied claims.
@@ -452,7 +286,7 @@ pub mod graph {
                     ("node_count", self.graph.nodes.len().encode(env)),
                     ("clone_count", clones.encode(env)),
                     ("instance_count", self.by_type.get("instance").map_or(0, Vec::len).encode(env)),
-                    ("unresolved_count", self.graph.unresolved.len().encode(env)),
+                    ("unresolved_count", self.unresolved_count().encode(env)),
                     ("applied_count", applied.encode(env)),
                 ],
             )
@@ -544,7 +378,8 @@ pub mod graph {
 
     fn encode_scene_node<'a>(env: Env<'a>, node: &GraphNode, guid: Term<'a>) -> NifResult<Term<'a>> {
         let parent = node.parent.as_ref().map(|parent| encode_graph_guid(env, parent));
-        encode_record_node(env, &node.record, guid, parent)
+        let record = node.kiwi().map_err(|reason| Error::Term(Box::new(reason)))?;
+        encode_record_node(env, &record, guid, parent)
     }
 
     /// Projects a record into a `Figler.Scene.Node` with the GUIDs given.
@@ -642,12 +477,7 @@ pub mod graph {
             .applied
             .iter()
             .map(|claim| {
-                let mut fields = claim
-                    .properties
-                    .field_ids()
-                    .into_iter()
-                    .map(node_change_field)
-                    .collect::<Vec<_>>();
+                let mut fields = claim.fields.iter().copied().map(node_change_field).collect::<Vec<_>>();
                 fields.sort_unstable();
                 map(
                     env,
@@ -663,18 +493,15 @@ pub mod graph {
             .bindings
             .iter()
             .map(|claim| {
+                let field = match claim.field {
+                    BoundField::Visible => "visible",
+                    BoundField::TextData => "text_data",
+                };
                 map(
                     env,
                     &[
-                        ("definition_id", claim.definition_id.encode(env)),
-                        ("field", atom(env, bound_field_name(&claim.field))),
-                        (
-                            "origin",
-                            atom(env, match claim.origin {
-                                Origin::Default => "default",
-                                Origin::Assignment => "assignment",
-                            }),
-                        ),
+                        ("field", atom(env, field)),
+                        ("origin", atom(env, if claim.assigned { "assignment" } else { "default" })),
                     ],
                 )
             })
@@ -711,52 +538,4 @@ pub mod graph {
         }
     }
 
-    // Formula cases from OpenPencil's formula signatures, as Figma evaluates them.
-    #[cfg(test)]
-    mod tests {
-        use super::*;
-        use kiwi_records::ExpressionFunction as function;
-
-        fn float(value: f64) -> VariableValue {
-            VariableValue::Float(value)
-        }
-
-        fn string(value: &str) -> VariableValue {
-            VariableValue::String(value.to_string())
-        }
-
-        #[test]
-        fn evaluates_operators_with_figma_operand_types() {
-            assert!(matches!(binary(function::MULTIPLY, &float(2.0), &float(4.0)), Some(VariableValue::Float(8.0))));
-            assert!(matches!(
-                binary(function::ADDITION, &string("n="), &float(4.0)),
-                Some(VariableValue::String(text)) if text == "n=4"
-            ));
-            assert!(matches!(
-                ternary(function::TERNARY, &VariableValue::Boolean(true), &string("a"), &string("b")),
-                Some(VariableValue::String(text)) if text == "a"
-            ));
-            assert!(matches!(unary(function::IS_TRUTHY, &string("off")), Some(VariableValue::Boolean(false))));
-            assert!(binary(function::DIVIDE, &float(1.0), &float(0.0)).is_none());
-            assert!(binary(function::SUBTRACTION, &string("a"), &float(1.0)).is_none());
-        }
-
-        #[test]
-        fn writes_numbers_as_text_the_way_figma_does() {
-            assert_eq!(number_text(0.0000001), "0");
-            assert_eq!(number_text(3.0), "3");
-            assert_eq!(number_text(0.125), "0.12");
-            assert_eq!(number_text(0.999), "1.00");
-            assert_eq!(number_text(-0.004), "-0.00");
-            assert_eq!(text(&VariableValue::Boolean(true)).as_deref(), Some("true"));
-        }
-
-        #[test]
-        fn reads_text_and_numbers_as_true_or_false() {
-            assert_eq!(truthy(&string("No ")), Some(false));
-            assert_eq!(truthy(&string("yes")), Some(true));
-            assert_eq!(truthy(&float(0.0)), Some(false));
-            assert_eq!(truthy(&string("")), Some(false));
-        }
-    }
 }

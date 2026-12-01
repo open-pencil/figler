@@ -22,6 +22,7 @@ defmodule Figler do
   @schema_version @schema_path |> File.read!() |> :erlang.md5()
   @schema_cache_key {__MODULE__, :schema}
   @prepared_schema_cache_key {__MODULE__, :prepared_schema}
+  @schema_binary_cache_key {__MODULE__, :schema_binary}
 
   @doc """
   Decodes a complete `.fig` archive, `fig-kiwi` container, or raw message.
@@ -87,6 +88,12 @@ defmodule Figler do
   @spec schema() :: KiwiCodec.Schema.t()
   def schema do
     cached(@schema_cache_key, fn -> schema_text() |> KiwiCodec.parse_schema!() end)
+  end
+
+  @doc false
+  @spec schema_binary() :: binary()
+  def schema_binary do
+    cached(@schema_binary_cache_key, fn -> schema() |> SchemaBinary.encode() end)
   end
 
   @doc """
