@@ -9,7 +9,7 @@ Add Figler to `mix.exs`:
 ```elixir
 def deps do
   [
-    {:figler, "~> 0.1.0-beta.1"},
+    {:figler, "~> 0.1.0-beta.2"},
     {:skia, "~> 0.3.7"} # optional
   ]
 end

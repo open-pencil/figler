@@ -38,7 +38,7 @@ See [Why Figler](https://hexdocs.pm/figler/why-figler.html) for common use cases
 ```elixir
 def deps do
   [
-    {:figler, "~> 0.1.0-beta.1"},
+    {:figler, "~> 0.1.0-beta.2"},
     {:skia, "~> 0.3.7"} # optional, only needed for rendering
   ]
 end
@@ -158,7 +158,7 @@ See [Headless Rendering](https://hexdocs.pm/figler/headless-rendering.html), the
 
 ## Beta status
 
-`0.1.0-beta.1` provides production-shaped analysis, transformation, and rendering APIs, but rendering intentionally supports a documented subset of Figma. It does not promise pixel identity with Figma or OpenPencil for arbitrary documents.
+`0.1.0-beta.2` provides production-shaped analysis, transformation, and rendering APIs, but rendering intentionally supports a documented subset of Figma. It does not promise pixel identity with Figma or OpenPencil for arbitrary documents.
 
 See [Compatibility](https://hexdocs.pm/figler/compatibility.html), [Performance and Safety](https://hexdocs.pm/figler/performance-and-safety.html), and the [Changelog](https://hexdocs.pm/figler/changelog.html).
 
