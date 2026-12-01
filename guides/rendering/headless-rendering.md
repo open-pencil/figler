@@ -125,7 +125,7 @@ Pass graph resolver options under `graph:`:
 ```elixir
 Figler.Render.render(document,
   root: "12:34",
-  graph: [resolve_variables: :known, resolve_styles: :known]
+  graph: [resolve_variables: :known]
 )
 ```
 

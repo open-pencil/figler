@@ -98,26 +98,27 @@ unresolved = Scene.Graph.unresolved(graph)
 first_ten = Scene.Graph.unresolved(graph, limit: 10)
 ```
 
-Figma keeps override records after the layer they address is deleted, so real files often carry some. Each diagnostic names the instance that declared the override, its main component, and the layer path:
+Figma keeps override records after the layer they address is deleted, so real files often carry some. They are dropped, and counted by kind: property overrides and saved derived data whose path names no layer, swaps and assignments whose path names no instance, instances left out because their component would contain itself, missing components, and swaps on layers that are not instances:
 
 ```elixir
-{:unresolved_property, {7, 95}, {7, 94}, [{7, 93}], :missing_target}
+[unresolved_property: 288, unresolved_derived: 743]
 ```
 
-Overrides that address layers of a component an outer swap replaced are stale and dropped without a diagnostic.
+Variable values OpenPencil cannot evaluate are listed one by one, as `{:unsupported_variable_expression, variable, mode}`.
 
-## Control variable and style resolution
+Overrides that address layers of a component an outer swap replaced are stale, and are dropped and counted as unresolved.
+
+## Control variable resolution
 
 ```elixir
 graph =
   Scene.graph(fig,
     root: "12:34",
-    resolve_variables: :known,
-    resolve_styles: :known
+    resolve_variables: :known
   )
 ```
 
-With `:known`, the defaults, each layer's variable bindings resolve in the modes it and its ancestors set, falling back to each collection's default mode: bound numbers, paint colors, text, and visibility are written into the layer's values, and layers take the paints, effects, grids, and text fields of the shared styles they reference. `false` (or `:preserve` and `:refs`) keeps the values the file saved.
+With `:known`, the default, each layer's variable bindings resolve in the modes it and its ancestors set, falling back to each collection's default mode: bound numbers, paint colors, text, visibility, and effect values are written into the layer's values. `false` (or `:preserve`) keeps the values the file saved. Layers always take the paints, effects, grids, and text fields of the shared styles they reference, as OpenPencil's reader applies them.
 
 A text binding wins over an instance's literal text override, as Figma renders it. Visibility an instance overrides keeps its own value.
 

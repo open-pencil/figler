@@ -75,7 +75,6 @@ validate:
 
 - one of `:focus` or `:root`
 - `resolve_variables: false | :known | :preserve`
-- `resolve_styles: false | :refs | :known`
 - optional projected `:fields`
 
 Graph trees validate `:root` and `:depth`, graph diffs validate `:root`, and

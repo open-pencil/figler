@@ -4,32 +4,32 @@
 
 ### Changed
 
-- **Breaking:** effective graphs resolve instances with a port of OpenPencil's
-  occurrence-scoped reader. Every use of a component is expanded into its own
+- **Breaking:** effective graphs are read by OpenPencil's reader, the
+  `open-pencil-fig` and `open-pencil-scene-graph` crates, in place of the
+  instance interpreter Figler carried. Every use of a component is expanded into its own
   occurrences; swaps and property assignments are routed to the instance they
   configure; overrides apply inner instances first, and an override keeps a
   field unless a strictly outer instance assigned it; uniform scale, placed
-  constraints, slots, and saved derived data are applied. On OpenPencil's
-  fixture files the resolved trees match OpenPencil's reader exactly.
+  constraints, slots, and saved derived data are applied.
 - **Breaking:** the effective graph is built natively and kept in a native
   resource. Its fields are no longer public: read nodes with `fetch/2` and
   `fetch!/2`, records with `record/3` and `records/3` (`fields:` and
   `as: :struct`), enumerate the graph's nodes with `Enum`, and materialize
   named parts with `to_map/2` (`only:` is required). Building a whole
   document's graph no longer creates an Elixir map per node and record.
-- Unresolved diagnostics include
-  `{:unsupported_variable_expression, variable, mode}` for variable expressions
-  OpenPencil cannot evaluate.
-- The native `graph_interpret/3` returns one record's interpreted occurrence
-  tree and diagnostics, for inspecting the interpreter.
 - **Breaking:** the resolver stage options (`:stages`, `:only`, `:until`,
   `:skip`) and the graph's `seed_nodes/2` function are removed.
   `Figler.Scene.Graph.profile/2` reports `:decode`, `:index`, and `:interpret`
   phases instead of stages.
 - **Breaking:** unresolved diagnostics are now
-  `{:unresolved_property | :unresolved_assignment, owner, main_component, path, reason}`,
-  `{:missing_component, owner, component}`, and
-  `{:missing_slot_content, slot, content}`.
+  `{:unsupported_variable_expression, variable, mode}` for each variable value
+  OpenPencil cannot evaluate, and `{kind, count}` for what a page's expansion
+  could not place: `:unresolved_property`, `:unresolved_derived`,
+  `:unresolved_structural`, `:component_loop`, `:missing_component`, and
+  `:swap_on_non_instance`. A provenance's bindings name the field and its
+  origin, without the property definition.
+- **Breaking:** variables and variable collections are no longer graph nodes,
+  as OpenPencil's scene has none; read them from the scene index.
 - Building a graph from a `%Figler.Scene.Index{}` produces a projected graph
   with instances left unexpanded, since an index carries no override data.
 - Effective graphs resolve variables as OpenPencil does: collections and modes,
@@ -37,9 +37,9 @@
   and its ancestors set. Bound numbers, paint colors, text, and visibility are
   written into each layer's effective record; a text binding wins over an
   instance's literal override, matching what Figma renders.
-- Shared fill, stroke, effect, grid, and text styles are applied to the layers
-  that reference them. `resolve_styles` now defaults to `:known`; pass `false`
-  to keep the values the file saved.
+- **Breaking:** shared fill, stroke, effect, grid, and text styles are always
+  applied to the layers that reference them, and the `resolve_styles` option is
+  removed.
 - Depend on kiwi_codec 0.5.0 from Hex, and on RustQ 1.0.0-rc.15 for code
   generation. kiwi_codec's Rustler generator now compiles as part of the
   dependency, so Figler no longer compiles its sources itself.
