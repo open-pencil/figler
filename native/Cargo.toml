@@ -12,8 +12,8 @@ crate-type = ["cdylib"]
 markup5ever = "0.39"
 memchr = "2"
 # OpenPencil's reader: instances expanded, field values, and variable bindings.
-open-pencil-fig = { git = "https://github.com/open-pencil/open-pencil", rev = "b0f62b2985040ebe5594bda83155fb4edb5f6096" }
-open-pencil-scene-graph = { git = "https://github.com/open-pencil/open-pencil", rev = "b0f62b2985040ebe5594bda83155fb4edb5f6096" }
+open-pencil-fig = "0.2"
+open-pencil-scene-graph = "0.1"
 rustler = "0.38"
 serde = "1"
 servo-allocator = { version = "0.3", features = ["use-system-allocator"] }
