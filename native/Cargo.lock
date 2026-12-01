@@ -1341,9 +1341,9 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "open-pencil-fig"
-version = "0.2.0"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0466ebafe315536278dca1d15ee8523c58aaaf870c40a33e88a525b49abee281"
+checksum = "71b6d9b353ab523c7d67a5bba71e68ea04336aec625a2ba40eedc159e05e781a"
 dependencies = [
  "bitflags 2.13.0",
  "miniz_oxide 0.9.1",
@@ -1358,9 +1358,9 @@ dependencies = [
 
 [[package]]
 name = "open-pencil-scene-graph"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9e719a5bb112b4aab237a8333b42cc34c950496a1612834273ddddf75c9ef789"
+checksum = "f60d682f8f98cbfa36f29a4cde00dabb9674c83950d1f48d60e17e64d5474f18"
 dependencies = [
  "open-pencil-fig",
  "serde",

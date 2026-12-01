@@ -39,27 +39,23 @@ type Result<T> = std::result::Result<T, Unwritten>;
 pub fn value<T: Serialize + ?Sized>(definition: u32, value: &T) -> Result<KiwiValue> {
     value.serialize(Value {
         ty: definition as i32,
-        keys: false,
     })
 }
 
-/// The ids of the fields `value`, a record of `definition`, sets, without writing their values.
-pub fn field_ids<T: Serialize + ?Sized>(definition: u32, value: &T) -> Result<Vec<u32>> {
-    let fields = value.serialize(Value {
-        ty: definition as i32,
-        keys: true,
-    })?;
-    let KiwiValue::Record(fields) = fields else {
-        return Err(Unwritten::Mismatch("not a record".to_owned()));
-    };
-    Ok(fields.field_ids())
+/// The id Figler's schema gives the field `name` of `definition`, where it decodes that field.
+pub fn field_id(definition: u32, name: &str) -> Option<u32> {
+    let id = named(definition, name)?;
+    KIWI_RECORD_DEFINITIONS[definition as usize]
+        .fields
+        .binary_search_by_key(&id, |field| field.id)
+        .ok()
+        .map(|_| id)
 }
 
 /// `value` as a record of `definition`.
 pub fn record<T: Serialize + ?Sized>(definition: u32, value: &T) -> Result<KiwiRecord> {
     match value.serialize(Value {
         ty: definition as i32,
-        keys: false,
     })? {
         KiwiValue::Record(record) => Ok(record),
         _ => Err(Unwritten::Mismatch("not a record".to_owned())),
@@ -96,8 +92,6 @@ fn named(definition: u32, name: &str) -> Option<u32> {
 #[derive(Clone, Copy)]
 struct Value {
     ty: i32,
-    /// Whether a record keeps only which fields it sets, each holding `true`.
-    keys: bool,
 }
 
 const BOOL: i32 = !0;
@@ -305,7 +299,6 @@ impl ser::Serializer for Value {
             definition,
             fields: Vec::new(),
             key: None,
-            keys: self.keys,
         })
     }
 
@@ -389,7 +382,6 @@ struct Fields {
     fields: Vec<(u32, KiwiValue)>,
     /// The field the next value is for; none where Figler's schema does not know the name.
     key: Option<u32>,
-    keys: bool,
 }
 
 impl Fields {
@@ -399,13 +391,8 @@ impl Fields {
         let Ok(at) = fields.binary_search_by_key(&id, |field| field.id) else {
             return Ok(());
         };
-        if self.keys {
-            self.fields.push((id, KiwiValue::Bool(true)));
-            return Ok(());
-        }
         match value.serialize(Value {
             ty: fields[at].type_index,
-            keys: false,
         }) {
             Ok(value) => self.fields.push((id, value)),
             Err(Unwritten::Left) => {}
